@@ -124,5 +124,19 @@
     ],
     "intro": "Five dark paper-and-plaster landscapes, each lit by a single glow: ember, moonlight, teal, sunset and amber.",
     "question": "Which glow should light up your lock screen: I, II, III, IV or V?"
+  },
+  {
+    "id": "rain-glass-2026-11-29",
+    "title": "Rain Glass",
+    "date": "2026-11-29",
+    "slugs": [
+      "rain-glass-i",
+      "rain-glass-ii",
+      "rain-glass-iii",
+      "rain-glass-iv",
+      "rain-glass-v"
+    ],
+    "intro": "Five rainy windows, each with a different glow behind the glass: misty blue, sunset peach, spring mint, cozy evening and golden hour.",
+    "question": "Which rainy window would you look through today: I, II, III, IV or V?"
   }
 ]
