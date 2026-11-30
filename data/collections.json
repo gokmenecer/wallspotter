@@ -1,0 +1,136 @@
+[
+  {
+    "slug": "dark-wallpapers",
+    "title": "Dark Wallpapers",
+    "short": "Deep, low-light designs that are easy on the eyes at night and look their best on OLED screens.",
+    "rule": {"lum_max": 55},
+    "intro": [
+      "Dark wallpapers are the quiet workhorses of a good home screen. Most of the image sits in near-black and deep blue, with only a small area of light: a glowing ring, a lamp, the edge of a moon. That keeps app icons and widgets readable, and it stops the screen from flaring up when you check the time in a dark room.",
+      "Every design in this collection was picked automatically from the image itself: we measure the average brightness of each wallpaper's colour palette, and only the darkest ones are listed here. That means the list grows by itself whenever a new dark design is added."
+    ],
+    "tips": [
+      "On OLED and AMOLED phones (most recent iPhones, Samsung Galaxy and Google Pixel models), black pixels are switched off, so a mostly dark wallpaper can use slightly less power than a bright one. The saving is small but real, and it adds up with dark mode.",
+      "Pair a dark wallpaper with your phone's dark mode and a dimmed lock screen for a calm night-time setup.",
+      "If your icons get lost on a very dark background, choose a design with a little more light near the bottom of the screen."
+    ]
+  },
+  {
+    "slug": "pastel-wallpapers",
+    "title": "Pastel & Light Wallpapers",
+    "short": "Soft, airy, light-toned wallpapers in peach, mint, lilac and cream.",
+    "rule": {"lum_min": 150},
+    "intro": [
+      "Pastel wallpapers work the opposite way from dark ones: they fill the screen with soft light. Think peach and mint gradients, frosted glass, paper layers and gentle bokeh. They make a phone feel fresh and uncluttered, and they suit light mode, white widgets and a bright desk.",
+      "This collection is built from each image's measured brightness: only wallpapers whose palette is clearly light are included. Many of them come in five-colour series, so you can match your phone to your mood or to the season."
+    ],
+    "tips": [
+      "Light wallpapers can make white icon labels harder to read. If that happens, switch your home screen labels to dark text, or pick a design with a slightly deeper colour behind the dock.",
+      "Pastel designs look best with a little screen brightness; at very low brightness they can turn grey.",
+      "Use the series versions to set a different but matching colour on your lock screen and home screen."
+    ]
+  },
+  {
+    "slug": "neon-wallpapers",
+    "title": "Neon & Glow Wallpapers",
+    "short": "Glowing rings, portals and light frames on dark backgrounds.",
+    "rule": {"text": "neon|glow|portal|halo|ring of light|energy ring|beacon"},
+    "intro": [
+      "Neon wallpapers are about one strong source of light against darkness: a ring that seems to hum, an arch of coloured light, a portal opening over the sea. The contrast makes them striking on a lock screen, where the clock sits on top of a calm, dark area and the glow frames it.",
+      "These designs are original WallSpotter artworks, drawn in soft gradients rather than hard lines, so the light fades gently into the background instead of looking like a flat sticker."
+    ],
+    "tips": [
+      "Place the glowing shape behind the clock: on iPhone, pinch and drag in the wallpaper editor until the ring sits just under the time.",
+      "Neon designs on a near-black background are also OLED-friendly.",
+      "The 'Home screen' and 'Lock screen' versions in this collection are made to be used together as a pair."
+    ]
+  },
+  {
+    "slug": "minimal-landscapes",
+    "title": "Minimal Landscape Wallpapers",
+    "short": "Simple mountains, dunes, hills and horizons in a few calm colours.",
+    "rule": {"text": "mountain|dune|hills?\\b|valley|horizon|lone tree|lone pine|salt flat|misty|lotus|sail\\b|cliffs"},
+    "intro": [
+      "Minimal landscapes reduce a scene to its essentials: a ridge line, a horizon, a single tree, a moon over still water. With only a few layers and colours, they leave plenty of empty space for app icons and widgets, which is why this style has long been a favourite for phone backgrounds.",
+      "In this collection you will find layered mountains at dawn, golden hour and night, paper-like hills, desert dunes and lone trees. Several of them come as matching sets in different times of day."
+    ],
+    "tips": [
+      "Use a sunrise version in the morning and a night version later; on iPhone you can rotate wallpapers automatically with a Focus mode or the Photo Shuffle option.",
+      "Minimal scenes keep the top of the screen simple, so the lock-screen clock stays easy to read.",
+      "For a desktop, choose the 4K versions: the large flat colour areas show off a sharp, high-resolution screen."
+    ]
+  },
+  {
+    "slug": "abstract-wallpapers",
+    "title": "Abstract & Gradient Wallpapers",
+    "short": "Silk folds, ink blooms, ripples, glass and colour gradients.",
+    "rule": {"text": "gradient|silk|veil|ripple|\\bink\\b|ribbon|curves|swirl|currents|contour|bokeh|arches|tiles|cubes|orbs|threads|\\bwaves\\b|layers|folds|\\bfan\\b|groove|channels|relief|petals|frames|swells"},
+    "intro": [
+      "Abstract wallpapers have no subject to recognise, only colour, light and texture. That makes them the most flexible kind of background: they never compete with your apps, and they work on every screen size because there is nothing important to crop.",
+      "This collection gathers WallSpotter's abstract work: soft silk gradients, frosted glass petals, ink bloom, paper waves, ripples and dotted currents. Many designs were made as five-colour series, so the same shape is available in warm, cool, light and dark versions."
+    ],
+    "tips": [
+      "Abstract designs are the safest choice when your phone crops the image: whichever part is shown, it still looks complete.",
+      "Pick a colour from a series that matches your phone case or watch face for a coordinated look.",
+      "On a desktop with several monitors, use different colours of the same series on each screen."
+    ]
+  },
+  {
+    "slug": "space-wallpapers",
+    "title": "Moon, Eclipse & Space Wallpapers",
+    "short": "Moons, eclipses, starry skies, auroras and cosmic scenes.",
+    "rule": {"text": "eclipse|moon|black hole|galaxy|saturn|orbit|\\bstar|singularity|aurora|cosmic|planet|crescent"},
+    "intro": [
+      "Night skies have always been a favourite subject for screens, and for good reason: a bright moon or a ring of light in a mostly dark sky gives the eye a single place to rest. This collection brings together WallSpotter's moonrises, eclipses over the sea, auroras over frozen lakes and more imaginative cosmic scenes.",
+      "All of them are original artworks. They are not photographs of real sky events, so you will find colours and compositions that a camera could never capture."
+    ],
+    "tips": [
+      "Most designs here are dark, so they are also OLED-friendly and comfortable at night.",
+      "On a lock screen, place the moon or eclipse slightly below the clock so they do not overlap.",
+      "Desktop versions in 4K keep stars and fine glow sharp on large monitors."
+    ]
+  },
+  {
+    "slug": "water-wallpapers",
+    "title": "Ocean, Water & Rain Wallpapers",
+    "short": "Seas, shorelines, lakes, waves and rain on glass.",
+    "rule": {"text": "ocean|\\bsea\\b|water|lake|\\bwaves?\\b|tide|shoreline|whale|jellyfish|koi|pond|lighthouse|\\brain(?!bow)|raindrops"},
+    "intro": [
+      "Water is one of the most calming things to look at, and it translates well to a small screen: smooth gradients of blue and teal, the curve of a shoreline, raindrops sliding down a window. This collection gathers every WallSpotter design built around water, from aerial beach scenes to quiet lakes at dusk and moody rainy windows.",
+      "If you like the feeling of a rainy afternoon, look at the Rain Glass series; for something brighter, the shoreline and ocean gradient designs bring a bit of summer to any season."
+    ],
+    "tips": [
+      "Blue and teal water scenes pair well with both light and dark mode.",
+      "Rain-on-glass designs have soft, blurry backgrounds, so icons stay readable on top of them.",
+      "Try a water design on your lock screen and a plain gradient from the same colour family on your home screen."
+    ]
+  },
+  {
+    "slug": "still-life-wallpapers",
+    "title": "Moody Still Life Wallpapers",
+    "short": "Single objects in warm, dramatic light: brass, glass, candles and old instruments.",
+    "rule": {"text": "brass|lantern|sconce|gramophone|compass|hourglass|telescope|orrery|violin|bell jar|globe|skull|rose behind|frozen rose|clock|library|last king|game|\\bhat\\b|muse|geode|lamp|candle|knot|empty stage|moth|puzzle"},
+    "intro": [
+      "Still-life wallpapers borrow from classic painting: one object, carefully lit, surrounded by shadow. A brass telescope at blue hour, a gramophone at midnight, a globe glowing on a dark desk. They feel warm and personal, a little like a scene from a quiet study or an old library.",
+      "These are original WallSpotter artworks. Because the subject usually sits in the centre with darkness around it, they suit phones especially well: the object stays visible between the clock and the dock."
+    ],
+    "tips": [
+      "Most of these designs are dark, so they are comfortable at night and OLED-friendly.",
+      "Use them on the lock screen, where the subject is not hidden behind app icons."
+    ]
+  },
+  {
+    "slug": "blue-wallpapers",
+    "title": "Blue Wallpapers",
+    "short": "Every shade of blue: navy, cobalt, indigo, sky and teal-blue.",
+    "rule": {"family": "blue", "share": 0.45},
+    "intro": [
+      "Blue is one of the most common wallpaper colours. It reads as calm and clean, works in both light and dark mode, and sits comfortably next to almost any app icon. This collection lists every WallSpotter design where blue makes up most of the image, from pale sky tones to deep navy and cobalt.",
+      "The list is created from each wallpaper's measured colour palette, so a design appears here only when blue really dominates it, not just because the word 'blue' is in its name."
+    ],
+    "tips": [
+      "Darker navy and midnight designs are OLED-friendly; lighter sky-blue ones work well in light mode.",
+      "Blue backgrounds keep white icon labels highly readable.",
+      "For a desktop, a blue wallpaper is also easy on the eyes during long work sessions."
+    ]
+  }
+]

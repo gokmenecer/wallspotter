@@ -159,7 +159,8 @@ def nav_coffee():
 
 def nav(active=""):
     items = [("/", "Home", "home"), ("/all-wallpapers/", "All Wallpapers", "originals"), ("/mobile-wallpaper/", "Mobile", "mobile"),
-             ("/desktop-wallpaper/", "Desktop", "desktop"), ("/about-us/", "About", "about")]
+             ("/desktop-wallpaper/", "Desktop", "desktop"), ("/collections/", "Collections", "collections"),
+             ("/about-us/", "About", "about")]
     links = "".join(f'<a href="{u}"{" aria-current=\"page\"" if k == active else ""}>{t}</a>' for u, t, k in items)
     return f"""<header class="top">
   <a class="brand" href="/"><img class="logo-dark" src="/assets/img/logo.svg?v={ICON_VER}" alt="{esc(CFG['site_name'])}" width="416" height="96"><img class="logo-light" src="/assets/img/logo-light.svg?v={ICON_VER}" alt="{esc(CFG['site_name'])}" width="416" height="96"></a>
@@ -457,6 +458,63 @@ def build():
         for sl in sr.get("slugs", []) + ([sr["desktop"]] if sr.get("desktop") else []):
             series_of[sl] = sr
 
+    # Collections (data/collections.json): theme pages chosen by title words or measured colours
+    coll_file = ROOT / "data" / "collections.json"
+    collections = json.loads(coll_file.read_text()) if coll_file.exists() else []
+    colls_of = {}
+    for co in collections:
+        rule = co.get("rule", {})
+        members = []
+        for x in originals:
+            inf = infos.get(x["slug"])
+            text = (x["slug"].replace("-", " ") + " " + x["title"]).lower()
+            if "text" in rule and not re.search(rule["text"], text):
+                continue
+            if "lum_max" in rule and not (inf and inf["lum"] <= rule["lum_max"]):
+                continue
+            if "lum_min" in rule and not (inf and inf["lum"] >= rule["lum_min"]):
+                continue
+            if "family" in rule and not (inf and inf["families"].get(rule["family"], 0) >= rule.get("share", 0.45)):
+                continue
+            members.append(x)
+        co["items"] = members
+        for x in members:
+            colls_of.setdefault(x["slug"], []).append(co)
+    collections = [co for co in collections if len(co["items"]) >= 6]
+
+    def coll_card(co):
+        thumbs = [x for x in co["items"] if not x.get("wide")][:3] or co["items"][:3]
+        imgs = "".join(f'<img src="{esc(x["thumb"])}" alt="" loading="lazy" decoding="async">' for x in thumbs)
+        return (f'<a class="coll-card" href="/collections/{co["slug"]}/"><span class="coll-thumbs">{imgs}</span>'
+                f'<span class="coll-name">{esc(co["title"])}</span><span class="coll-count">{len(co["items"])} wallpapers</span>'
+                f'<span class="coll-short">{esc(co["short"])}</span></a>')
+
+    if collections:
+        body = ('<h1 class="section-title">Wallpaper Collections</h1><p class="count">Browse WallSpotter wallpapers by style, '
+                'mood and colour. Each collection updates itself when a new design that fits it is added.</p>'
+                f'<div class="coll-grid">{"".join(coll_card(co) for co in collections)}</div>')
+        write("/collections/", page("Wallpaper Collections", "Browse original WallSpotter phone and desktop wallpapers by style, mood and colour.",
+                                    "/collections/", body, "collections"))
+        sitemap_urls.append("/collections/")
+        for co in collections:
+            paras = "".join(f"<p>{esc(t)}</p>" for t in co.get("intro", []))
+            tips = "".join(f"<li>{esc(t)}</li>" for t in co.get("tips", []))
+            tall_n = sum(1 for x in co["items"] if not x.get("wide"))
+            wide_n = len(co["items"]) - tall_n
+            counts = f"{tall_n} phone" + (f" and {wide_n} desktop" if wide_n else "") + " wallpapers"
+            others = "".join(f'<a href="/collections/{o["slug"]}/">{esc(o["title"])}</a>' for o in collections if o is not co)
+            body = (f'<p class="crumb"><a href="/collections/">Collections</a></p>'
+                    f'<h1 class="section-title">{esc(co["title"])}</h1>'
+                    f'<div class="coll-intro">{paras}<p class="count">{counts}, all original and free to download.</p></div>'
+                    f'{grid(co["items"], even=True)}'
+                    + (f'<section class="coll-tips"><h2>Tips for using {esc(co["title"].lower())}</h2><ul>{tips}</ul></section>' if tips else "")
+                    + f'<nav class="chips" aria-label="Other collections"><span>More collections:</span>{others}</nav>')
+            path = f"/collections/{co['slug']}/"
+            write(path, page(co["title"], co["short"] + " Original, free phone and desktop wallpapers by WallSpotter.",
+                             path, body, "collections", image=co["items"][0]["large"]))
+            sitemap_urls.append(path)
+    live = {co["slug"] for co in collections}
+
     # Wallpaper pages
     for i, w in enumerate(walls):
         # Newer / Older stay inside the same category and stop at its first / last wallpaper
@@ -520,6 +578,11 @@ def build():
                                f'<p class="count">{esc(sr.get("intro", ""))} {n} phone wallpapers'
                                f'{" and a matching desktop version" if sr.get("desktop") in by_slug else ""}.</p>'
                                f'{grid(others)}')
+        in_colls = [co for co in colls_of.get(w["slug"], []) if co["slug"] in live]
+        if in_colls:
+            series_html = (f'<nav class="chips" aria-label="Collections"><span>In collections:</span>'
+                           + "".join(f'<a href="/collections/{co["slug"]}/">{esc(co["title"])}</a>' for co in in_colls)
+                           + '</nav>') + series_html
         similar_html = ""
         if info:
             same_or = [x for x in walls if x is not w and bool(x.get("wide")) == bool(w.get("wide"))
@@ -589,7 +652,7 @@ def build():
     links = "".join(f'<li><a href="{w["url"]}">{esc(w["title"])}</a> <span>{w["date"]}</span></li>' for w in walls)
     body = f"""<article class="prose"><h1>Sitemap</h1>
 <h2>Pages</h2><ul><li><a href="/">Home</a></li><li><a href="/mobile-wallpaper/">Mobile Wallpapers</a></li>
-<li><a href="/desktop-wallpaper/">Desktop Wallpapers</a></li><li><a href="/about-us/">About Us</a></li>
+<li><a href="/desktop-wallpaper/">Desktop Wallpapers</a></li><li><a href="/collections/">Collections</a></li><li><a href="/about-us/">About Us</a></li>
 <li><a href="/about-wallpapers/">About Wallpapers</a></li><li><a href="/363-2/contact-us/">Contact Us</a></li>
 <li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms-conditions/">Terms &amp; Conditions</a></li></ul>
 <h2>Wallpapers</h2><ul class="sitemap-list">{links}</ul></article>"""
