@@ -138,5 +138,19 @@
     ],
     "intro": "Five rainy windows, each with a different glow behind the glass: misty blue, sunset peach, spring mint, cozy evening and golden hour.",
     "question": "Which rainy window would you look through today: I, II, III, IV or V?"
+  },
+  {
+    "id": "drifting-balloon-2026-11-30",
+    "title": "Drifting Balloon",
+    "date": "2026-11-30",
+    "slugs": [
+      "drifting-balloon-i",
+      "drifting-balloon-ii",
+      "drifting-balloon-iii",
+      "drifting-balloon-iv",
+      "drifting-balloon-v"
+    ],
+    "intro": "One tiny balloon, five skies: from sunrise peach to a moonlit midnight.",
+    "question": "Which sky would you float through today: I, II, III, IV or V?"
   }
 ]
