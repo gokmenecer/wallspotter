@@ -65,6 +65,10 @@ def summarise(rows, has_version):
 
 
 def main():
+    if "--schema" in sys.argv:  # list the dimension names Cloudflare offers for this dataset
+        res = gql('{ __type(name: "AccountRumPageloadEventsAdaptiveGroupsDimensions") { fields { name } } }', {})
+        print(json.dumps(res)[:3000])
+        return
     days = int(sys.argv[sys.argv.index("--days") + 1]) if "--days" in sys.argv else 7
     end = date.today() - timedelta(days=1)
     start = end - timedelta(days=days - 1)

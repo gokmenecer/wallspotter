@@ -7,6 +7,10 @@ on:
       days:
         description: "Number of days to report"
         default: "7"
+      schema:
+        description: "List available fields instead"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -21,4 +25,4 @@ jobs:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
         run: |
           if [ -z "$CF_API_TOKEN" ]; then echo "CF_API_TOKEN secret is missing"; exit 1; fi
-          python3 scripts/cf_stats.py --days "${{ inputs.days }}"
+          python3 scripts/cf_stats.py --days "${{ inputs.days }}" ${{ inputs.schema && '--schema' || '' }}
