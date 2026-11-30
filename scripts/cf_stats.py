@@ -29,7 +29,7 @@ def gql(query, variables):
 
 def fetch(start, end):
     f = {"siteTag": SITE, "date_geq": start.isoformat(), "date_leq": end.isoformat()}
-    for extra in ("userAgentBrowserVersion", ""):  # fall back if the version dimension is not offered
+    for extra in ("browserVersion bot", ""):  # fall back if the version dimension is not offered
         res = gql(Q % extra, {"a": ACCOUNT, "f": f})
         if not res.get("errors"):
             return res["data"]["viewer"]["accounts"][0]["rumPageloadEventsAdaptiveGroups"], bool(extra)
@@ -45,8 +45,9 @@ def summarise(rows, has_version):
         if "facebook" in (d.get("refererHost") or "").lower():
             fb += v
             continue
-        ver = str(d.get("userAgentBrowserVersion") or "")
-        if has_version and d.get("userAgentBrowser", "").lower().startswith("chrome") and ver.split(".")[0] == "139":
+        ver = str(d.get("browserVersion") or "")
+        if has_version and (d.get("bot") or (d.get("userAgentBrowser", "").lower().startswith("chrome")
+                                             and ver.split(".")[0] == "139")):
             bots += v
             continue
         real.append(r)
