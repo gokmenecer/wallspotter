@@ -160,7 +160,7 @@ def nav_coffee():
 def nav(active=""):
     items = [("/", "Home", "home"), ("/all-wallpapers/", "All Wallpapers", "originals"), ("/mobile-wallpaper/", "Mobile", "mobile"),
              ("/desktop-wallpaper/", "Desktop", "desktop"), ("/collections/", "Collections", "collections"),
-             ("/about-us/", "About", "about")]
+             ("/guides/", "Guides", "guides"), ("/about-us/", "About", "about")]
     links = "".join(f'<a href="{u}"{" aria-current=\"page\"" if k == active else ""}>{t}</a>' for u, t, k in items)
     return f"""<header class="top">
   <a class="brand" href="/"><img class="logo-dark" src="/assets/img/logo.svg?v={ICON_VER}" alt="{esc(CFG['site_name'])}" width="416" height="96"><img class="logo-light" src="/assets/img/logo-light.svg?v={ICON_VER}" alt="{esc(CFG['site_name'])}" width="416" height="96"></a>
@@ -193,7 +193,7 @@ def footer():
     social = "".join(f'<a href="{esc(u)}" rel="noopener">{esc(n)}</a>' for n, u in CFG.get("social", {}).items())
     return f"""<footer class="foot">
   <div class="foot-links">
-    <a href="/about-us/">About Us</a><a href="/about-wallpapers/">About Wallpapers</a>
+    <a href="/about-us/">About Us</a><a href="/about-wallpapers/">About Wallpapers</a><a href="/guides/">Guides</a>
     <a href="/363-2/contact-us/">Contact</a><a href="/privacy-policy/">Privacy Policy</a>
     <a href="/terms-conditions/">Terms &amp; Conditions</a><a href="/sitemap/">Sitemap</a>
   </div>
@@ -497,6 +497,49 @@ def build():
             sitemap_urls.append(path)
     live = {co["slug"] for co in collections}
 
+    # Guides (data/guides/*.html, first line "<!-- Title | description | date | collection slug -->")
+    guides = []
+    for f in sorted((ROOT / "data" / "guides").glob("*.html")):
+        raw = f.read_text(encoding="utf-8")
+        m = re.match(r"<!--\s*(.+?)\s*\|\s*(.+?)\s*\|\s*(\d{4}-\d{2}-\d{2})\s*\|\s*([a-z0-9-]*)\s*-->\s*", raw)
+        guides.append({"slug": f.stem, "title": m[1], "desc": m[2], "date": m[3], "coll": m[4], "html": raw[m.end():],
+                       "url": f"/guides/{f.stem}/"})
+    coll_by = {co["slug"]: co for co in collections}
+    if guides:
+        cards = "".join(f'<a class="guide-card" href="{g["url"]}"><span class="guide-name">{esc(g["title"])}</span>'
+                        f'<span class="guide-desc">{esc(g["desc"])}</span><span class="guide-more">Read the guide &rarr;</span></a>'
+                        for g in guides)
+        body = ('<h1 class="section-title">Wallpaper Guides</h1><p class="count">Practical, step-by-step help for setting up '
+                'wallpapers on iPhone, Android, Windows and Mac, and for choosing the right image for your screen.</p>'
+                f'<div class="guide-grid">{cards}</div>')
+        write("/guides/", page("Wallpaper Guides", "Step-by-step guides for setting wallpapers on iPhone, Android, Windows and Mac, "
+                               "and choosing the right resolution.", "/guides/", body, "guides"))
+        sitemap_urls.append("/guides/")
+        for g in guides:
+            co = coll_by.get(g["coll"])
+            try_html = ""
+            if co:
+                pick = [x for x in co["items"] if not x.get("wide")][:4] + [x for x in co["items"] if x.get("wide")][:2]
+                try_html = (f'<h2 class="section-title">Wallpapers to try: {esc(co["title"])}</h2>{grid(pick)}'
+                            f'<p class="see-coll"><a class="btn ghost" href="/collections/{co["slug"]}/">See the whole collection &rarr;</a></p>')
+            others = "".join(f'<a href="{o["url"]}">{esc(o["title"])}</a>' for o in guides if o is not g)
+            d = date.fromisoformat(g["date"])
+            body = (f'<p class="crumb"><a href="/guides/">Guides</a></p><article class="prose guide">'
+                    f'<h1>{esc(g["title"])}</h1><p class="guide-meta">By WallSpotter &middot; {d.strftime("%B")} {d.day}, {d.year}</p>'
+                    f'{g["html"]}</article>{try_html}'
+                    f'<nav class="chips" aria-label="More guides"><span>More guides:</span>{others}</nav>')
+            ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"],
+                  "datePublished": g["date"], "author": {"@type": "Organization", "name": CFG["site_name"]},
+                  "publisher": {"@type": "Organization", "name": CFG["site_name"]},
+                  "mainEntityOfPage": CFG["base_url"].rstrip("/") + g["url"]}
+            write(g["url"], page(g["title"], g["desc"], g["url"], body, "guides",
+                                 image=co["items"][0]["large"] if co else None,
+                                 extra_head=f'<script type="application/ld+json">{json.dumps(ld)}</script>'))
+            sitemap_urls.append(g["url"])
+    guide_for = {k: next((g for g in guides if g["slug"] == s), None) for k, s in
+                 (("phone", "iphone-lock-screen-and-home-screen-wallpaper"), ("android", "set-wallpaper-samsung-galaxy-and-google-pixel"),
+                  ("desktop", "4k-desktop-wallpaper-windows-mac-multiple-monitors"))}
+
     # Wallpaper pages
     for i, w in enumerate(walls):
         # Newer / Older stay inside the same category and stop at its first / last wallpaper
@@ -546,7 +589,10 @@ def build():
         specs = pageinfo.specs_html(w, info, src_file.stat().st_size) if (is_orig and src_file and src_file.exists()) else ""
         extra = ""
         if is_orig and info:
-            extra += f'<section class="facts">{pageinfo.palette_html(info)}{pageinfo.howto_html(w)}</section>'
+            keys = ("desktop",) if w.get("wide") else ("phone", "android")
+            glinks = " ".join(f'<a href="{guide_for[k]["url"]}">{esc(guide_for[k]["title"])}</a>' for k in keys if guide_for.get(k))
+            more = f'<p class="hint">Full guide: {glinks}</p>' if glinks else ""
+            extra += f'<section class="facts">{pageinfo.palette_html(info)}<div>{pageinfo.howto_html(w)}{more}</div></section>'
         sr = series_of.get(w["slug"])
         series_html = ""
         if sr:
@@ -634,7 +680,7 @@ def build():
     links = "".join(f'<li><a href="{w["url"]}">{esc(w["title"])}</a> <span>{w["date"]}</span></li>' for w in walls)
     body = f"""<article class="prose"><h1>Sitemap</h1>
 <h2>Pages</h2><ul><li><a href="/">Home</a></li><li><a href="/mobile-wallpaper/">Mobile Wallpapers</a></li>
-<li><a href="/desktop-wallpaper/">Desktop Wallpapers</a></li><li><a href="/collections/">Collections</a></li><li><a href="/about-us/">About Us</a></li>
+<li><a href="/desktop-wallpaper/">Desktop Wallpapers</a></li><li><a href="/collections/">Collections</a></li><li><a href="/guides/">Guides</a></li><li><a href="/about-us/">About Us</a></li>
 <li><a href="/about-wallpapers/">About Wallpapers</a></li><li><a href="/363-2/contact-us/">Contact Us</a></li>
 <li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms-conditions/">Terms &amp; Conditions</a></li></ul>
 <h2>Wallpapers</h2><ul class="sitemap-list">{links}</ul></article>"""
