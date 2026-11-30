@@ -436,6 +436,27 @@ def build():
         redirect(f"/category/{c['slug']}/", f"/{c['slug']}/")
         sitemap_urls.append(f"/{c['slug']}/")
 
+    # Facts computed from each image (palette, size…), cached in data/image-info.json
+    import sys as _sys
+    _sys.path.insert(0, str(ROOT / "scripts"))
+    import pageinfo
+    info_cache = pageinfo.load_cache(ROOT)
+    infos = {}
+    for x in walls:
+        if x["image"].startswith("/"):
+            try:
+                infos[x["slug"]] = pageinfo.info_for(ROOT, x, info_cache)
+            except Exception as e:
+                print(f"image info for {x['slug']} failed: {e}")
+    (ROOT / "data" / "image-info.json").write_text(json.dumps(info_cache, indent=0, sort_keys=True) + "\n")
+    series_file = ROOT / "data" / "series.json"
+    series_list = json.loads(series_file.read_text()) if series_file.exists() else []
+    by_slug = {x["slug"]: x for x in walls}
+    series_of = {}
+    for sr in series_list:
+        for sl in sr.get("slugs", []) + ([sr["desktop"]] if sr.get("desktop") else []):
+            series_of[sl] = sr
+
     # Wallpaper pages
     for i, w in enumerate(walls):
         # Newer / Older stay inside the same category and stop at its first / last wallpaper
@@ -480,6 +501,43 @@ def build():
             pager += f'<a href="{newer["url"]}">&larr; Newer</a>'
         if older:
             pager += f'<a href="{older["url"]}">Older &rarr;</a>'
+        info = infos.get(w["slug"])
+        src_file = ROOT / "static" / w["image"].lstrip("/") if w["image"].startswith("/") else None
+        specs = pageinfo.specs_html(w, info, src_file.stat().st_size) if (is_orig and src_file and src_file.exists()) else ""
+        extra = ""
+        if is_orig and info:
+            extra += f'<section class="facts">{pageinfo.palette_html(info)}{pageinfo.howto_html(w)}</section>'
+        sr = series_of.get(w["slug"])
+        series_html = ""
+        if sr:
+            members = [by_slug[sl] for sl in sr.get("slugs", []) if sl in by_slug]
+            if sr.get("desktop") in by_slug:
+                members.append(by_slug[sr["desktop"]])
+            others = [x for x in members if x is not w]
+            if others:
+                n = len(sr.get("slugs", []))
+                series_html = (f'<h2 class="section-title">Part of the {esc(sr["title"])} series</h2>'
+                               f'<p class="count">{esc(sr.get("intro", ""))} {n} phone wallpapers'
+                               f'{" and a matching desktop version" if sr.get("desktop") in by_slug else ""}.</p>'
+                               f'{grid(others)}')
+        similar_html = ""
+        if info:
+            same_or = [x for x in walls if x is not w and bool(x.get("wide")) == bool(w.get("wide"))
+                       and infos.get(x["slug"]) and (not sr or x["slug"] not in sr.get("slugs", []))]
+            sim = sorted(same_or, key=lambda x: pageinfo.color_distance(info, infos[x["slug"]]))[:6]
+            if sim:
+                similar_html = f'<h2 class="section-title">Similar colors</h2>{grid(sim)}'
+            related = [x for x in related if x not in sim][:6]
+        jsonld = ""
+        if is_orig and w.get("w"):
+            ld = {"@context": "https://schema.org", "@type": "ImageObject", "name": w["title"],
+                  "description": w.get("description", ""), "contentUrl": CFG["base_url"].rstrip("/") + w["full"],
+                  "thumbnailUrl": CFG["base_url"].rstrip("/") + w["thumb"], "width": w["w"], "height": w["h"],
+                  "encodingFormat": "image/jpeg", "uploadDate": w["date"],
+                  "creator": {"@type": "Organization", "name": CFG["site_name"]},
+                  "copyrightNotice": f"© {CFG['site_name']}", "creditText": CFG["site_name"],
+                  "acquireLicensePage": CFG["base_url"].rstrip("/") + "/terms-conditions/"}
+            jsonld = '<script type="application/ld+json">' + json.dumps(ld).replace("</", "<\\/") + "</script>"
         body = f"""<article class="single {'is-wide' if w.get('wide') else ''}">
   <div class="single-img"><img src="{esc(w['large'])}" alt="{esc(w['title'])}"{dims_attr(w, 736)} decoding="async"></div>
   <div class="single-info">
@@ -487,6 +545,7 @@ def build():
     <h1>{esc(w['title'])}</h1>
     <time datetime="{w['date']}">{date.fromisoformat(w['date']).strftime('%d %B %Y')}</time>
     {desc_html}
+    {specs}
     <div class="actions">
       {button}
       {like_btn}
@@ -499,12 +558,15 @@ def build():
   </div>
 </article>
 {preview_dialog}
+{extra}
+{series_html}
+{similar_html}
 <h2 class="section-title">More wallpapers</h2>
 {grid(related)}
 <script>(function(){{var a=document.getElementById('dl');if(!a||a.href===a.dataset.fallback)return;var i=new Image();i.onerror=function(){{a.href=a.dataset.fallback}};i.src=a.href;}})();</script>"""
         meta_desc = w.get("description") or f"{w['title']} — free download from {CFG['site_name']}."
         write(w["url"], page(w["title"], meta_desc, w["url"], body,
-                             w["category"], image=w["large"], shared=not is_orig))
+                             w["category"], image=w["large"], shared=not is_orig, extra_head=jsonld))
         if is_orig:
             sitemap_urls.append(w["url"])  # shared (Pinterest) pages are kept out of search engines
         redirect(f"{w['url']}amp/", w["url"])
