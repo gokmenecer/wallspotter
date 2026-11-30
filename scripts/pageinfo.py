@@ -3,6 +3,7 @@ resolution, aspect ratio, file size, colour palette with names, light/dark, colo
 plus device notes and step-by-step "how to set" instructions."""
 import colorsys
 import json
+import re
 from math import gcd
 from pathlib import Path
 
@@ -174,3 +175,27 @@ def color_distance(a, b):
     for c, s in pa:
         d += s * min(sum((x - y) ** 2 for x, y in zip(c, c2)) ** 0.5 for c2, _ in pb)
     return d + abs(a["lum"] - b["lum"]) * 0.3
+
+
+def collection_members(collections, walls, infos):
+    """Fill co["items"] for every collection (data/collections.json rules) and return {slug: [collections]}."""
+    colls_of = {}
+    for co in collections:
+        rule = co.get("rule", {})
+        members = []
+        for x in walls:
+            inf = infos.get(x["slug"])
+            text = (x["slug"].replace("-", " ") + " " + x["title"]).lower()
+            if "text" in rule and not re.search(rule["text"], text):
+                continue
+            if "lum_max" in rule and not (inf and inf["lum"] <= rule["lum_max"]):
+                continue
+            if "lum_min" in rule and not (inf and inf["lum"] >= rule["lum_min"]):
+                continue
+            if "family" in rule and not (inf and inf["families"].get(rule["family"], 0) >= rule.get("share", 0.45)):
+                continue
+            members.append(x)
+        co["items"] = members
+        for x in members:
+            colls_of.setdefault(x["slug"], []).append(co)
+    return colls_of

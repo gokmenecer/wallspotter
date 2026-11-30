@@ -461,25 +461,7 @@ def build():
     # Collections (data/collections.json): theme pages chosen by title words or measured colours
     coll_file = ROOT / "data" / "collections.json"
     collections = json.loads(coll_file.read_text()) if coll_file.exists() else []
-    colls_of = {}
-    for co in collections:
-        rule = co.get("rule", {})
-        members = []
-        for x in originals:
-            inf = infos.get(x["slug"])
-            text = (x["slug"].replace("-", " ") + " " + x["title"]).lower()
-            if "text" in rule and not re.search(rule["text"], text):
-                continue
-            if "lum_max" in rule and not (inf and inf["lum"] <= rule["lum_max"]):
-                continue
-            if "lum_min" in rule and not (inf and inf["lum"] >= rule["lum_min"]):
-                continue
-            if "family" in rule and not (inf and inf["families"].get(rule["family"], 0) >= rule.get("share", 0.45)):
-                continue
-            members.append(x)
-        co["items"] = members
-        for x in members:
-            colls_of.setdefault(x["slug"], []).append(co)
+    colls_of = pageinfo.collection_members(collections, originals, infos)
     collections = [co for co in collections if len(co["items"]) >= 6]
 
     def coll_card(co):
