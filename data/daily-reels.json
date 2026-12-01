@@ -175,5 +175,15 @@
   "tries": 1,
   "instagram": "18174874843466034",
   "threads": "18657560521038695"
+ },
+ "2026-12-01": {
+  "slugs": [
+   "paper-cosmos-iii",
+   "paper-cosmos-ii",
+   "paper-cosmos-i",
+   "paper-cosmos-desktop"
+  ],
+  "status": "pending",
+  "tries": 1
  }
 }
