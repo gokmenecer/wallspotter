@@ -163,6 +163,7 @@
       "paper-cosmos-iii"
     ],
     "intro": "Three hand-cut paper skies: a ringed planet, a rocket launch and a moonlit valley.",
-    "question": "Planet, rocket or moon: which one goes on your lock screen, I, II or III?"
+    "question": "Planet, rocket or moon: which one goes on your lock screen, I, II or III?",
+    "desktop": "paper-cosmos-desktop"
   }
 ]
