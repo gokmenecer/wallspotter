@@ -1319,5 +1319,11 @@
   "series": "paper-cosmos-2026-12-01",
   "threads_4k": "series",
   "facebook": "off"
+ },
+ "paper-cosmos-desktop": {
+  "facebook": "off",
+  "instagram": "18387425986237492",
+  "threads": "17940340551414866",
+  "threads_4k": "18131792449897185"
  }
 }
