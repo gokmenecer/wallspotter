@@ -152,5 +152,17 @@
     ],
     "intro": "One tiny balloon, five skies: from sunrise peach to a moonlit midnight.",
     "question": "Which sky would you float through today: I, II, III, IV or V?"
+  },
+  {
+    "id": "paper-cosmos-2026-12-01",
+    "title": "Paper Cosmos",
+    "date": "2026-12-01",
+    "slugs": [
+      "paper-cosmos-i",
+      "paper-cosmos-ii",
+      "paper-cosmos-iii"
+    ],
+    "intro": "Three hand-cut paper skies: a ringed planet, a rocket launch and a moonlit valley.",
+    "question": "Planet, rocket or moon: which one goes on your lock screen, I, II or III?"
   }
 ]
