@@ -3589,6 +3589,138 @@
 ],
 "sat": 0.373
 },
+"paper-cosmos-desktop": {
+"bytes": 1565081,
+"families": {
+"blue": 0.273,
+"neutral": 0.322,
+"orange": 0.128
+},
+"lum": 68.6,
+"palette": [
+[
+"#092032",
+"Midnight",
+0.273
+],
+[
+"#393D43",
+"Charcoal",
+0.188
+],
+[
+"#595652",
+"Slate",
+0.134
+],
+[
+"#B48E69",
+"Sand",
+0.128
+]
+],
+"sat": 0.253
+},
+"paper-cosmos-i": {
+"bytes": 1104939,
+"families": {
+"blue": 0.281,
+"orange": 0.394
+},
+"lum": 82.2,
+"palette": [
+[
+"#0F202C",
+"Midnight",
+0.281
+],
+[
+"#AA6738",
+"Rust",
+0.208
+],
+[
+"#D09E6D",
+"Sand",
+0.109
+],
+[
+"#644331",
+"Brown",
+0.076
+]
+],
+"sat": 0.325
+},
+"paper-cosmos-ii": {
+"bytes": 1060544,
+"families": {
+"blue": 0.38,
+"orange": 0.321,
+"red": 0.117
+},
+"lum": 83.9,
+"palette": [
+[
+"#0B2638",
+"Midnight",
+0.38
+],
+[
+"#F0AF65",
+"Gold",
+0.161
+],
+[
+"#A17047",
+"Olive",
+0.16
+],
+[
+"#692B23",
+"Brown",
+0.073
+],
+[
+"#5D453F",
+"Brown",
+0.044
+]
+],
+"sat": 0.495
+},
+"paper-cosmos-iii": {
+"bytes": 974360,
+"families": {
+"blue": 0.392,
+"neutral": 0.177,
+"orange": 0.093
+},
+"lum": 69.3,
+"palette": [
+[
+"#082639",
+"Midnight",
+0.214
+],
+[
+"#263A49",
+"Charcoal",
+0.178
+],
+[
+"#48555D",
+"Slate",
+0.177
+],
+[
+"#B29777",
+"Sand",
+0.093
+]
+],
+"sat": 0.266
+},
 "paper-hills-at-dawn": {
 "bytes": 544431,
 "families": {
@@ -5433,6 +5565,37 @@
 ]
 ],
 "sat": 0.06
+},
+"stay-in-the-glow": {
+"bytes": 1048651,
+"families": {
+"neutral": 0.283,
+"orange": 0.399
+},
+"lum": 29.9,
+"palette": [
+[
+"#030302",
+"Black",
+0.283
+],
+[
+"#53280A",
+"Brown",
+0.159
+],
+[
+"#271406",
+"Black",
+0.145
+],
+[
+"#8F541F",
+"Rust",
+0.095
+]
+],
+"sat": 0.349
 },
 "stone-visage-golden-line": {
 "bytes": 597400,
