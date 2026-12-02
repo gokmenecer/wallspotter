@@ -165,5 +165,17 @@
     "intro": "Three hand-cut paper skies: a ringed planet, a rocket launch and a moonlit valley.",
     "question": "Planet, rocket or moon: which one goes on your lock screen, I, II or III?",
     "desktop": "paper-cosmos-desktop"
+  },
+  {
+    "id": "impasto-tides-2026-12-02",
+    "title": "Impasto Tides",
+    "date": "2026-12-02",
+    "slugs": [
+      "impasto-tides-i",
+      "impasto-tides-ii",
+      "impasto-tides-iii"
+    ],
+    "intro": "Three palette-knife oil paint tides: amber over teal, crimson over navy and turquoise over forest green.",
+    "question": "Amber, crimson or turquoise: which tide matches your mood today, I, II or III?"
   }
 ]
