@@ -1352,5 +1352,11 @@
   "series": "impasto-tides-2026-12-02",
   "threads_4k": "series",
   "facebook": "off"
+ },
+ "impasto-tides-desktop": {
+  "facebook": "off",
+  "instagram": "17986984182129872",
+  "threads": "18009771615007692",
+  "threads_4k": "18084272051402002"
  }
 }
