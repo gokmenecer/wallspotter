@@ -178,5 +178,17 @@
     "intro": "Three palette-knife oil paint tides: amber over teal, crimson over navy and turquoise over forest green.",
     "question": "Amber, crimson or turquoise: which tide matches your mood today, I, II or III?",
     "desktop": "impasto-tides-desktop"
+  },
+  {
+    "id": "storm-glow-2026-12-03",
+    "title": "Storm Glow",
+    "date": "2026-12-03",
+    "slugs": [
+      "storm-glow-i",
+      "storm-glow-ii",
+      "storm-glow-iii"
+    ],
+    "intro": "Three storm skies over open meadows: ember sunset, violet dusk and golden dawn.",
+    "question": "Ember, violet or gold: which storm light would you keep, I, II or III?"
   }
 ]
