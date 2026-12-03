@@ -1379,5 +1379,11 @@
   "series": "storm-glow-2026-12-03",
   "threads_4k": "series",
   "facebook": "off"
+ },
+ "storm-glow-desktop": {
+  "facebook": "off",
+  "instagram": "18135778045763928",
+  "threads": "18123780331990842",
+  "threads_4k": "18109686890320290"
  }
 }
