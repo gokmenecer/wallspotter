@@ -200,5 +200,15 @@
   "tries": 1,
   "instagram": "18112834298364579",
   "threads": "17922758892522626"
+ },
+ "2026-12-03": {
+  "slugs": [
+   "storm-glow-iii",
+   "storm-glow-ii",
+   "storm-glow-i",
+   "storm-glow-desktop"
+  ],
+  "status": "pending",
+  "tries": 1
  }
 }
