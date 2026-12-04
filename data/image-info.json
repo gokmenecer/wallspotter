@@ -798,6 +798,97 @@
 ],
 "sat": 0.135
 },
+"compass-rose-i": {
+"bytes": 998037,
+"families": {
+"orange": 0.894
+},
+"lum": 132.2,
+"palette": [
+[
+"#CB9962",
+"Sand",
+0.216
+],
+[
+"#65401F",
+"Brown",
+0.196
+],
+[
+"#DEAF75",
+"Sand",
+0.17
+],
+[
+"#9E6E41",
+"Olive",
+0.168
+],
+[
+"#B7814B",
+"Gold",
+0.144
+]
+],
+"sat": 0.449
+},
+"compass-rose-ii": {
+"bytes": 978912,
+"families": {
+"orange": 0.529
+},
+"lum": 191.3,
+"palette": [
+[
+"#E6C18D",
+"Peach",
+0.241
+],
+[
+"#F1D0A0",
+"Peach",
+0.172
+],
+[
+"#B59160",
+"Sand",
+0.116
+]
+],
+"sat": 0.324
+},
+"compass-rose-iii": {
+"bytes": 714478,
+"families": {
+"blue": 0.368,
+"neutral": 0.298
+},
+"lum": 30.7,
+"palette": [
+[
+"#081323",
+"Midnight",
+0.207
+],
+[
+"#010208",
+"Black",
+0.206
+],
+[
+"#1B2838",
+"Charcoal",
+0.161
+],
+[
+"#676F79",
+"Slate",
+0.092
+]
+],
+"sat": 0.354
+},
 "copper-silk-horizon": {
 "bytes": 417448,
 "families": {
@@ -2276,6 +2367,153 @@
 ]
 ],
 "sat": 0.059
+},
+"impasto-tides-desktop": {
+"bytes": 2223676,
+"families": {
+"neutral": 0.712,
+"red": 0.184
+},
+"lum": 43.6,
+"palette": [
+[
+"#051923",
+"Midnight",
+0.33
+],
+[
+"#6C1D15",
+"Crimson",
+0.184
+],
+[
+"#211B1E",
+"Midnight",
+0.134
+],
+[
+"#5D6058",
+"Slate",
+0.129
+],
+[
+"#4C3D3D",
+"Charcoal",
+0.119
+]
+],
+"sat": 0.403
+},
+"impasto-tides-i": {
+"bytes": 1456580,
+"families": {
+"neutral": 0.264,
+"orange": 0.272,
+"teal": 0.242
+},
+"lum": 64.7,
+"palette": [
+[
+"#062028",
+"Midnight",
+0.242
+],
+[
+"#424337",
+"Charcoal",
+0.163
+],
+[
+"#99794D",
+"Olive",
+0.143
+],
+[
+"#532914",
+"Brown",
+0.129
+],
+[
+"#605944",
+"Brown",
+0.101
+]
+],
+"sat": 0.338
+},
+"impasto-tides-ii": {
+"bytes": 1415502,
+"families": {
+"blue": 0.328,
+"pink": 0.285,
+"red": 0.276
+},
+"lum": 54.3,
+"palette": [
+[
+"#081C36",
+"Midnight",
+0.328
+],
+[
+"#533A57",
+"Purple",
+0.152
+],
+[
+"#B37381",
+"Rose",
+0.143
+],
+[
+"#391A33",
+"Charcoal",
+0.133
+],
+[
+"#841C2F",
+"Crimson",
+0.133
+]
+],
+"sat": 0.453
+},
+"impasto-tides-iii": {
+"bytes": 1406665,
+"families": {
+"green": 0.112,
+"neutral": 0.247,
+"teal": 0.537
+},
+"lum": 58.2,
+"palette": [
+[
+"#0E372F",
+"Forest",
+0.263
+],
+[
+"#061918",
+"Black",
+0.247
+],
+[
+"#0B5952",
+"Forest",
+0.138
+],
+[
+"#3A8670",
+"Teal",
+0.136
+],
+[
+"#355D45",
+"Forest",
+0.112
+]
+],
+"sat": 0.499
 },
 "indigo-ink-in-a-glass-cube": {
 "bytes": 1168022,
@@ -5621,6 +5859,153 @@
 ]
 ],
 "sat": 0.072
+},
+"storm-glow-desktop": {
+"bytes": 1156351,
+"families": {
+"blue": 0.255,
+"neutral": 0.44,
+"red": 0.144
+},
+"lum": 52.2,
+"palette": [
+[
+"#081821",
+"Midnight",
+0.255
+],
+[
+"#38353E",
+"Charcoal",
+0.185
+],
+[
+"#4E4755",
+"Slate",
+0.146
+],
+[
+"#3D2224",
+"Charcoal",
+0.144
+],
+[
+"#686D76",
+"Slate",
+0.11
+]
+],
+"sat": 0.231
+},
+"storm-glow-i": {
+"bytes": 599439,
+"families": {
+"neutral": 0.658,
+"red": 0.131
+},
+"lum": 43.0,
+"palette": [
+[
+"#101416",
+"Black",
+0.217
+],
+[
+"#29292E",
+"Charcoal",
+0.173
+],
+[
+"#363943",
+"Charcoal",
+0.164
+],
+[
+"#2E1814",
+"Charcoal",
+0.131
+],
+[
+"#5A5C5E",
+"Slate",
+0.103
+]
+],
+"sat": 0.116
+},
+"storm-glow-ii": {
+"bytes": 686879,
+"families": {
+"blue": 0.192,
+"neutral": 0.375,
+"pink": 0.222
+},
+"lum": 42.9,
+"palette": [
+[
+"#08101B",
+"Black",
+0.237
+],
+[
+"#1B263C",
+"Charcoal",
+0.192
+],
+[
+"#47374F",
+"Charcoal",
+0.138
+],
+[
+"#402833",
+"Charcoal",
+0.116
+],
+[
+"#794F6A",
+"Slate",
+0.106
+]
+],
+"sat": 0.276
+},
+"storm-glow-iii": {
+"bytes": 784146,
+"families": {
+"green": 0.194,
+"orange": 0.256,
+"teal": 0.484
+},
+"lum": 54.4,
+"palette": [
+[
+"#143F4A",
+"Navy",
+0.244
+],
+[
+"#052024",
+"Midnight",
+0.24
+],
+[
+"#212719",
+"Charcoal",
+0.194
+],
+[
+"#534025",
+"Brown",
+0.137
+],
+[
+"#8E7C5C",
+"Gray",
+0.119
+]
+],
+"sat": 0.442
 },
 "struck-by-lightning": {
 "bytes": 773344,

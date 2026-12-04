@@ -191,5 +191,17 @@
     "intro": "Three storm skies over open meadows: ember sunset, violet dusk and golden dawn.",
     "question": "Ember, violet or gold: which storm light would you keep, I, II or III?",
     "desktop": "storm-glow-desktop"
+  },
+  {
+    "id": "compass-rose-2026-12-04",
+    "title": "Compass Rose",
+    "date": "2026-12-04",
+    "slugs": [
+      "compass-rose-i",
+      "compass-rose-ii",
+      "compass-rose-iii"
+    ],
+    "intro": "Three compass studies: antique brass on an old sea chart, black and gold on cream paper, and silver under a midnight star chart.",
+    "question": "Brass, gold or silver: which compass points to your lock screen, I, II or III?"
   }
 ]
