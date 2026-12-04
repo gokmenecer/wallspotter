@@ -212,5 +212,15 @@
   "tries": 1,
   "instagram": "18179927896454415",
   "threads": "18122064563325112"
+ },
+ "2026-12-04": {
+  "slugs": [
+   "compass-rose-iii",
+   "compass-rose-ii",
+   "compass-rose-i",
+   "compass-rose-desktop"
+  ],
+  "status": "pending",
+  "tries": 1
  }
 }
