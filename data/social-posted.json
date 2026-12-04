@@ -1406,5 +1406,11 @@
   "series": "compass-rose-2026-12-04",
   "threads_4k": "series",
   "facebook": "off"
+ },
+ "compass-rose-desktop": {
+  "facebook": "off",
+  "instagram": "18139068796662677",
+  "threads": "18431133289156058",
+  "threads_4k": "17917521207287996"
  }
 }
