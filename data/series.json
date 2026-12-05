@@ -204,5 +204,17 @@
     "intro": "Three compass studies: antique brass on an old sea chart, black and gold on cream paper, and silver under a midnight star chart.",
     "question": "Brass, gold or silver: which compass points to your lock screen, I, II or III?",
     "desktop": "compass-rose-desktop"
+  },
+  {
+    "id": "quilled-skies-2026-12-05",
+    "title": "Quilled Skies",
+    "date": "2026-12-05",
+    "slugs": [
+      "quilled-skies-i",
+      "quilled-skies-ii",
+      "quilled-skies-iii"
+    ],
+    "intro": "Three paper quilling skies: a golden sun by day, a coral crescent at dusk and a pearl full moon at night.",
+    "question": "Day, dusk or night: which paper sky would you wake up to, I, II or III?"
   }
 ]
