@@ -228,6 +228,7 @@
       "starship-blueprints-iii"
     ],
     "intro": "Three original starship schematics, from graphite on drafting paper to a classic cyan blueprint and glowing gold on midnight navy.",
-    "question": "Graphite, cyan or gold: which blueprint goes on your lock screen, I, II or III?"
+    "question": "Graphite, cyan or gold: which blueprint goes on your lock screen, I, II or III?",
+    "desktop": "starship-blueprints-desktop"
   }
 ]
