@@ -1460,5 +1460,11 @@
   "series": "starship-blueprints-2026-12-06",
   "threads_4k": "series",
   "facebook": "off"
+ },
+ "starship-blueprints-desktop": {
+  "facebook": "off",
+  "instagram": "18021423701969584",
+  "threads": "18113393753268412",
+  "threads_4k": "18584612116072095"
  }
 }
