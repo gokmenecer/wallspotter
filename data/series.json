@@ -217,5 +217,17 @@
     "intro": "Three paper quilling skies: a golden sun by day, a coral crescent at dusk and a pearl full moon at night.",
     "question": "Day, dusk or night: which paper sky would you wake up to, I, II or III?",
     "desktop": "quilled-skies-desktop"
+  },
+  {
+    "id": "starship-blueprints-2026-12-06",
+    "title": "Starship Blueprints",
+    "date": "2026-12-06",
+    "slugs": [
+      "starship-blueprints-i",
+      "starship-blueprints-ii",
+      "starship-blueprints-iii"
+    ],
+    "intro": "Three original starship schematics, from graphite on drafting paper to a classic cyan blueprint and glowing gold on midnight navy.",
+    "question": "Graphite, cyan or gold: which blueprint goes on your lock screen, I, II or III?"
   }
 ]
