@@ -236,5 +236,15 @@
   "tries": 1,
   "instagram": "17966322195000523",
   "threads": "17970854952208785"
+ },
+ "2026-12-06": {
+  "slugs": [
+   "starship-blueprints-iii",
+   "starship-blueprints-ii",
+   "starship-blueprints-i",
+   "starship-blueprints-desktop"
+  ],
+  "status": "pending",
+  "tries": 1
  }
 }
