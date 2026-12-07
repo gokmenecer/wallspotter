@@ -248,5 +248,18 @@
   "tries": 1,
   "instagram": "18010852262791864",
   "threads": "18134827660698285"
+ },
+ "2026-12-07": {
+  "slugs": [
+   "ink-spirits-iii",
+   "ink-spirits-ii",
+   "ink-spirits-i",
+   "ink-spirits-iii-desktop",
+   "ink-spirits-ii-desktop",
+   "ink-spirits-i-desktop",
+   "ink-spirits-desktop"
+  ],
+  "status": "pending",
+  "tries": 1
  }
 }
