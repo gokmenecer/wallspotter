@@ -230,5 +230,17 @@
     "intro": "Three original starship schematics, from graphite on drafting paper to a classic cyan blueprint and glowing gold on midnight navy.",
     "question": "Graphite, cyan or gold: which blueprint goes on your lock screen, I, II or III?",
     "desktop": "starship-blueprints-desktop"
+  },
+  {
+    "id": "ink-spirits-2026-12-07",
+    "title": "Ink Spirits",
+    "date": "2026-12-07",
+    "slugs": [
+      "ink-spirits-i",
+      "ink-spirits-ii",
+      "ink-spirits-iii"
+    ],
+    "intro": "Three wild spirits in black sumi ink: a lion under a gold sun, a wolf under a silver moon and a stag under a copper sky.",
+    "question": "Lion, wolf or stag: which spirit guards your lock screen, I, II or III?"
   }
 ]
