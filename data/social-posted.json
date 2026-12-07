@@ -1487,5 +1487,29 @@
   "series": "ink-spirits-2026-12-07",
   "threads_4k": "series",
   "facebook": "off"
+ },
+ "ink-spirits-iii-desktop": {
+  "facebook": "off",
+  "instagram": "17902032123405370",
+  "threads": "18501101827108680",
+  "threads_4k": "18119126351150878"
+ },
+ "ink-spirits-ii-desktop": {
+  "facebook": "off",
+  "instagram": "18103962947635839",
+  "threads": "17968198977247934",
+  "threads_4k": "17965779753000126"
+ },
+ "ink-spirits-i-desktop": {
+  "facebook": "off",
+  "instagram": "18116866600890048",
+  "threads": "18102126326227329",
+  "threads_4k": "18034245179863402"
+ },
+ "ink-spirits-desktop": {
+  "facebook": "off",
+  "instagram": "17895142746458566",
+  "threads": "18020428592969297",
+  "threads_4k": "18135555487823234"
  }
 }
