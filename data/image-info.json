@@ -626,6 +626,109 @@
 ],
 "sat": 0.416
 },
+"city-canyons-i": {
+"bytes": 998271,
+"families": {
+"neutral": 0.41,
+"orange": 0.112,
+"red": 0.166
+},
+"lum": 50.3,
+"palette": [
+[
+"#1A1819",
+"Black",
+0.208
+],
+[
+"#362B29",
+"Charcoal",
+0.203
+],
+[
+"#4D3934",
+"Charcoal",
+0.166
+],
+[
+"#7F5440",
+"Brown",
+0.112
+]
+],
+"sat": 0.105
+},
+"city-canyons-ii": {
+"bytes": 1023711,
+"families": {
+"blue": 0.802
+},
+"lum": 56.7,
+"palette": [
+[
+"#213A51",
+"Navy",
+0.221
+],
+[
+"#021927",
+"Midnight",
+0.201
+],
+[
+"#2F536C",
+"Slate",
+0.168
+],
+[
+"#527B94",
+"Slate",
+0.106
+],
+[
+"#222434",
+"Charcoal",
+0.106
+]
+],
+"sat": 0.393
+},
+"city-canyons-iii": {
+"bytes": 937216,
+"families": {
+"neutral": 0.383,
+"orange": 0.497
+},
+"lum": 103.5,
+"palette": [
+[
+"#70513F",
+"Brown",
+0.241
+],
+[
+"#392F28",
+"Charcoal",
+0.24
+],
+[
+"#897069",
+"Gray",
+0.143
+],
+[
+"#E2B899",
+"Peach",
+0.133
+],
+[
+"#B57D5D",
+"Rose",
+0.123
+]
+],
+"sat": 0.248
+},
 "cloaked-figure-eclipse-portal": {
 "bytes": 1164353,
 "families": {
@@ -2659,6 +2762,163 @@
 ]
 ],
 "sat": 0.453
+},
+"ink-spirits-desktop": {
+"bytes": 2013641,
+"families": {
+"neutral": 0.195,
+"orange": 0.38
+},
+"lum": 172.2,
+"palette": [
+[
+"#F5E0CB",
+"Ivory",
+0.236
+],
+[
+"#6B5E52",
+"Slate",
+0.195
+],
+[
+"#CBB7A2",
+"Beige",
+0.145
+]
+],
+"sat": 0.226
+},
+"ink-spirits-i": {
+"bytes": 1448898,
+"families": {
+"neutral": 0.216,
+"orange": 0.424
+},
+"lum": 176.5,
+"palette": [
+[
+"#F2E2D1",
+"Ivory",
+0.276
+],
+[
+"#64574A",
+"Brown",
+0.216
+],
+[
+"#DFCEBA",
+"Beige",
+0.147
+]
+],
+"sat": 0.241
+},
+"ink-spirits-i-desktop": {
+"bytes": 1844603,
+"families": {
+"neutral": 0.197,
+"orange": 0.194
+},
+"lum": 162.6,
+"palette": [
+[
+"#766454",
+"Olive",
+0.197
+],
+[
+"#F4DCC5",
+"Blush",
+0.194
+]
+],
+"sat": 0.165
+},
+"ink-spirits-ii": {
+"bytes": 1234776,
+"families": {
+"neutral": 0.18,
+"orange": 0.302
+},
+"lum": 187.5,
+"palette": [
+[
+"#F3E3D2",
+"Ivory",
+0.302
+],
+[
+"#7E746C",
+"Gray",
+0.18
+]
+],
+"sat": 0.189
+},
+"ink-spirits-ii-desktop": {
+"bytes": 1629891,
+"families": {
+"neutral": 0.165,
+"orange": 0.217
+},
+"lum": 183.0,
+"palette": [
+[
+"#F7DDC6",
+"Ivory",
+0.217
+],
+[
+"#8B7E74",
+"Gray",
+0.165
+]
+],
+"sat": 0.178
+},
+"ink-spirits-iii": {
+"bytes": 1198305,
+"families": {
+"neutral": 0.178,
+"orange": 0.206
+},
+"lum": 177.8,
+"palette": [
+[
+"#F4E2D1",
+"Ivory",
+0.206
+],
+[
+"#837569",
+"Gray",
+0.178
+]
+],
+"sat": 0.146
+},
+"ink-spirits-iii-desktop": {
+"bytes": 1647342,
+"families": {
+"neutral": 0.172,
+"orange": 0.187
+},
+"lum": 181.0,
+"palette": [
+[
+"#F9DDC4",
+"Ivory",
+0.187
+],
+[
+"#968270",
+"Gray",
+0.172
+]
+],
+"sat": 0.179
 },
 "iridescent-bubbles-at-twilight": {
 "bytes": 465404,
@@ -4776,6 +5036,154 @@
 ],
 "sat": 0.41
 },
+"quilled-skies-desktop": {
+"bytes": 1991483,
+"families": {
+"blue": 0.285,
+"neutral": 0.29,
+"orange": 0.134,
+"red": 0.171
+},
+"lum": 116.1,
+"palette": [
+[
+"#11355C",
+"Navy",
+0.285
+],
+[
+"#DB9179",
+"Sand",
+0.171
+],
+[
+"#7D5771",
+"Slate",
+0.151
+],
+[
+"#7D8DA3",
+"Gray",
+0.139
+],
+[
+"#E7C6AA",
+"Beige",
+0.134
+]
+],
+"sat": 0.421
+},
+"quilled-skies-i": {
+"bytes": 1143840,
+"families": {
+"blue": 0.319,
+"teal": 0.301,
+"yellow": 0.327
+},
+"lum": 160.5,
+"palette": [
+[
+"#73BBD3",
+"Sky Blue",
+0.319
+],
+[
+"#C8A042",
+"Gold",
+0.214
+],
+[
+"#569FA6",
+"Turquoise",
+0.195
+],
+[
+"#6F6E47",
+"Olive",
+0.112
+],
+[
+"#B6D5CF",
+"Silver",
+0.106
+]
+],
+"sat": 0.399
+},
+"quilled-skies-ii": {
+"bytes": 1123750,
+"families": {
+"orange": 0.135,
+"pink": 0.126,
+"red": 0.617
+},
+"lum": 125.6,
+"palette": [
+[
+"#B88094",
+"Sand",
+0.253
+],
+[
+"#853843",
+"Brown",
+0.197
+],
+[
+"#CC6963",
+"Rose",
+0.167
+],
+[
+"#F3A788",
+"Peach",
+0.135
+],
+[
+"#9A6880",
+"Gray",
+0.126
+]
+],
+"sat": 0.372
+},
+"quilled-skies-iii": {
+"bytes": 1217350,
+"families": {
+"blue": 0.535,
+"neutral": 0.27
+},
+"lum": 89.0,
+"palette": [
+[
+"#092B4E",
+"Navy",
+0.212
+],
+[
+"#061B36",
+"Midnight",
+0.17
+],
+[
+"#2D526F",
+"Slate",
+0.152
+],
+[
+"#929A9E",
+"Gray",
+0.144
+],
+[
+"#D0CBC6",
+"Silver",
+0.127
+]
+],
+"sat": 0.389
+},
 "rails-to-the-last-light": {
 "bytes": 777018,
 "families": {
@@ -5839,6 +6247,120 @@
 ]
 ],
 "sat": 0.06
+},
+"starship-blueprints-desktop": {
+"bytes": 2062883,
+"families": {
+"blue": 0.337,
+"neutral": 0.167,
+"orange": 0.296
+},
+"lum": 113.7,
+"palette": [
+[
+"#0F2B43",
+"Navy",
+0.218
+],
+[
+"#677681",
+"Gray",
+0.167
+],
+[
+"#C3B3A4",
+"Sand",
+0.16
+],
+[
+"#E0CBB7",
+"Beige",
+0.136
+],
+[
+"#2B3541",
+"Charcoal",
+0.119
+]
+],
+"sat": 0.268
+},
+"starship-blueprints-i": {
+"bytes": 1214715,
+"families": {
+"neutral": 0.362,
+"orange": 0.364
+},
+"lum": 165.9,
+"palette": [
+[
+"#BFB0A2",
+"Sand",
+0.23
+],
+[
+"#8B7F74",
+"Gray",
+0.183
+],
+[
+"#A6988C",
+"Sand",
+0.179
+],
+[
+"#E1D1C1",
+"Beige",
+0.135
+]
+],
+"sat": 0.129
+},
+"starship-blueprints-ii": {
+"bytes": 1219394,
+"families": {
+"blue": 0.5
+},
+"lum": 84.5,
+"palette": [
+[
+"#0E466C",
+"Navy",
+0.268
+],
+[
+"#6C8DA4",
+"Gray",
+0.116
+],
+[
+"#315F80",
+"Slate",
+0.116
+]
+],
+"sat": 0.286
+},
+"starship-blueprints-iii": {
+"bytes": 1003697,
+"families": {
+"blue": 0.25,
+"orange": 0.117
+},
+"lum": 47.6,
+"palette": [
+[
+"#121D29",
+"Midnight",
+0.25
+],
+[
+"#6F5740",
+"Brown",
+0.117
+]
+],
+"sat": 0.129
 },
 "stay-in-the-glow": {
 "bytes": 1048651,
