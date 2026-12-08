@@ -254,6 +254,7 @@
       "city-canyons-iii"
     ],
     "intro": "Three views straight down the same city canyon: a stormy orange sunset, a rainy neon night and a foggy golden morning.",
-    "question": "Sunset, night or morning: which city mood is on your lock screen, I, II or III?"
+    "question": "Sunset, night or morning: which city mood is on your lock screen, I, II or III?",
+    "desktop": "city-canyons-desktop"
   }
 ]
