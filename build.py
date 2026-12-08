@@ -579,11 +579,20 @@ def build():
   <span class="lock-bar"></span></div>
   <button class="preview-close" type="button" data-close aria-label="Close preview">&times;</button>
 </dialog>"""
+        def pager_card(x, kind):
+            new = kind == "new"
+            word = "Newer" if new else "Older"
+            thumb = f'<span class="pg-pic"><img src="{esc(x["thumb"])}" alt="" loading="lazy" decoding="async"></span>'
+            arrow = f'<span class="pg-arrow" aria-hidden="true">{"&larr;" if new else "&rarr;"}</span>'
+            sparks = '<i class="pg-spark" aria-hidden="true">✦</i><i class="pg-spark" aria-hidden="true">✦</i><i class="pg-spark" aria-hidden="true">✦</i>' if new else ""
+            text = f'<span class="pg-txt"><span class="pg-word">{word}</span><span class="pg-title">{esc(x["title"])}</span></span>'
+            inner = (arrow + thumb + text) if new else (text + thumb + arrow)
+            return f'<a class="pg pg-{kind}" href="{x["url"]}" aria-label="{word} wallpaper: {esc(x["title"])}">{inner}{sparks}</a>'
         pager = ""
         if newer:
-            pager += f'<a href="{newer["url"]}">&larr; Newer</a>'
+            pager += pager_card(newer, "new")
         if older:
-            pager += f'<a href="{older["url"]}">Older &rarr;</a>'
+            pager += pager_card(older, "old")
         info = infos.get(w["slug"])
         src_file = ROOT / "static" / w["image"].lstrip("/") if w["image"].startswith("/") else None
         specs = pageinfo.specs_html(w, info, src_file.stat().st_size) if (is_orig and src_file and src_file.exists()) else ""
