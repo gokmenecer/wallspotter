@@ -237,11 +237,12 @@ time { color: var(--muted); font-size: 14px; }
 .hint a { color: var(--muted); }
 /* Newer / Older: capsule buttons with the neighbour's thumbnail, no looping motion.
    Newer = gold letters, sparkles and a gold ring; Older = worn stamp letters on old paper, sepia photo. */
-.pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 24px; }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; max-width: 600px; }
 .pg { position: relative; display: inline-flex; align-items: center; gap: 12px; padding: 7px 18px 7px 10px; border-radius: 999px;
-      text-decoration: none; max-width: calc(50% - 7px); min-width: 0; transition: transform .25s ease, box-shadow .3s ease; }
+      height: 76px; text-decoration: none; min-width: 0; transition: transform .25s ease, box-shadow .3s ease; }
 .pg:hover { transform: translateY(-2px); }
-.pg-old { margin-left: auto; padding: 7px 10px 7px 18px; }
+.pg-old { grid-column: 2; justify-content: flex-end; padding: 7px 10px 7px 18px; }
+.pg-new .pg-txt, .pg-old .pg-txt { flex: 1; }
 .pg-pic { flex: none; display: block; width: 58px; height: 58px; border-radius: 50%; }
 .pg-pic img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .pg-txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -281,7 +282,7 @@ time { color: var(--muted); font-size: 14px; }
 @media (prefers-reduced-motion: reduce) { .pg, .pg-old .pg-pic img { transition: none; } .pg:hover { transform: none; } }
 @media (max-width: 760px) {
   .pager { gap: 10px; }
-  .pg { gap: 9px; padding: 6px 12px 6px 6px; } .pg-old { padding: 6px 6px 6px 12px; }
+  .pg { gap: 9px; height: 60px; padding: 6px 12px 6px 6px; } .pg-old { padding: 6px 6px 6px 12px; }
   .pg-pic { width: 44px; height: 44px; } .pg-arrow { display: none; }
   .pg-word { font-size: 14px; letter-spacing: .14em; } .pg-old .pg-word { font-size: 15px; } .pg-title { font-size: 12.5px; }
   .pg-spark:nth-of-type(3) { left: 56px; }
