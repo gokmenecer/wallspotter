@@ -235,38 +235,61 @@ time { color: var(--muted); font-size: 14px; }
 .btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--text); }
 .hint { color: var(--muted); font-size: 14px; max-width: 46ch; }
 .hint a { color: var(--muted); }
-/* Newer / Older: picture buttons. Newer shimmers, Older looks like an aged photo that comes back to life on hover. */
-.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
-.pg { position: relative; display: flex; align-items: flex-end; min-height: 104px; border-radius: var(--radius); overflow: hidden;
-      text-decoration: none; color: #fff; border: 1px solid var(--line); isolation: isolate;
-      transition: transform .25s ease, box-shadow .35s ease; }
-.pg-old { grid-column: 2; }
-.pg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: filter .6s ease, transform .6s ease; }
-.pg::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(0,0,0,.8), rgba(0,0,0,.25) 75%); }
-.pg-txt { text-shadow: 0 1px 10px rgba(0,0,0,.7); }
-.pg-txt { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; min-width: 0; }
-.pg-txt small { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
-.pg-txt b { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pg-old .pg-txt { margin-left: auto; text-align: right; }
+/* Newer / Older: capsule buttons with the neighbour's thumbnail.
+   Newer = gold letters with a moving shine, sparkles and a turning gold ring; Older = worn stamp letters on old paper, sepia photo. */
+.pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 24px; }
+.pg { position: relative; display: inline-flex; align-items: center; gap: 12px; padding: 7px 18px 7px 10px; border-radius: 999px;
+      text-decoration: none; max-width: calc(50% - 7px); min-width: 0; transition: transform .25s ease, box-shadow .3s ease; }
 .pg:hover { transform: translateY(-2px); }
-.pg:hover img { transform: scale(1.04); }
-/* Newer: a slow sweep of light and a soft glow */
-.pg-new::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.38) 50%, transparent 65%);
-  background-size: 250% 100%; background-position: 130% 0; animation: pg-shine 3.6s ease-in-out infinite; mix-blend-mode: soft-light; }
-.pg-new { box-shadow: 0 0 0 1px rgba(255,214,140,.35), 0 0 18px rgba(255,196,110,.25); }
-.pg-new:hover { box-shadow: 0 0 0 1px rgba(255,214,140,.6), 0 0 30px rgba(255,196,110,.5); }
-.pg-new img { filter: saturate(1.15) brightness(1.05); }
-@keyframes pg-shine { 0% { background-position: 130% 0; } 55%, 100% { background-position: -30% 0; } }
-/* Older: sepia, faded, grain and vignette; colours return on hover */
-.pg-old img { filter: sepia(.8) saturate(.55) contrast(.9) brightness(.88); }
-.pg-old::after { content: ""; position: absolute; inset: 0; pointer-events: none; transition: opacity .6s ease;
-  background: radial-gradient(ellipse at center, transparent 45%, rgba(40,25,10,.55) 100%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-.pg-old:hover img { filter: none; }
-.pg-old:hover::after { opacity: 0; }
-@media (prefers-reduced-motion: reduce) { .pg-new::after { animation: none; } .pg, .pg img { transition: none; } }
-@media (max-width: 760px) { .pager { gap: 10px; } .pg { min-height: 88px; } .pg-txt b { font-size: 13.5px; } }
+.pg-old { margin-left: auto; padding: 7px 10px 7px 18px; }
+.pg-pic { flex: none; display: block; width: 58px; height: 58px; border-radius: 50%; }
+.pg-pic img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.pg-txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pg-old .pg-txt { text-align: right; }
+.pg-word { font-size: 17px; line-height: 1; letter-spacing: .2em; text-transform: uppercase; }
+.pg-title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pg-arrow { font-size: 18px; flex: none; }
+/* Newer */
+.pg-new { background: #16120d; border: 1px solid rgba(255,206,120,.45); box-shadow: 0 0 20px rgba(255,190,90,.25), inset 0 0 14px rgba(255,190,90,.1); }
+.pg-new:hover { box-shadow: 0 0 30px rgba(255,190,90,.45), inset 0 0 14px rgba(255,190,90,.15); }
+.pg-new .pg-word { font-weight: 800;
+  background: linear-gradient(100deg, #b8862e 0%, #ffe7a3 25%, #fff 32%, #ffd36b 40%, #b8862e 60%, #ffe7a3 85%, #b8862e 100%);
+  background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: pg-shine 3.2s linear infinite; filter: drop-shadow(0 0 5px rgba(255,200,100,.5)); }
+.pg-new .pg-title { color: #f3e6c8; }
+.pg-new .pg-arrow { color: #ffd98a; filter: drop-shadow(0 0 4px rgba(255,200,100,.7)); }
+.pg-new .pg-pic { padding: 3px; background: conic-gradient(from var(--pg-a), #ffd36b, #fff4d1, #ff9f5a, #ffd36b);
+  animation: pg-spin 4s linear infinite; box-shadow: 0 0 12px rgba(255,190,90,.5); }
+.pg-new .pg-pic img { border: 2px solid #16120d; }
+.pg-spark { position: absolute; color: #fff3c9; font-style: normal; font-size: 11px; pointer-events: none;
+  text-shadow: 0 0 6px #ffd36b; animation: pg-tw 2.4s ease-in-out infinite; opacity: 0; }
+.pg-spark:nth-of-type(1) { top: 3px; right: 22px; }
+.pg-spark:nth-of-type(2) { bottom: 4px; right: 48%; font-size: 8px; animation-delay: .8s; }
+.pg-spark:nth-of-type(3) { top: 8px; left: 76px; font-size: 8px; animation-delay: 1.6s; }
+@property --pg-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes pg-spin { to { --pg-a: 360deg; } }
+@keyframes pg-shine { to { background-position: -250% 0; } }
+@keyframes pg-tw { 0%, 100% { opacity: 0; transform: scale(.4); } 50% { opacity: 1; transform: scale(1); } }
+/* Older */
+.pg-old { background: #e9dcc3; border: 1px dashed #a88a5f; color: #4a3220; box-shadow: inset 0 0 18px rgba(120,85,40,.35); isolation: isolate; }
+.pg-old::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; opacity: .5;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .15 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"); }
+.pg-old:hover { box-shadow: inset 0 0 18px rgba(120,85,40,.35), 0 8px 18px rgba(60,40,20,.25); }
+.pg-old .pg-word { font: 700 18px/1 Georgia, "Times New Roman", serif; letter-spacing: .22em; display: inline-block; transform: rotate(-1.5deg); transform-origin: right;
+  --pg-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3 -0.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-mask-image: var(--pg-noise); mask-image: var(--pg-noise); -webkit-mask-size: 120px; mask-size: 120px; }
+.pg-old .pg-title { font-family: Georgia, "Times New Roman", serif; color: #5b4128; }
+.pg-old .pg-arrow { font-family: Georgia, serif; opacity: .75; }
+.pg-old .pg-pic img { filter: sepia(.85) saturate(.5) contrast(.9); box-shadow: 0 0 0 3px #f3e9d6, 0 0 0 4px #b39a72; transition: filter .5s ease; }
+.pg-old:hover .pg-pic img { filter: none; }
+@media (prefers-reduced-motion: reduce) { .pg-new .pg-word, .pg-new .pg-pic, .pg-spark { animation: none; } .pg-spark { display: none; } }
+@media (max-width: 760px) {
+  .pager { gap: 10px; }
+  .pg { gap: 9px; padding: 6px 12px 6px 6px; } .pg-old { padding: 6px 6px 6px 12px; }
+  .pg-pic { width: 44px; height: 44px; } .pg-arrow { display: none; }
+  .pg-word { font-size: 14px; letter-spacing: .14em; } .pg-old .pg-word { font-size: 15px; } .pg-title { font-size: 12.5px; }
+  .pg-spark:nth-of-type(3) { left: 56px; }
+}
 
 /* text pages */
 .prose { max-width: 760px; padding-top: 24px; }

@@ -580,10 +580,14 @@ def build():
   <button class="preview-close" type="button" data-close aria-label="Close preview">&times;</button>
 </dialog>"""
         def pager_card(x, kind):
-            label = "&larr; Newer" if kind == "new" else "Older &rarr;"
-            return (f'<a class="pg pg-{kind}" href="{x["url"]}" aria-label="{"Newer" if kind == "new" else "Older"} wallpaper: {esc(x["title"])}">'
-                    f'<img src="{esc(x["thumb"])}" alt="" loading="lazy" decoding="async">'
-                    f'<span class="pg-txt"><small>{label}</small><b>{esc(x["title"])}</b></span></a>')
+            new = kind == "new"
+            word = "Newer" if new else "Older"
+            thumb = f'<span class="pg-pic"><img src="{esc(x["thumb"])}" alt="" loading="lazy" decoding="async"></span>'
+            arrow = f'<span class="pg-arrow" aria-hidden="true">{"&larr;" if new else "&rarr;"}</span>'
+            sparks = '<i class="pg-spark" aria-hidden="true">✦</i><i class="pg-spark" aria-hidden="true">✦</i><i class="pg-spark" aria-hidden="true">✦</i>' if new else ""
+            text = f'<span class="pg-txt"><span class="pg-word">{word}</span><span class="pg-title">{esc(x["title"])}</span></span>'
+            inner = (arrow + thumb + text) if new else (text + thumb + arrow)
+            return f'<a class="pg pg-{kind}" href="{x["url"]}" aria-label="{word} wallpaper: {esc(x["title"])}">{inner}{sparks}</a>'
         pager = ""
         if newer:
             pager += pager_card(newer, "new")
