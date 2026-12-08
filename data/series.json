@@ -243,5 +243,17 @@
     "intro": "Three wild spirits in black sumi ink: a lion under a gold sun, a wolf under a silver moon and a stag under a copper sky.",
     "question": "Lion, wolf or stag: which spirit guards your lock screen, I, II or III?",
     "desktop": "ink-spirits-desktop"
+  },
+  {
+    "id": "city-canyons-2026-12-08",
+    "title": "City Canyons",
+    "date": "2026-12-08",
+    "slugs": [
+      "city-canyons-i",
+      "city-canyons-ii",
+      "city-canyons-iii"
+    ],
+    "intro": "Three views straight down the same city canyon: a stormy orange sunset, a rainy neon night and a foggy golden morning.",
+    "question": "Sunset, night or morning: which city mood is on your lock screen, I, II or III?"
   }
 ]
