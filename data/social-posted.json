@@ -1532,5 +1532,11 @@
   "series": "city-canyons-2026-12-08",
   "threads_4k": "series",
   "facebook": "off"
+ },
+ "city-canyons-desktop": {
+  "facebook": "off",
+  "instagram": "17902951320395689",
+  "threads": "18100104068676900",
+  "threads_4k": "18123314329784373"
  }
 }
