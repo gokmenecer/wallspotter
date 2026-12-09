@@ -275,5 +275,15 @@
   "tries": 1,
   "instagram": "18000706722119427",
   "threads": "18120748319096693"
+ },
+ "2026-12-09": {
+  "slugs": [
+   "liquid-strata-iii",
+   "liquid-strata-ii",
+   "liquid-strata-i",
+   "liquid-strata-desktop"
+  ],
+  "status": "pending",
+  "tries": 1
  }
 }
