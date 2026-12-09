@@ -256,5 +256,17 @@
     "intro": "Three views straight down the same city canyon: a stormy orange sunset, a rainy neon night and a foggy golden morning.",
     "question": "Sunset, night or morning: which city mood is on your lock screen, I, II or III?",
     "desktop": "city-canyons-desktop"
+  },
+  {
+    "id": "liquid-strata-2026-12-09",
+    "title": "Liquid Strata",
+    "date": "2026-12-09",
+    "slugs": [
+      "liquid-strata-i",
+      "liquid-strata-ii",
+      "liquid-strata-iii"
+    ],
+    "intro": "Three glossy liquid gel landscapes, flowing from ember red to molten gold to pearl light.",
+    "question": "Ember, gold or pearl: which flow goes on your lock screen, I, II or III?"
   }
 ]
