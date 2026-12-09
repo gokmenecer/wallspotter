@@ -267,6 +267,7 @@
       "liquid-strata-iii"
     ],
     "intro": "Three glossy liquid gel landscapes, flowing from ember red to molten gold to pearl light.",
-    "question": "Ember, gold or pearl: which flow goes on your lock screen, I, II or III?"
+    "question": "Ember, gold or pearl: which flow goes on your lock screen, I, II or III?",
+    "desktop": "liquid-strata-desktop"
   }
 ]
