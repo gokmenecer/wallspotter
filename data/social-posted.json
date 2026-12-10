@@ -1563,6 +1563,28 @@
  "liquid-strata-desktop": {
   "facebook": "off",
   "instagram": "18000353361059427",
-  "threads": "18053216834701583"
+  "threads": "18053216834701583",
+  "threads_4k": "18022292873984042"
+ },
+ "launch-towers-i": {
+  "instagram": "18146284675714759",
+  "threads": "18140152645679424",
+  "series": "launch-towers-2026-12-10",
+  "threads_4k": "series",
+  "facebook": "off"
+ },
+ "launch-towers-ii": {
+  "instagram": "18146284675714759",
+  "threads": "18140152645679424",
+  "series": "launch-towers-2026-12-10",
+  "threads_4k": "series",
+  "facebook": "off"
+ },
+ "launch-towers-iii": {
+  "instagram": "18146284675714759",
+  "threads": "18140152645679424",
+  "series": "launch-towers-2026-12-10",
+  "threads_4k": "series",
+  "facebook": "off"
  }
 }
