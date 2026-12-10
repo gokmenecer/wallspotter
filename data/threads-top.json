@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "window_days": 30,
  "posts": [
   {
@@ -23,7 +23,7 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
-   "views": 208,
+   "views": 212,
    "title": "Neon Eclipse Ring ✨"
   },
   {
@@ -49,18 +49,6 @@
    "quotes": 0,
    "views": 150,
    "title": "First Snow on a Lone Pine ✨"
-  },
-  {
-   "slug": "the-drifting-lantern",
-   "permalink": "https://www.threads.com/@wallspotterr/post/DfkhZYbGAuv",
-   "date": "2026-11-10",
-   "score": 4,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 1,
-   "views": 88,
-   "title": "The Drifting Lantern ✨"
   },
   {
    "slug": "neon-arch",
@@ -179,7 +167,7 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
-   "views": 415,
+   "views": 416,
    "title": "Neon Ripples ✨"
   },
   {
@@ -203,7 +191,7 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
-   "views": 246,
+   "views": 249,
    "title": "Ink Spirits I – Desktop ✨"
   },
   {
@@ -239,8 +227,20 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
-   "views": 234,
+   "views": 237,
    "title": "Ink Spirits II – Desktop ✨"
+  },
+  {
+   "slug": "whale-in-the-blue-light",
+   "permalink": "https://www.threads.com/@wallspotterr/post/Dfu1q4nHDWL",
+   "date": "2026-11-14",
+   "score": 2,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "views": 234,
+   "title": "Whale in the Blue Light ✨"
   }
  ]
 }
