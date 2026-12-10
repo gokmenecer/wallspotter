@@ -269,5 +269,17 @@
     "intro": "Three glossy liquid gel landscapes, flowing from ember red to molten gold to pearl light.",
     "question": "Ember, gold or pearl: which flow goes on your lock screen, I, II or III?",
     "desktop": "liquid-strata-desktop"
+  },
+  {
+    "id": "launch-towers-2026-12-10",
+    "title": "Launch Towers",
+    "date": "2026-12-10",
+    "slugs": [
+      "launch-towers-i",
+      "launch-towers-ii",
+      "launch-towers-iii"
+    ],
+    "intro": "Three moments of the same retro rocket: a calm dawn under the moon, a searchlit night before launch and a golden sunset liftoff.",
+    "question": "Dawn, night or liftoff: which launch goes on your lock screen, I, II or III?"
   }
 ]
