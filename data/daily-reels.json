@@ -287,5 +287,14 @@
   "tries": 1,
   "instagram": "17919529056472601",
   "threads": "17883958164632047"
+ },
+ "2026-12-10": {
+  "slugs": [
+   "launch-towers-iii",
+   "launch-towers-ii",
+   "launch-towers-i"
+  ],
+  "status": "pending",
+  "tries": 1
  }
 }
