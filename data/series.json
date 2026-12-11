@@ -281,5 +281,17 @@
     ],
     "intro": "Three moments of the same retro rocket: a calm dawn under the moon, a searchlit night before launch and a golden sunset liftoff.",
     "question": "Dawn, night or liftoff: which launch goes on your lock screen, I, II or III?"
+  },
+  {
+    "id": "molten-gaze-2026-12-11",
+    "title": "Molten Gaze",
+    "date": "2026-12-11",
+    "slugs": [
+      "molten-gaze-i",
+      "molten-gaze-ii",
+      "molten-gaze-iii"
+    ],
+    "intro": "Three glossy paint studies of one gaze, from gold and navy to crimson rose-gold and emerald chrome.",
+    "question": "Gold, crimson or emerald: which gaze goes on your lock screen, I, II or III?"
   }
 ]
