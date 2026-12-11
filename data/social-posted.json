@@ -1607,5 +1607,11 @@
   "series": "molten-gaze-2026-12-11",
   "threads_4k": "series",
   "facebook": "off"
+ },
+ "molten-gaze-desktop": {
+  "facebook": "off",
+  "instagram": "17962050561276384",
+  "threads": "18203755843387740",
+  "threads_4k": "18024200249956543"
  }
 }
