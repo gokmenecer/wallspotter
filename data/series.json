@@ -292,6 +292,7 @@
       "molten-gaze-iii"
     ],
     "intro": "Three glossy paint studies of one gaze, from gold and navy to crimson rose-gold and emerald chrome.",
-    "question": "Gold, crimson or emerald: which gaze goes on your lock screen, I, II or III?"
+    "question": "Gold, crimson or emerald: which gaze goes on your lock screen, I, II or III?",
+    "desktop": "molten-gaze-desktop"
   }
 ]
