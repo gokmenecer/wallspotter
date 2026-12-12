@@ -294,5 +294,17 @@
     "intro": "Three glossy paint studies of one gaze, from gold and navy to crimson rose-gold and emerald chrome.",
     "question": "Gold, crimson or emerald: which gaze goes on your lock screen, I, II or III?",
     "desktop": "molten-gaze-desktop"
+  },
+  {
+    "id": "quiet-grit-2026-12-12",
+    "title": "Quiet Grit",
+    "date": "2026-12-12",
+    "slugs": [
+      "quiet-grit-i",
+      "quiet-grit-ii",
+      "quiet-grit-iii"
+    ],
+    "intro": "Three hand-set typography studies in charcoal, orange and cream: Keep Going, Small Steps and Breathe, Focus, Begin.",
+    "question": "Which line do you need to hear this week: I, II or III?"
   }
 ]
