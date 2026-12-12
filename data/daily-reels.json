@@ -298,5 +298,15 @@
   "tries": 1,
   "instagram": "18113310572216041",
   "threads": "17916810531570013"
+ },
+ "2026-12-11": {
+  "slugs": [
+   "molten-gaze-iii",
+   "molten-gaze-ii",
+   "molten-gaze-i",
+   "molten-gaze-desktop"
+  ],
+  "status": "pending",
+  "tries": 1
  }
 }
