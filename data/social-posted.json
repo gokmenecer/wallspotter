@@ -1634,5 +1634,11 @@
   "series": "quiet-grit-2026-12-12",
   "threads_4k": "series",
   "facebook": "off"
+ },
+ "quiet-grit-desktop": {
+  "facebook": "off",
+  "instagram": "18207775750330384",
+  "threads": "18078146726757263",
+  "threads_4k": "18135086272877738"
  }
 }
