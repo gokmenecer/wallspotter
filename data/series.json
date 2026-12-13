@@ -307,5 +307,17 @@
     "intro": "Three hand-set typography studies in charcoal, orange and cream: Keep Going, Small Steps and Breathe, Focus, Begin.",
     "question": "Which line do you need to hear this week: I, II or III?",
     "desktop": "quiet-grit-desktop"
+  },
+  {
+    "id": "paper-reefs-2026-12-13",
+    "title": "Paper Reefs",
+    "date": "2026-12-13",
+    "slugs": [
+      "paper-reefs-i",
+      "paper-reefs-ii",
+      "paper-reefs-iii"
+    ],
+    "intro": "Three layered cut-paper coral reefs: sunlit turquoise shallows, a glowing twilight with jellyfish and a golden sunset.",
+    "question": "Shallows, twilight or sunset: which reef dives onto your lock screen, I, II or III?"
   }
 ]
