@@ -318,6 +318,7 @@
       "paper-reefs-iii"
     ],
     "intro": "Three layered cut-paper coral reefs: sunlit turquoise shallows, a glowing twilight with jellyfish and a golden sunset.",
-    "question": "Shallows, twilight or sunset: which reef dives onto your lock screen, I, II or III?"
+    "question": "Shallows, twilight or sunset: which reef dives onto your lock screen, I, II or III?",
+    "desktop": "paper-reefs-desktop"
   }
 ]
