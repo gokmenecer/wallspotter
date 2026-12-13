@@ -1661,5 +1661,11 @@
   "series": "paper-reefs-2026-12-13",
   "threads_4k": "series",
   "facebook": "off"
+ },
+ "paper-reefs-desktop": {
+  "facebook": "off",
+  "instagram": "18124467575058596",
+  "threads": "17970092811247817",
+  "threads_4k": "17992028499121433"
  }
 }
