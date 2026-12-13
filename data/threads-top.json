@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "window_days": 30,
  "posts": [
   {
@@ -27,18 +27,6 @@
    "title": "First Snow on a Lone Pine ✨"
   },
   {
-   "slug": "velvet-dusk-waves",
-   "permalink": "https://www.threads.com/@wallspotterr/post/DfrqKAWFma6",
-   "date": "2026-11-13",
-   "score": 3,
-   "likes": 1,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0,
-   "views": 279,
-   "title": "Velvet Dusk Waves ✨"
-  },
-  {
    "slug": "drifting-white-feather",
    "permalink": "https://www.threads.com/@wallspotterr/post/DgC-GVUFt1A",
    "date": "2026-11-22",
@@ -63,18 +51,6 @@
    "title": "Lone Lotus on a Teal Lake ✨"
   },
   {
-   "slug": "balloon-above-paper-clouds",
-   "permalink": "https://www.threads.com/@wallspotterr/post/DfrSYhFmxkl",
-   "date": "2026-11-13",
-   "score": 3,
-   "likes": 1,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0,
-   "views": 113,
-   "title": "Balloon Above Paper Clouds ✨"
-  },
-  {
    "slug": "black-eclipse-over-still-water",
    "permalink": "https://www.threads.com/@wallspotterr/post/Df4C--nlazW",
    "date": "2026-11-18",
@@ -95,7 +71,7 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
-   "views": 73,
+   "views": 74,
    "title": "Lone Walker Before the Giant Wave ✨"
   },
   {
@@ -107,7 +83,7 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
-   "views": 563,
+   "views": 566,
    "title": "Crumpled Paper Dusk ✨"
   },
   {
@@ -191,7 +167,7 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
-   "views": 208,
+   "views": 209,
    "title": "Ink Spirits III – Desktop ✨"
   },
   {
@@ -215,8 +191,20 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
-   "views": 198,
+   "views": 200,
    "title": "Storm Glow – Desktop ✨"
+  },
+  {
+   "slug": "pastel-ink-bloom-dark",
+   "permalink": "https://www.threads.com/@wallspotterr/post/DgIHnOuG9ad",
+   "date": "2026-11-24",
+   "score": 2,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "views": 200,
+   "title": "Pastel Ink Bloom Dark ✨"
   },
   {
    "slug": "paper-cosmos-desktop",
@@ -231,16 +219,28 @@
    "title": "Paper Cosmos – Desktop ✨"
   },
   {
-   "slug": "pastel-ink-bloom-dark",
-   "permalink": "https://www.threads.com/@wallspotterr/post/DgIHnOuG9ad",
-   "date": "2026-11-24",
+   "slug": "molten-gaze-desktop",
+   "permalink": "https://www.threads.com/@wallspotterr/post/Dgz8f1Hlkjp",
+   "date": "2026-12-11",
    "score": 2,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
-   "views": 197,
-   "title": "Pastel Ink Bloom Dark ✨"
+   "views": 191,
+   "title": "Molten Gaze – Desktop ✨"
+  },
+  {
+   "slug": "frosted-teal-glass-waves",
+   "permalink": "https://www.threads.com/@wallspotterr/post/DgNTReOjskq",
+   "date": "2026-11-26",
+   "score": 2,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "views": 178,
+   "title": "Frosted Teal Glass Waves ✨"
   }
  ]
 }
