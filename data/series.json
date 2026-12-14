@@ -331,6 +331,7 @@
       "storm-beacons-iii"
     ],
     "intro": "Three painted lighthouses through one storm: a raging night, a violet dusk as the clouds break and a golden morning after.",
-    "question": "Night storm, violet dusk or golden morning: which beacon lights up your lock screen, I, II or III?"
+    "question": "Night storm, violet dusk or golden morning: which beacon lights up your lock screen, I, II or III?",
+    "desktop": "storm-beacons-desktop"
   }
 ]
