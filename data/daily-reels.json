@@ -334,5 +334,15 @@
   "tries": 1,
   "instagram": "18140864782815485",
   "threads": "18113727788574642"
+ },
+ "2026-12-14": {
+  "slugs": [
+   "storm-beacons-iii",
+   "storm-beacons-ii",
+   "storm-beacons-i",
+   "storm-beacons-desktop"
+  ],
+  "status": "pending",
+  "tries": 1
  }
 }
