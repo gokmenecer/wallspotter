@@ -320,5 +320,17 @@
     "intro": "Three layered cut-paper coral reefs: sunlit turquoise shallows, a glowing twilight with jellyfish and a golden sunset.",
     "question": "Shallows, twilight or sunset: which reef dives onto your lock screen, I, II or III?",
     "desktop": "paper-reefs-desktop"
+  },
+  {
+    "id": "storm-beacons-2026-12-14",
+    "title": "Storm Beacons",
+    "date": "2026-12-14",
+    "slugs": [
+      "storm-beacons-i",
+      "storm-beacons-ii",
+      "storm-beacons-iii"
+    ],
+    "intro": "Three painted lighthouses through one storm: a raging night, a violet dusk as the clouds break and a golden morning after.",
+    "question": "Night storm, violet dusk or golden morning: which beacon lights up your lock screen, I, II or III?"
   }
 ]
