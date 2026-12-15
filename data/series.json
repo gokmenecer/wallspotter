@@ -333,5 +333,17 @@
     "intro": "Three painted lighthouses through one storm: a raging night, a violet dusk as the clouds break and a golden morning after.",
     "question": "Night storm, violet dusk or golden morning: which beacon lights up your lock screen, I, II or III?",
     "desktop": "storm-beacons-desktop"
+  },
+  {
+    "id": "bold-shadows-2026-12-15",
+    "title": "Bold Shadows",
+    "date": "2026-12-15",
+    "slugs": [
+      "bold-shadows-i",
+      "bold-shadows-ii",
+      "bold-shadows-iii"
+    ],
+    "intro": "Three small paper figures with big dreams: a boat that casts a tall ship, a cat that casts a lion and a lizard that casts a dragon.",
+    "question": "Ship, lion or dragon: which shadow is yours, I, II or III?"
   }
 ]
