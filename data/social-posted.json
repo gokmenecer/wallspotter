@@ -1715,5 +1715,11 @@
   "series": "bold-shadows-2026-12-15",
   "threads_4k": "series",
   "facebook": "off"
+ },
+ "bold-shadows-desktop": {
+  "facebook": "off",
+  "instagram": "18006962444796215",
+  "threads": "18109473641203146",
+  "threads_4k": "18014078036782024"
  }
 }
