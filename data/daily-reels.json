@@ -358,5 +358,15 @@
   "tries": 1,
   "instagram": "18037590014913517",
   "threads": "18104737487197662"
+ },
+ "2026-12-16": {
+  "slugs": [
+   "fog-crossings-iii",
+   "fog-crossings-ii",
+   "fog-crossings-i",
+   "fog-crossings-desktop"
+  ],
+  "status": "pending",
+  "tries": 1
  }
 }
