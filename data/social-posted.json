@@ -1742,5 +1742,11 @@
   "series": "fog-crossings-2026-12-16",
   "threads_4k": "series",
   "facebook": "off"
+ },
+ "fog-crossings-desktop": {
+  "facebook": "off",
+  "instagram": "18159581047547438",
+  "threads": "17876872500640769",
+  "threads_4k": "18075079580501785"
  }
 }
