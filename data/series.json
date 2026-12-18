@@ -359,5 +359,17 @@
     "intro": "Three crossings of one imaginary bridge: lamplit blue hour, golden sunrise and a snowy full-moon night.",
     "question": "Blue hour, sunrise or moonlight: when would you cross, I, II or III?",
     "desktop": "fog-crossings-desktop"
+  },
+  {
+    "id": "summit-hours-2026-12-18",
+    "title": "Summit Hours",
+    "date": "2026-12-18",
+    "slugs": [
+      "summit-hours-i",
+      "summit-hours-ii",
+      "summit-hours-iii"
+    ],
+    "intro": "One snow-capped peak, three hours of light: pastel dawn, coral sunset and silver moonlight.",
+    "question": "Dawn, sunset or moonlight: which hour do you climb, I, II or III?"
   }
 ]
