@@ -1769,5 +1769,11 @@
   "series": "summit-hours-2026-12-18",
   "threads_4k": "series",
   "facebook": "off"
+ },
+ "summit-hours-desktop": {
+  "facebook": "off",
+  "instagram": "17974622334198139",
+  "threads": "18116283806579047",
+  "threads_4k": "18152335774572506"
  }
 }
