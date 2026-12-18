@@ -7703,6 +7703,43 @@
 ],
 "sat": 0.33
 },
+"summit-hours-desktop": {
+"bytes": 771766,
+"families": {
+"blue": 0.388,
+"neutral": 0.314,
+"red": 0.155
+},
+"lum": 81.5,
+"palette": [
+[
+"#0D2A47",
+"Navy",
+0.217
+],
+[
+"#294261",
+"Navy",
+0.171
+],
+[
+"#514E67",
+"Slate",
+0.164
+],
+[
+"#B17C91",
+"Sand",
+0.155
+],
+[
+"#876579",
+"Gray",
+0.15
+]
+],
+"sat": 0.303
+},
 "summit-hours-i": {
 "bytes": 402013,
 "families": {

@@ -370,6 +370,7 @@
       "summit-hours-iii"
     ],
     "intro": "One snow-capped peak, three hours of light: pastel dawn, coral sunset and silver moonlight.",
-    "question": "Dawn, sunset or moonlight: which hour do you climb, I, II or III?"
+    "question": "Dawn, sunset or moonlight: which hour do you climb, I, II or III?",
+    "desktop": "summit-hours-desktop"
   }
 ]
