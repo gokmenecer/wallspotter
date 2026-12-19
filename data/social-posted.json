@@ -1796,5 +1796,11 @@
   "series": "mirror-groves-2026-12-19",
   "threads_4k": "series",
   "facebook": "off"
+ },
+ "mirror-groves-desktop": {
+  "facebook": "off",
+  "instagram": "18114978064924455",
+  "threads": "18020537018977038",
+  "threads_4k": "18436797598148473"
  }
 }
