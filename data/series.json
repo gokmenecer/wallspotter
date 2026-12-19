@@ -372,5 +372,17 @@
     "intro": "One snow-capped peak, three hours of light: pastel dawn, coral sunset and silver moonlight.",
     "question": "Dawn, sunset or moonlight: which hour do you climb, I, II or III?",
     "desktop": "summit-hours-desktop"
+  },
+  {
+    "id": "mirror-groves-2026-12-19",
+    "title": "Mirror Groves",
+    "date": "2026-12-19",
+    "slugs": [
+      "mirror-groves-i",
+      "mirror-groves-ii",
+      "mirror-groves-iii"
+    ],
+    "intro": "Three island groves on mirror-still lakes: autumn mist, coral sunset and a quiet aurora night.",
+    "question": "Misty morning, sunset or aurora night: which reflection goes on your lock screen, I, II or III?"
   }
 ]
