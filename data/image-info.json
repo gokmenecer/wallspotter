@@ -4081,6 +4081,44 @@
 ],
 "sat": 0.481
 },
+"mirror-groves-desktop": {
+"bytes": 1052831,
+"families": {
+"neutral": 0.36,
+"orange": 0.158,
+"red": 0.123,
+"teal": 0.261
+},
+"lum": 102.0,
+"palette": [
+[
+"#0C3846",
+"Navy",
+0.261
+],
+[
+"#474956",
+"Slate",
+0.186
+],
+[
+"#967B6F",
+"Gray",
+0.174
+],
+[
+"#E4C2B0",
+"Beige",
+0.158
+],
+[
+"#9A5445",
+"Rust",
+0.123
+]
+],
+"sat": 0.354
+},
 "mirror-groves-i": {
 "bytes": 640636,
 "families": {
