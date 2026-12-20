@@ -1823,5 +1823,11 @@
   "series": "event-horizons-2026-12-20",
   "threads_4k": "series",
   "facebook": "off"
+ },
+ "event-horizons-desktop": {
+  "facebook": "off",
+  "instagram": "18098477612492450",
+  "threads": "18121038950583327",
+  "threads_4k": "18381529399211222"
  }
 }
