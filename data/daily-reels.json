@@ -394,5 +394,15 @@
   "tries": 1,
   "instagram": "18108130259039901",
   "threads": "18031174091948900"
+ },
+ "2026-12-20": {
+  "slugs": [
+   "event-horizons-iii",
+   "event-horizons-ii",
+   "event-horizons-i",
+   "event-horizons-desktop"
+  ],
+  "status": "pending",
+  "tries": 1
  }
 }
