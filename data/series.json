@@ -385,5 +385,17 @@
     "intro": "Three island groves on mirror-still lakes: autumn mist, coral sunset and a quiet aurora night.",
     "question": "Misty morning, sunset or aurora night: which reflection goes on your lock screen, I, II or III?",
     "desktop": "mirror-groves-desktop"
+  },
+  {
+    "id": "event-horizons-2026-12-20",
+    "title": "Event Horizons",
+    "date": "2026-12-20",
+    "slugs": [
+      "event-horizons-i",
+      "event-horizons-ii",
+      "event-horizons-iii"
+    ],
+    "intro": "Three glowing voids in deep space: ember gold, icy blue and violet rose.",
+    "question": "Gold, blue or violet: which color should the next series be?"
   }
 ]
