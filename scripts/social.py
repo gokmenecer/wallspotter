@@ -451,6 +451,11 @@ def cmd_dailyreel_prepare():
     if day not in state:
         items = daily_items(day)
         state[day] = {"slugs": [w["slug"] for w in items], "status": "pending"}
+    if "track" not in state[day]:   # a different AmbiDance song every day, in rotation
+        import tracks
+        t = tracks.next_track([d.get("track") for _, d in sorted(state.items()) if d.get("track")])
+        if t:
+            state[day]["track"] = t["file"]
     state[day]["tries"] = state[day].get("tries", 0) + 1
     DAILY.write_text(json.dumps(state, indent=1) + "\n")
     print(f"{day}: {len(state[day]['slugs'])} wallpapers -> pending (try {state[day]['tries']})")
@@ -459,10 +464,12 @@ def cmd_dailyreel_prepare():
             f.write(f"day={day}\n")
 
 
-def daily_captions(n, when="Today's"):
-    th = (f"{when} {n} new wallpapers ✨\n\nWhich one is your favorite? Tell me the number 👇"
+def daily_captions(n, when="Today's", song=None):
+    """Captions of the recap Reel. The song credit is the second line, so it shows before Instagram's "... more"."""
+    music = f"🎵 Music: {song['artist']} – {song['title']} (our own track)\n" if song else ""
+    th = (f"{when} {n} new wallpapers ✨\n{music.replace(' (our own track)', '')}\nWhich one is your favorite? Tell me the number 👇"
           f"\n\nFree full-res downloads 👉 wallspotter.com")
-    ig = (f"{when} {n} new wallpapers on WallSpotter ✨\n\nWhich one is your favorite? Tell me the number 👇\n\n"
+    ig = (f"{when} {n} new wallpapers on WallSpotter ✨\n{music}\nWhich one is your favorite? Tell me the number 👇\n\n"
           f"Free full-resolution downloads at wallspotter.com (link in bio) 🖼️\n\n{SAVE_NOTE}\n\n")
     return ig, th
 
@@ -480,7 +487,11 @@ def cmd_dailyreel_post():
         items = [by_slug[s] for s in d["slugs"] if s in by_slug]
         now = istanbul_now()
         late = day != now.strftime("%Y-%m-%d") and now.hour >= 3   # caught up the next day
-        ig, th = daily_captions(len(items), "Yesterday's" if late else "Today's")
+        song = None
+        if d.get("track"):
+            import tracks
+            song = tracks.track_info(d["track"])
+        ig, th = daily_captions(len(items), "Yesterday's" if late else "Today's", song)
         topic = hashtags(items, False).split()[1:4]   # topic tags of the day
         ig += " ".join(["#wallpaper"] + [t for t in topic if t not in ("#lockscreen", "#wallpaper")][:3] + ["#aiart"])
         for p, fn, text in (("instagram", post_instagram_reel, ig), ("threads", post_threads_video, th)):
