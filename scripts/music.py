@@ -273,3 +273,45 @@ def make_track(path, seconds, style="house", seed=0):
     with wave.open(str(path), "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((out * 32767).astype("<i2").tobytes())
+
+
+# ---------- cutting Gökmen's own AmbiDance tracks (rotation and credits: scripts/tracks.py) ----------
+import subprocess as _sp
+
+from tracks import MUSIC_DIR  # noqa: E402,F401  (media.py uses music.MUSIC_DIR)
+
+
+def _decode(path, sr=11025):
+    raw = _sp.run(["ffmpeg", "-loglevel", "error", "-i", str(path), "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
+                  check=True, capture_output=True).stdout
+    return np.frombuffer(raw, dtype=np.float32), sr
+
+
+def best_start(path, seconds):
+    """Start time of the most energetic stretch of `seconds`, preferring one that begins on a rise (a drop or chorus)."""
+    x, sr = _decode(path)
+    hop = sr // 2                                   # 0.5 s steps
+    n = len(x) // hop
+    rms = np.sqrt(np.array([np.mean(x[i * hop:(i + 1) * hop] ** 2) for i in range(n)]) + 1e-12)
+    win = int(np.ceil(seconds * 2))
+    if n <= win + 4:
+        return 0.0
+    csum = np.concatenate([[0], np.cumsum(rms)])
+    best, best_s = -1.0, 0
+    for s in range(8, n - win - 2):                 # skip the first 4 s (intro) and keep 1 s spare at the end
+        body = (csum[s + win] - csum[s]) / win
+        rise = (csum[s + 8] - csum[s]) / 8 - (csum[s] - csum[s - 8]) / 8
+        score = body + 0.6 * max(0.0, rise)
+        if score > best:
+            best, best_s = score, s
+    return best_s * 0.5
+
+
+def cut_track(src, dst, seconds, fade_in=0.8, fade_out=2.5):
+    """WAV of `seconds` from the best part of `src`, faded in/out and loudness-normalised for Instagram (-14 LUFS)."""
+    start = best_start(src, seconds)
+    af = (f"afade=t=in:d={fade_in},afade=t=out:st={max(0.0, seconds - fade_out):.2f}:d={fade_out},"
+          "loudnorm=I=-14:TP=-1.5:LRA=11")
+    _sp.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start:.2f}", "-t", f"{seconds:.2f}", "-i", str(src),
+             "-af", af, "-ar", "44100", "-ac", "2", str(dst)], check=True)
+    return start

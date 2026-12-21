@@ -451,6 +451,11 @@ def cmd_dailyreel_prepare():
     if day not in state:
         items = daily_items(day)
         state[day] = {"slugs": [w["slug"] for w in items], "status": "pending"}
+    if "track" not in state[day]:   # a different AmbiDance song every day, in rotation
+        import tracks
+        t = tracks.next_track([d.get("track") for _, d in sorted(state.items()) if d.get("track")])
+        if t:
+            state[day]["track"] = t["file"]
     state[day]["tries"] = state[day].get("tries", 0) + 1
     DAILY.write_text(json.dumps(state, indent=1) + "\n")
     print(f"{day}: {len(state[day]['slugs'])} wallpapers -> pending (try {state[day]['tries']})")
@@ -482,6 +487,14 @@ def cmd_dailyreel_post():
         late = day != now.strftime("%Y-%m-%d") and now.hour >= 3   # caught up the next day
         ig, th = daily_captions(len(items), "Yesterday's" if late else "Today's")
         topic = hashtags(items, False).split()[1:4]   # topic tags of the day
+        song = None
+        if d.get("track"):
+            import tracks
+            song = tracks.track_info(d["track"])
+        if song:
+            credit = f"🎵 Music: {song['artist']} – {song['title']} (our own track)"
+            ig += credit + "\n\n"
+            th = th.replace("\n\nFree full-res", f"\n\n🎵 {song['artist']} – {song['title']}\n\nFree full-res", 1)
         ig += " ".join(["#wallpaper"] + [t for t in topic if t not in ("#lockscreen", "#wallpaper")][:3] + ["#aiart"])
         for p, fn, text in (("instagram", post_instagram_reel, ig), ("threads", post_threads_video, th)):
             if p in d:
