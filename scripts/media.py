@@ -422,6 +422,45 @@ def _cover_frame(src, t_frac, W=1080, H=1920):
     return src.resize((W, H), Image.BICUBIC, box=(x, 0, x + W / s, src.height))
 
 
+def _recap_grid(srcs, size=(1080, 1920)):
+    """All of the day's wallpapers as a numbered collage under 'Which one is your favorite?'."""
+    W, H = size
+    canvas = _backdrop(srcs[0][0], W, H, 0.3)
+    d = ImageDraw.Draw(canvas, "RGBA")
+    n = len(srcs)
+    cols = 1 if n == 1 else (2 if n <= 4 else 3)
+    rows = -(-n // cols)
+    top, bottom, gap = 300, 330, 26
+    cw = (W - 2 * 70 - gap * (cols - 1)) / cols
+    ch = min(cw * 16 / 9, (H - top - bottom - gap * (rows - 1)) / rows)
+    cw = min(cw, ch * 9 / 16) if n > 1 else cw
+    gw = cols * cw + (cols - 1) * gap
+    x0 = (W - gw) / 2
+    y0 = top + ((H - top - bottom) - (rows * ch + (rows - 1) * gap)) / 2
+    badge = _font(44)
+    for i, (im, _) in enumerate(srcs):
+        r, c = divmod(i, cols)
+        if r == rows - 1 and n % cols:   # centre an incomplete last row
+            xoff = (cols - n % cols) * (cw + gap) / 2
+        else:
+            xoff = 0
+        x, y = int(x0 + xoff + c * (cw + gap)), int(y0 + r * (ch + gap))
+        tile = _cover(im, int(cw), int(ch))
+        mask = Image.new("L", tile.size, 0)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, tile.width - 1, tile.height - 1), radius=26, fill=255)
+        canvas.paste(tile, (x, y), mask)
+        label = str(i + 1)
+        tw = d.textlength(label, font=badge)
+        d.ellipse((x + 18, y + 18, x + 18 + 76, y + 18 + 76), fill=(0, 0, 0, 150))
+        d.text((x + 18 + (76 - tw) / 2, y + 30), label, font=badge, fill=(255, 255, 255, 245))
+    for text, fs, y in (("Which one is your favorite?", 62, 150), ("Tell me the number", 50, H - 290),
+                        ("Free downloads · wallspotter.com", 42, H - 200)):
+        f = _font(fs)
+        tw = d.textlength(text, font=f)
+        d.text(((W - tw) / 2, y), text, font=f, fill=(250, 250, 250))
+    return canvas
+
+
 def make_daily_reel(items, dst_path, seed=0, min_seconds=31, fade=0.6, end=3.5, fps=30, track=None):
     """items: list of (image_path, wide). A >= min_seconds vertical 1080x1920 video:
     phone wallpapers fill the screen with a slow zoom; desktop wallpapers appear on a monitor,
@@ -433,15 +472,32 @@ def make_daily_reel(items, dst_path, seed=0, min_seconds=31, fade=0.6, end=3.5, 
         with Image.open(p) as im:
             srcs.append((im.convert("RGB"), wide))
     n = len(srcs)
-    # each wallpaper gets the same share of the time; desktop ones split it into two shots
-    per = max(3.2, (min_seconds - end + fade * n) / n)
-    shots = []   # (kind, image, number, duration)
-    for i, (s, wide) in enumerate(srcs):
-        if wide:
-            shots.append(("still", _recap_slide(s, True, i + 1, n), per * 0.5 + fade / 2))
-            shots.append(("pan", (s, i + 1), per * 0.5 + fade / 2))
-        else:
-            shots.append(("still", _recap_slide(s, False, i + 1, n), per))
+    # each wallpaper gets the same share of the time (3.2-7 s); desktop ones split it into two shots.
+    # Longer videos (min_seconds 61 with our own songs) repeat the wallpapers, then hold a numbered collage.
+    per = min(7.0, max(3.2, (min_seconds - end + fade * n) / n))
+    slides = [(_recap_slide(s, wide, i + 1, n), s, wide, i + 1) for i, (s, wide) in enumerate(srcs)]
+
+    def one_pass():
+        out = []
+        for img, s, wide, num in slides:
+            if wide:
+                out.append(("still", img, per * 0.5 + fade / 2))
+                out.append(("pan", (s, num), per * 0.5 + fade / 2))
+            else:
+                out.append(("still", img, per))
+        return out
+
+    def length(sh):
+        return sum(x[2] for x in sh) - fade * (len(sh) - 1)
+
+    shots = one_pass()   # (kind, image, duration)
+    passes = 1
+    while length(shots) + end + 6 < min_seconds - 8 and passes < 8:
+        shots += one_pass()
+        passes += 1
+    rest = min_seconds - length(shots) - end + 2 * fade
+    if rest > 1.5:
+        shots.append(("still", _recap_grid(srcs), max(5.0, rest)))
     shots.append(("still", _recap_end(srcs[0][0]), end))
     starts, acc = [], 0.0
     for _, _, d in shots:
