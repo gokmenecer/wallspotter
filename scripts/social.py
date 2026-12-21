@@ -626,6 +626,64 @@ def cmd_engagement():
             print(f"{x[0]} likes={x[1]:>3} comments={x[2]:>3} {x[3]}  {x[4]}")
 
 
+def cmd_reach():
+    """Read only: Instagram reach/views per post and per week, and account reach of followers vs non-followers
+    (non-follower reach shows whether posts are recommended outside the followers, e.g. in Explore / Reels)."""
+    from datetime import date, datetime, timedelta
+    sec = load_secrets(); tok = sec["page_token"]
+    posts, url, params = [], f"{GRAPH}/{IG_USER_ID}/media", dict(fields="caption,like_count,comments_count,timestamp,media_type,media_product_type", limit=100, access_token=tok)
+    while url and len(posts) < 400:
+        r = call("GET", url, **params)
+        for m in r.get("data", []):
+            if m.get("timestamp", "") >= "2026-11-01":
+                posts.append(m)
+        nxt = (r.get("paging") or {}).get("next")
+        url, params = (nxt.split("?")[0], dict(urllib.parse.parse_qsl(nxt.split("?", 1)[1]))) if nxt else (None, None)
+    for m in posts:
+        try:
+            ins = call("GET", f"{GRAPH}/{m['id']}/insights", metric="reach,views,saved,shares", access_token=tok)
+            for d in ins.get("data", []):
+                m[d["name"]] = (d.get("values") or [{}])[0].get("value", d.get("total_value", {}).get("value", 0))
+        except RuntimeError as e:
+            m["err"] = str(e)[:120]
+    weeks = {}
+    for m in posts:
+        d = date.fromisoformat(m["timestamp"][:10])
+        wk = d - timedelta(days=d.weekday())
+        kind = "REEL" if m.get("media_product_type") == "REELS" else m.get("media_type", "?")
+        weeks.setdefault((str(wk), kind), []).append(m)
+    print("week_start kind posts avg_reach avg_views avg_likes avg_saves")
+    for (wk, kind), ms in sorted(weeks.items()):
+        avg = lambda k: sum(x.get(k, 0) or 0 for x in ms) / len(ms)
+        print(f"{wk} {kind:9} {len(ms):3} {avg('reach'):8.1f} {avg('views'):8.1f} {avg('like_count'):6.2f} {avg('saved'):5.2f}")
+    errs = [m for m in posts if "err" in m]
+    if errs:
+        print("insights not readable for", len(errs), "posts:", errs[0]["err"])
+    print("top 10 by reach:")
+    for m in sorted(posts, key=lambda x: -(x.get("reach") or 0))[:10]:
+        print(f"  {m['timestamp'][:10]} reach={m.get('reach')} views={m.get('views')} likes={m.get('like_count')}  {(m.get('caption') or '').splitlines()[0][:50]}")
+    # account level: followers vs non-followers, per week
+    start = date(2026, 11, 3)
+    print("account reach by week (follower / non_follower):")
+    while start < date.today():
+        end = min(start + timedelta(days=7), date.today())
+        try:
+            r = call("GET", f"{GRAPH}/{IG_USER_ID}/insights", metric="reach", period="day", metric_type="total_value",
+                     breakdown="follow_type", since=int(datetime(start.year, start.month, start.day).timestamp()),
+                     until=int(datetime(end.year, end.month, end.day).timestamp()), access_token=tok)
+            res = {}
+            for d in r.get("data", []):
+                for b in (d.get("total_value") or {}).get("breakdowns", []):
+                    for row in b.get("results", []):
+                        res[row["dimension_values"][0]] = row["value"]
+                if not res:
+                    res["total"] = (d.get("total_value") or {}).get("value")
+            print(f"  {start} {res}")
+        except RuntimeError as e:
+            print(f"  {start} not readable: {str(e)[:160]}"); break
+        start = end
+
+
 def cmd_unpublish():
     """Delete the social posts of wallpapers that were removed from data/wallpapers.csv."""
     sec = load_secrets()
@@ -663,4 +721,4 @@ def cmd_daily():
 
 
 if __name__ == "__main__":
-    {"post": cmd_post, "check": cmd_check, "refresh": cmd_refresh, "stats": cmd_stats, "daily": cmd_daily, "engagement": cmd_engagement, "unpublish": cmd_unpublish, "dailyreel-prepare": cmd_dailyreel_prepare, "dailyreel-due": cmd_dailyreel_due, "dailyreel-post": cmd_dailyreel_post}[sys.argv[1] if len(sys.argv) > 1 else "post"]()
+    {"post": cmd_post, "check": cmd_check, "refresh": cmd_refresh, "stats": cmd_stats, "daily": cmd_daily, "engagement": cmd_engagement, "reach": cmd_reach, "unpublish": cmd_unpublish, "dailyreel-prepare": cmd_dailyreel_prepare, "dailyreel-due": cmd_dailyreel_due, "dailyreel-post": cmd_dailyreel_post}[sys.argv[1] if len(sys.argv) > 1 else "post"]()
