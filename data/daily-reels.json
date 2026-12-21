@@ -406,5 +406,16 @@
   "tries": 1,
   "instagram": "18115898066364260",
   "threads": "17981638845158325"
+ },
+ "2026-12-21": {
+  "slugs": [
+   "frozen-lightning-iii",
+   "frozen-lightning-ii",
+   "frozen-lightning-i",
+   "frozen-lightning-desktop"
+  ],
+  "status": "pending",
+  "track": "fade-into-the-sound.m4a",
+  "tries": 1
  }
 }
