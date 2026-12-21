@@ -96,7 +96,7 @@ def short(text, limit):
     return cut + "…"
 
 
-# topic word in title/description -> hashtag (first matches win; up to 3 per post)
+# topic word in title/description -> hashtag (the first match wins; one per post)
 TOPIC_TAGS = [
     (("neon",), "#neonwallpaper"), (("gradient",), "#gradientwallpaper"),
     (("mountain", "peak", "valley", "hill"), "#mountainwallpaper"),
@@ -107,32 +107,58 @@ TOPIC_TAGS = [
     (("flower", "rose", "petal", "blossom", "bloom"), "#flowerwallpaper"),
     (("rain", "drop", "glass", "frost"), "#rainwallpaper"),
     (("desert", "dune", "sand"), "#desertwallpaper"),
+    (("city", "skyline", "tower", "street"), "#citywallpaper"),
     (("minimal", "calm", "soft", "simple"), "#minimalwallpaper"),
     (("abstract", "layer", "paint", "fluid", "liquid", "swirl"), "#abstractwallpaper"),
     (("3d", "render", "sculpt", "stone", "marble", "metal"), "#3dwallpaper"),
-    (("dark", "night", "midnight", "shadow", "black"), "#darkwallpaper"),
-    (("blue",), "#bluewallpaper"), (("purple", "violet", "lavender"), "#purplewallpaper"),
-    (("pink", "rose"), "#pinkaesthetic"), (("orange", "amber", "ember", "fire"), "#orangeaesthetic"),
-    (("green", "emerald", "teal"), "#greenaesthetic"), (("aesthetic", "dreamy", "pastel"), "#aestheticwallpaper"),
+    (("aesthetic", "dreamy", "pastel"), "#aestheticwallpaper"),
 ]
+
+# main colour of the image itself (scripts/pageinfo.py palette) -> hashtag
+COLOR_TAGS = {"red": "#redwallpaper", "orange": "#orangewallpaper", "yellow": "#yellowwallpaper",
+              "green": "#greenwallpaper", "teal": "#tealwallpaper", "blue": "#bluewallpaper",
+              "purple": "#purplewallpaper", "pink": "#pinkwallpaper"}
+
+
+def color_tag(items):
+    """Colour hashtag from the measured palette: the strongest colour family, or black/dark/white for neutral images."""
+    try:
+        import pageinfo
+        cache = pageinfo.load_cache(ROOT)
+        infos = [pageinfo.info_for(ROOT, w, cache) for w in items]
+    except Exception as e:
+        print(f"colour tag skipped: {e}")
+        return None
+    infos = [i for i in infos if i]
+    if not infos:
+        return None
+    fam, lum = {}, sum(i["lum"] for i in infos) / len(infos)
+    for i in infos:
+        for k, v in i["families"].items():
+            fam[k] = fam.get(k, 0) + v / len(infos)
+    colours = sorted(((v, k) for k, v in fam.items() if k in COLOR_TAGS), reverse=True)
+    if colours and (colours[0][0] >= 0.25 or fam.get("neutral", 0) < 0.5):
+        return COLOR_TAGS[colours[0][1]]
+    return ("#blackwallpaper" if lum < 60 else "#darkwallpaper" if lum < 120 else "#greywallpaper" if lum < 185
+            else "#whitewallpaper")
 
 
 def hashtags(items, wide):
-    """Five hashtags made for this post: format tag, up to three topic tags, #aiart."""
+    """Five hashtags (Instagram's limit since Dec 2025), made for this post:
+    format tag, one topic tag, the image's colour, #wallspotter, #aiart. data/hashtags.json can override one wallpaper."""
     override = json.loads(HASHTAG_FILE.read_text()) if HASHTAG_FILE.exists() else {}
     if len(items) == 1 and override.get(items[0]["slug"]):
         return override[items[0]["slug"]]
     text = " ".join(f"{w['title']} {w['description']}" for w in items).lower()
     tags = ["#desktopwallpaper" if wide else "#iphonewallpaper"]
-    for words, tag in TOPIC_TAGS:
-        if len(tags) == 4:
-            break
-        if tag not in tags and any(wd in text for wd in words):
-            tags.append(tag)
-    for filler in ("#4kwallpaper" if wide else "#lockscreen", "#wallpaper", "#aestheticwallpaper"):
-        if len(tags) < 4 and filler not in tags:
-            tags.append(filler)
-    return " ".join(tags + ["#aiart"])
+    topic = next((tag for words, tag in TOPIC_TAGS if any(wd in text for wd in words)), None)
+    tags.append(topic or ("#4kwallpaper" if wide else "#lockscreen"))
+    colour = color_tag(items)
+    if colour and colour not in tags:
+        tags.append(colour)
+    else:
+        tags.append("#aestheticwallpaper")
+    return " ".join(tags + ["#wallspotter", "#aiart"])
 
 
 def captions(w, wide):
@@ -492,8 +518,8 @@ def cmd_dailyreel_post():
             import tracks
             song = tracks.track_info(d["track"])
         ig, th = daily_captions(len(items), "Yesterday's" if late else "Today's", song)
-        topic = hashtags(items, False).split()[1:4]   # topic tags of the day
-        ig += " ".join(["#wallpaper"] + [t for t in topic if t not in ("#lockscreen", "#wallpaper")][:3] + ["#aiart"])
+        day_tags = hashtags(items, False).split()[1:]   # topic, colour, #wallspotter, #aiart of the day
+        ig += " ".join(["#wallpaper"] + day_tags)
         for p, fn, text in (("instagram", post_instagram_reel, ig), ("threads", post_threads_video, th)):
             if p in d:
                 continue
