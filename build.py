@@ -360,8 +360,7 @@ def make_media(walls):
         dst = OUT / "assets" / "reels" / f"daily-{day}.mp4"
         dst.parent.mkdir(parents=True, exist_ok=True)
         try:
-            media.make_daily_reel(items, dst, seed=int(day.replace("-", "")) % 997, track=d.get("track"),
-                                  min_seconds=61 if d.get("track") else 31)
+            media.make_daily_reel(items, dst, seed=int(day.replace("-", "")) % 997, track=d.get("track"), per_image=5.0)
             print(f"daily reel {day}: {len(items)} wallpapers")
         except Exception as e:
             print(f"daily reel {day} failed: {e}")

@@ -461,7 +461,7 @@ def _recap_grid(srcs, size=(1080, 1920)):
     return canvas
 
 
-def make_daily_reel(items, dst_path, seed=0, min_seconds=31, fade=0.6, end=3.5, fps=30, track=None):
+def make_daily_reel(items, dst_path, seed=0, min_seconds=31, fade=0.6, end=3.5, fps=30, track=None, per_image=None):
     """items: list of (image_path, wide). A >= min_seconds vertical 1080x1920 video:
     phone wallpapers fill the screen with a slow zoom; desktop wallpapers appear on a monitor,
     then full-screen with a slow pan. Numbered badges, crossfades and an end card.
@@ -474,7 +474,7 @@ def make_daily_reel(items, dst_path, seed=0, min_seconds=31, fade=0.6, end=3.5, 
     n = len(srcs)
     # each wallpaper gets the same share of the time (3.2-7 s); desktop ones split it into two shots.
     # Longer videos (min_seconds 61 with our own songs) repeat the wallpapers, then hold a numbered collage.
-    per = min(7.0, max(3.2, (min_seconds - end + fade * n) / n))
+    per = per_image or min(7.0, max(3.2, (min_seconds - end + fade * n) / n))   # 2026-12-21: 5 s each (per_image)
     slides = [(_recap_slide(s, wide, i + 1, n), s, wide, i + 1) for i, (s, wide) in enumerate(srcs)]
 
     def one_pass():
@@ -492,12 +492,15 @@ def make_daily_reel(items, dst_path, seed=0, min_seconds=31, fade=0.6, end=3.5, 
 
     shots = one_pass()   # (kind, image, duration)
     passes = 1
-    while length(shots) + end + 6 < min_seconds - 8 and passes < 8:
-        shots += one_pass()
-        passes += 1
-    rest = min_seconds - length(shots) - end + 2 * fade
-    if rest > 1.5:
-        shots.append(("still", _recap_grid(srcs), max(5.0, rest)))
+    if per_image:   # fixed time per wallpaper: one pass, then the numbered collage for 5 s
+        shots.append(("still", _recap_grid(srcs), 5.0 + fade))
+    else:           # stretch to min_seconds: repeat the wallpapers, then hold the collage
+        while length(shots) + end + 6 < min_seconds - 8 and passes < 8:
+            shots += one_pass()
+            passes += 1
+        rest = min_seconds - length(shots) - end + 2 * fade
+        if rest > 1.5:
+            shots.append(("still", _recap_grid(srcs), max(5.0, rest)))
     shots.append(("still", _recap_end(srcs[0][0]), end))
     starts, acc = [], 0.0
     for _, _, d in shots:
