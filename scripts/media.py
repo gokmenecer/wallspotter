@@ -261,17 +261,20 @@ def _recap_slide(src, wide, number, total, size=(1080, 1920)):
     f = _font(46)
     label = f"{number}/{total}"
     tw = d.textlength(label, font=f)
-    d.rounded_rectangle((48, 70, 48 + tw + 44, 70 + 72), radius=36, fill=(0, 0, 0, 120))
-    d.text((70, 80), label, font=f, fill=(255, 255, 255, 240))
+    d.rounded_rectangle((48, 230, 48 + tw + 44, 230 + 72), radius=36, fill=(0, 0, 0, 120))
+    d.text((70, 240), label, font=f, fill=(255, 255, 255, 240))
     return canvas
 
 
-def _recap_end(first, size=(1080, 1920)):
+def _recap_end(first, size=(1080, 1920), song=None):
     W, H = size
     canvas = _backdrop(first, W, H, 0.35)
     d = ImageDraw.Draw(canvas)
-    for text, fs, y in (("Which one is your favorite?", 64, H * 0.40), ("Tell me the number 👇".replace(" 👇", ""), 52, H * 0.40 + 100),
-                        ("Free downloads", 46, H * 0.58), ("wallspotter.com", 70, H * 0.58 + 70)):
+    lines = [("Which one is your favorite?", 64, H * 0.40), ("Tell me the number 👇".replace(" 👇", ""), 52, H * 0.40 + 100),
+             ("Free downloads", 46, H * 0.58), ("wallspotter.com", 70, H * 0.58 + 70)]
+    if song:
+        lines += [("Music", 34, H * 0.74), (song, 44, H * 0.74 + 50)]
+    for text, fs, y in lines:
         f = _font(fs)
         tw = d.textlength(text, font=f)
         d.text(((W - tw) / 2, y), text, font=f, fill=(250, 250, 250))
@@ -422,7 +425,7 @@ def _cover_frame(src, t_frac, W=1080, H=1920):
     return src.resize((W, H), Image.BICUBIC, box=(x, 0, x + W / s, src.height))
 
 
-def _recap_grid(srcs, size=(1080, 1920)):
+def _recap_grid(srcs, size=(1080, 1920), song=None):
     """All of the day's wallpapers as a numbered collage under 'Which one is your favorite?'."""
     W, H = size
     canvas = _backdrop(srcs[0][0], W, H, 0.3)
@@ -453,8 +456,11 @@ def _recap_grid(srcs, size=(1080, 1920)):
         tw = d.textlength(label, font=badge)
         d.ellipse((x + 18, y + 18, x + 18 + 76, y + 18 + 76), fill=(0, 0, 0, 150))
         d.text((x + 18 + (76 - tw) / 2, y + 30), label, font=badge, fill=(255, 255, 255, 245))
-    for text, fs, y in (("Which one is your favorite?", 62, 150), ("Tell me the number", 50, H - 290),
-                        ("Free downloads · wallspotter.com", 42, H - 200)):
+    lines = [("Which one is your favorite?", 62, 150), ("Tell me the number", 50, H - 290),
+             ("Free downloads · wallspotter.com", 42, H - 200)]
+    if song:
+        lines.append((f"♫ {song}", 36, H - 130))
+    for text, fs, y in lines:
         f = _font(fs)
         tw = d.textlength(text, font=f)
         d.text(((W - tw) / 2, y), text, font=f, fill=(250, 250, 250))
@@ -492,16 +498,21 @@ def make_daily_reel(items, dst_path, seed=0, min_seconds=31, fade=0.6, end=3.5, 
 
     shots = one_pass()   # (kind, image, duration)
     passes = 1
+    song = None
+    if track:
+        import tracks
+        info = tracks.track_info(track)
+        song = f"{info['artist']} – {info['title']}" if info else None
     if per_image:   # fixed time per wallpaper: one pass, then the numbered collage for 5 s
-        shots.append(("still", _recap_grid(srcs), 5.0 + fade))
+        shots.append(("still", _recap_grid(srcs, song=song), 5.0 + fade))
     else:           # stretch to min_seconds: repeat the wallpapers, then hold the collage
         while length(shots) + end + 6 < min_seconds - 8 and passes < 8:
             shots += one_pass()
             passes += 1
         rest = min_seconds - length(shots) - end + 2 * fade
         if rest > 1.5:
-            shots.append(("still", _recap_grid(srcs), max(5.0, rest)))
-    shots.append(("still", _recap_end(srcs[0][0]), end))
+            shots.append(("still", _recap_grid(srcs, song=song), max(5.0, rest)))
+    shots.append(("still", _recap_end(srcs[0][0], song=song), end))
     starts, acc = [], 0.0
     for _, _, d in shots:
         starts.append(acc)
@@ -514,8 +525,8 @@ def make_daily_reel(items, dst_path, seed=0, min_seconds=31, fade=0.6, end=3.5, 
         d = ImageDraw.Draw(img, "RGBA")
         label = f"{num}/{n}"
         tw = d.textlength(label, font=badge_font)
-        d.rounded_rectangle((48, 70, 48 + tw + 44, 142), radius=36, fill=(0, 0, 0, 120))
-        d.text((70, 80), label, font=badge_font, fill=(255, 255, 255, 240))
+        d.rounded_rectangle((48, 230, 48 + tw + 44, 302), radius=36, fill=(0, 0, 0, 120))
+        d.text((70, 240), label, font=badge_font, fill=(255, 255, 255, 240))
         return img
 
     def frame_of(i, t_local):
