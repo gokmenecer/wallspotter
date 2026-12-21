@@ -1850,5 +1850,11 @@
   "series": "frozen-lightning-2026-12-21",
   "threads_4k": "series",
   "facebook": "off"
+ },
+ "frozen-lightning-desktop": {
+  "facebook": "off",
+  "instagram": "18144639112632707",
+  "threads": "18113077805630310",
+  "threads_4k": "18024267614959633"
  }
 }
