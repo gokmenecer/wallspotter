@@ -398,5 +398,17 @@
     "intro": "Three glowing voids in deep space: ember gold, icy blue and violet rose.",
     "question": "Gold, blue or violet: which color should the next series be?",
     "desktop": "event-horizons-desktop"
+  },
+  {
+    "id": "frozen-lightning-2026-12-21",
+    "title": "Frozen Lightning",
+    "date": "2026-12-21",
+    "slugs": [
+      "frozen-lightning-i",
+      "frozen-lightning-ii",
+      "frozen-lightning-iii"
+    ],
+    "intro": "Three bolts of light frozen in dark ice: electric cyan, aurora green and molten rose-gold.",
+    "question": "Cold, aurora or warm: which spark is yours, I, II or III?"
   }
 ]

@@ -2464,6 +2464,114 @@
 ],
 "sat": 0.41
 },
+"frozen-lightning-i": {
+"bytes": 1168459,
+"families": {
+"blue": 0.565,
+"teal": 0.271
+},
+"lum": 75.5,
+"palette": [
+[
+"#031829",
+"Midnight",
+0.203
+],
+[
+"#0C5876",
+"Teal",
+0.193
+],
+[
+"#073A53",
+"Navy",
+0.169
+],
+[
+"#1684A8",
+"Teal",
+0.162
+],
+[
+"#38C4E0",
+"Turquoise",
+0.109
+]
+],
+"sat": 0.68
+},
+"frozen-lightning-ii": {
+"bytes": 1196389,
+"families": {
+"green": 0.112,
+"neutral": 0.23,
+"teal": 0.528
+},
+"lum": 74.0,
+"palette": [
+[
+"#03181C",
+"Black",
+0.23
+],
+[
+"#175A53",
+"Forest",
+0.195
+],
+[
+"#02322B",
+"Midnight",
+0.177
+],
+[
+"#258B76",
+"Teal",
+0.155
+],
+[
+"#4CD59D",
+"Turquoise",
+0.112
+]
+],
+"sat": 0.624
+},
+"frozen-lightning-iii": {
+"bytes": 1280708,
+"families": {
+"red": 0.891
+},
+"lum": 55.0,
+"palette": [
+[
+"#211017",
+"Black",
+0.213
+],
+[
+"#783B42",
+"Brown",
+0.185
+],
+[
+"#391C25",
+"Charcoal",
+0.172
+],
+[
+"#AD5D5F",
+"Rose",
+0.164
+],
+[
+"#53242C",
+"Charcoal",
+0.158
+]
+],
+"sat": 0.312
+},
 "galaxy-in-the-geode": {
 "bytes": 695903,
 "families": {
