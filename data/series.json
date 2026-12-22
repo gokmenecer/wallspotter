@@ -411,5 +411,17 @@
     "intro": "Three bolts of light frozen in dark ice: electric cyan, aurora green and molten rose-gold.",
     "question": "Cold, aurora or warm: which spark is yours, I, II or III?",
     "desktop": "frozen-lightning-desktop"
+  },
+  {
+    "id": "ink-currents-2026-12-22",
+    "title": "Ink Currents",
+    "date": "2026-12-22",
+    "slugs": [
+      "ink-currents-i",
+      "ink-currents-ii",
+      "ink-currents-iii"
+    ],
+    "intro": "Three moods of marbled ink: a navy and coral wave, an emerald and gold whirlpool and a soft rose-lavender cascade.",
+    "question": "Wave, whirlpool or waterfall: which current pulls you in, I, II or III?"
   }
 ]

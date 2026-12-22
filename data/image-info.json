@@ -3340,6 +3340,115 @@
 ],
 "sat": 0.453
 },
+"ink-currents-i": {
+"bytes": 1371222,
+"families": {
+"blue": 0.382,
+"orange": 0.469
+},
+"lum": 141.8,
+"palette": [
+[
+"#1B3B5B",
+"Navy",
+0.227
+],
+[
+"#DBC5B4",
+"Beige",
+0.171
+],
+[
+"#F9E9D7",
+"Ivory",
+0.166
+],
+[
+"#456F8F",
+"Slate",
+0.155
+],
+[
+"#B58676",
+"Sand",
+0.132
+]
+],
+"sat": 0.399
+},
+"ink-currents-ii": {
+"bytes": 1248005,
+"families": {
+"green": 0.604,
+"neutral": 0.226
+},
+"lum": 67.7,
+"palette": [
+[
+"#03120E",
+"Black",
+0.226
+],
+[
+"#2C4A2C",
+"Forest",
+0.182
+],
+[
+"#11281A",
+"Midnight",
+0.153
+],
+[
+"#637747",
+"Olive",
+0.152
+],
+[
+"#9CA770",
+"Sand",
+0.118
+]
+],
+"sat": 0.335
+},
+"ink-currents-iii": {
+"bytes": 948116,
+"families": {
+"blue": 0.167,
+"pink": 0.342,
+"purple": 0.361
+},
+"lum": 175.4,
+"palette": [
+[
+"#D0C6DD",
+"Silver",
+0.204
+],
+[
+"#966895",
+"Gray",
+0.192
+],
+[
+"#D4DFEE",
+"Ivory",
+0.167
+],
+[
+"#AC9DC6",
+"Lavender",
+0.158
+],
+[
+"#D2A4BD",
+"Silver",
+0.15
+]
+],
+"sat": 0.251
+},
 "ink-spirits-desktop": {
 "bytes": 2013641,
 "families": {
