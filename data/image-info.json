@@ -10141,6 +10141,42 @@
 ],
 "sat": 0.273
 },
+"winter-express-desktop": {
+"bytes": 1955637,
+"families": {
+"blue": 0.396,
+"neutral": 0.496
+},
+"lum": 74.1,
+"palette": [
+[
+"#3C3D4D",
+"Charcoal",
+0.236
+],
+[
+"#192537",
+"Midnight",
+0.231
+],
+[
+"#49576C",
+"Slate",
+0.166
+],
+[
+"#7D7780",
+"Gray",
+0.15
+],
+[
+"#6A6169",
+"Slate",
+0.111
+]
+],
+"sat": 0.158
+},
 "winter-express-i": {
 "bytes": 992783,
 "families": {
