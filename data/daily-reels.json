@@ -424,12 +424,15 @@
   "slugs": [
    "ink-currents-iii",
    "ink-currents-ii",
-   "ink-currents-i"
+   "ink-currents-i",
+   "ink-currents-desktop"
   ],
-  "status": "posted",
+  "status": "pending",
   "track": "fade-into-the-sound-alt.m4a",
-  "tries": 1,
-  "instagram": "18142395355652139",
-  "threads": "17982660360143744"
+  "tries": 0,
+  "replaced": {
+   "instagram": "18142395355652139",
+   "threads": "17982660360143744"
+  }
  }
 }
