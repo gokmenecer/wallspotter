@@ -3340,6 +3340,38 @@
 ],
 "sat": 0.453
 },
+"ink-currents-desktop": {
+"bytes": 1921087,
+"families": {
+"neutral": 0.452,
+"orange": 0.16,
+"red": 0.148
+},
+"lum": 162.0,
+"palette": [
+[
+"#4F495B",
+"Slate",
+0.226
+],
+[
+"#B89D9E",
+"Sand",
+0.225
+],
+[
+"#FBECDC",
+"Ivory",
+0.16
+],
+[
+"#E1CFCE",
+"Blush",
+0.148
+]
+],
+"sat": 0.224
+},
 "ink-currents-i": {
 "bytes": 1371222,
 "families": {
