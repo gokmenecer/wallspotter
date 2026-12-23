@@ -11,7 +11,7 @@ on:
       mode:
         description: "post = share new wallpapers, check = test tokens, refresh = renew Threads token, stats = Threads top posts"
         type: choice
-        options: [check, post, refresh, stats, engagement, reach, unpublish]
+        options: [check, post, refresh, stats, engagement, reach, metatoken, unpublish]
         default: check
 
 permissions:
@@ -36,6 +36,7 @@ jobs:
       - name: Run
         env:
           SOCIAL_KEY: ${{ secrets.SOCIAL_KEY }}
+          META_TOKEN: ${{ inputs.mode == 'metatoken' && secrets.META_TOKEN || '' }}
         run: |
           case "${{ github.event_name }}" in
             schedule) mode=daily ;;

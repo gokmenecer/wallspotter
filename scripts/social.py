@@ -684,6 +684,41 @@ def cmd_reach():
         start = end
 
 
+def cmd_metatoken():
+    """Replace the Instagram/Facebook page token (e.g. after Meta invalidated the session).
+    Reads a fresh user token from the META_TOKEN secret (made by Gökmen in Graph API Explorer), turns it into a
+    long-lived one when the app id/secret are stored, takes the Page token from it, tests Instagram and saves it
+    encrypted. Never prints a token. With no META_TOKEN it only lists which secret names are stored."""
+    sec = load_secrets()
+    new = os.environ.get("META_TOKEN", "").strip()
+    if not new:
+        print("stored secret names:", sorted(sec)); return
+    app_id = sec.get("app_id") or sec.get("meta_app_id")
+    app_secret = sec.get("app_secret") or sec.get("meta_app_secret")
+    user_tok = new
+    if app_id and app_secret:
+        r = call("GET", f"{GRAPH}/oauth/access_token", grant_type="fb_exchange_token", client_id=app_id,
+                 client_secret=app_secret, fb_exchange_token=new)
+        user_tok = r["access_token"]
+        print("user token exchanged for a long-lived one")
+    else:
+        print("::warning::no app id/secret stored; the page token will be short-lived")
+    page = call("GET", f"{GRAPH}/{FB_PAGE_ID}", fields="name,access_token", access_token=user_tok)
+    page_tok = page["access_token"]
+    ig = call("GET", f"{GRAPH}/{IG_USER_ID}", fields="username", access_token=page_tok)
+    dbg = {}
+    if app_id and app_secret:
+        try:
+            dbg = call("GET", f"{GRAPH}/debug_token", input_token=page_tok, access_token=f"{app_id}|{app_secret}").get("data", {})
+        except RuntimeError:
+            pass
+    sec["page_token"] = page_tok
+    save_secrets(sec)
+    exp = dbg.get("expires_at")
+    print(f"new page token saved: page {page['name']}, Instagram @{ig['username']}, "
+          f"expires {'never' if exp == 0 else exp}, scopes {dbg.get('scopes')}")
+
+
 def cmd_unpublish():
     """Delete the social posts of wallpapers that were removed from data/wallpapers.csv."""
     sec = load_secrets()
@@ -721,4 +756,4 @@ def cmd_daily():
 
 
 if __name__ == "__main__":
-    {"post": cmd_post, "check": cmd_check, "refresh": cmd_refresh, "stats": cmd_stats, "daily": cmd_daily, "engagement": cmd_engagement, "reach": cmd_reach, "unpublish": cmd_unpublish, "dailyreel-prepare": cmd_dailyreel_prepare, "dailyreel-due": cmd_dailyreel_due, "dailyreel-post": cmd_dailyreel_post}[sys.argv[1] if len(sys.argv) > 1 else "post"]()
+    {"post": cmd_post, "check": cmd_check, "refresh": cmd_refresh, "stats": cmd_stats, "daily": cmd_daily, "engagement": cmd_engagement, "reach": cmd_reach, "metatoken": cmd_metatoken, "unpublish": cmd_unpublish, "dailyreel-prepare": cmd_dailyreel_prepare, "dailyreel-due": cmd_dailyreel_due, "dailyreel-post": cmd_dailyreel_post}[sys.argv[1] if len(sys.argv) > 1 else "post"]()
