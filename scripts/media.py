@@ -486,7 +486,15 @@ def make_daily_reel(items, dst_path, seed=0, min_seconds=31, fade=0.6, end=3.5, 
     def one_pass():
         out = []
         for img, s, wide, num in slides:
-            if wide:
+            if per_image:
+                # 2026-12-23: each wallpaper is fully on screen (no crossfade) for at least per_image seconds;
+                # the fades come on top. Desktop: a short monitor shot, then the full-screen view for per_image.
+                if wide:
+                    out.append(("still", img, per * 0.5 + 2 * fade))
+                    out.append(("pan", (s, num), per + 2 * fade))
+                else:
+                    out.append(("still", img, per + 2 * fade))
+            elif wide:
                 out.append(("still", img, per * 0.5 + fade / 2))
                 out.append(("pan", (s, num), per * 0.5 + fade / 2))
             else:
@@ -504,7 +512,7 @@ def make_daily_reel(items, dst_path, seed=0, min_seconds=31, fade=0.6, end=3.5, 
         info = tracks.track_info(track)
         song = f"{info['artist']} – {info['title']}" if info else None
     if per_image:   # fixed time per wallpaper: one pass, then the numbered collage for 5 s
-        shots.append(("still", _recap_grid(srcs, song=song), 5.0 + fade))
+        shots.append(("still", _recap_grid(srcs, song=song), 5.0 + 2 * fade))
     else:           # stretch to min_seconds: repeat the wallpapers, then hold the collage
         while length(shots) + end + 6 < min_seconds - 8 and passes < 8:
             shots += one_pass()
