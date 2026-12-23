@@ -1877,5 +1877,11 @@
   "series": "ink-currents-2026-12-22",
   "threads_4k": "series",
   "facebook": "off"
+ },
+ "ink-currents-desktop": {
+  "facebook": "off",
+  "instagram": "18029840126936719",
+  "threads": "18119036126154807",
+  "threads_4k": "18124474189753843"
  }
 }
