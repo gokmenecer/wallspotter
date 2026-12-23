@@ -424,5 +424,17 @@
     "intro": "Three moods of marbled ink: a navy and coral wave, an emerald and gold whirlpool and a soft rose-lavender cascade.",
     "question": "Wave, whirlpool or waterfall: which current pulls you in, I, II or III?",
     "desktop": "ink-currents-desktop"
+  },
+  {
+    "id": "winter-express-2026-12-23",
+    "title": "Winter Express",
+    "date": "2026-12-23",
+    "slugs": [
+      "winter-express-i",
+      "winter-express-ii",
+      "winter-express-iii"
+    ],
+    "intro": "Three journeys of one vintage steam train through winter: a snowy midnight forest, a golden sunrise viaduct and an aurora-lit frozen lake.",
+    "question": "Midnight snow, golden sunrise or aurora night: which ride would you take, I, II or III?"
   }
 ]
