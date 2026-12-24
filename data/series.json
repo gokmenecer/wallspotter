@@ -437,5 +437,17 @@
     "intro": "Three journeys of one vintage steam train through winter: a snowy midnight forest, a golden sunrise viaduct and an aurora-lit frozen lake.",
     "question": "Midnight snow, golden sunrise or aurora night: which ride would you take, I, II or III?",
     "desktop": "winter-express-desktop"
+  },
+  {
+    "id": "quiet-orbits-2026-12-24",
+    "title": "Quiet Orbits",
+    "date": "2026-12-24",
+    "slugs": [
+      "quiet-orbits-i",
+      "quiet-orbits-ii",
+      "quiet-orbits-iii"
+    ],
+    "intro": "Three tactile paper-print skies for a lone explorer: a burnt-orange sun, a silver full moon and a golden ringed planet.",
+    "question": "Sun, moon or ringed planet: which sky would you stand under, I, II or III?"
   }
 ]

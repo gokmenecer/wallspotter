@@ -6395,6 +6395,104 @@
 ],
 "sat": 0.465
 },
+"quiet-orbits-i": {
+"bytes": 1241745,
+"families": {
+"orange": 0.67
+},
+"lum": 131.8,
+"palette": [
+[
+"#643728",
+"Brown",
+0.208
+],
+[
+"#E8CEB0",
+"Beige",
+0.191
+],
+[
+"#C15F35",
+"Rust",
+0.18
+],
+[
+"#E9955C",
+"Coral",
+0.09
+]
+],
+"sat": 0.365
+},
+"quiet-orbits-ii": {
+"bytes": 1303638,
+"families": {
+"blue": 0.306,
+"neutral": 0.419
+},
+"lum": 89.6,
+"palette": [
+[
+"#19283A",
+"Charcoal",
+0.306
+],
+[
+"#353D4A",
+"Charcoal",
+0.162
+],
+[
+"#C8C4BC",
+"Silver",
+0.135
+],
+[
+"#868D95",
+"Gray",
+0.122
+]
+],
+"sat": 0.17
+},
+"quiet-orbits-iii": {
+"bytes": 1292645,
+"families": {
+"neutral": 0.326,
+"orange": 0.156,
+"teal": 0.431
+},
+"lum": 112.8,
+"palette": [
+[
+"#406662",
+"Slate",
+0.268
+],
+[
+"#637A6E",
+"Slate",
+0.238
+],
+[
+"#274243",
+"Charcoal",
+0.163
+],
+[
+"#DDB37A",
+"Sand",
+0.156
+],
+[
+"#818974",
+"Gray",
+0.088
+]
+],
+"sat": 0.229
+},
 "quiet-ripples-i": {
 "bytes": 323687,
 "families": {
