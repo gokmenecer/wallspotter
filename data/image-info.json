@@ -6395,6 +6395,44 @@
 ],
 "sat": 0.465
 },
+"quiet-orbits-desktop": {
+"bytes": 1976044,
+"families": {
+"blue": 0.233,
+"neutral": 0.199,
+"orange": 0.276,
+"teal": 0.221
+},
+"lum": 114.2,
+"palette": [
+[
+"#1D343F",
+"Charcoal",
+0.233
+],
+[
+"#354E51",
+"Forest",
+0.221
+],
+[
+"#6E7A6C",
+"Gray",
+0.199
+],
+[
+"#F1D0AB",
+"Beige",
+0.16
+],
+[
+"#D3B392",
+"Sand",
+0.116
+]
+],
+"sat": 0.308
+},
 "quiet-orbits-i": {
 "bytes": 1241745,
 "families": {

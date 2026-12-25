@@ -448,6 +448,7 @@
       "quiet-orbits-iii"
     ],
     "intro": "Three tactile paper-print skies for a lone explorer: a burnt-orange sun, a silver full moon and a golden ringed planet.",
-    "question": "Sun, moon or ringed planet: which sky would you stand under, I, II or III?"
+    "question": "Sun, moon or ringed planet: which sky would you stand under, I, II or III?",
+    "desktop": "quiet-orbits-desktop"
   }
 ]
