@@ -7429,6 +7429,42 @@
 ],
 "sat": 0.223
 },
+"runway-light-desktop": {
+"bytes": 1166488,
+"families": {
+"blue": 0.435,
+"neutral": 0.464
+},
+"lum": 73.1,
+"palette": [
+[
+"#091B24",
+"Midnight",
+0.219
+],
+[
+"#202830",
+"Charcoal",
+0.216
+],
+[
+"#62524F",
+"Slate",
+0.187
+],
+[
+"#737476",
+"Gray",
+0.168
+],
+[
+"#969A9A",
+"Gray",
+0.109
+]
+],
+"sat": 0.199
+},
 "runway-light-i": {
 "bytes": 657632,
 "families": {

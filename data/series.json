@@ -461,6 +461,7 @@
       "runway-light-iii"
     ],
     "intro": "Three quiet runway moments after the rain: a stormy red night, a burning orange takeoff and a misty blue dawn.",
-    "question": "Storm, sunset or fog: which runway would you take off from, I, II or III?"
+    "question": "Storm, sunset or fog: which runway would you take off from, I, II or III?",
+    "desktop": "runway-light-desktop"
   }
 ]
