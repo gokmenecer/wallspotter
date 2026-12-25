@@ -450,5 +450,17 @@
     "intro": "Three tactile paper-print skies for a lone explorer: a burnt-orange sun, a silver full moon and a golden ringed planet.",
     "question": "Sun, moon or ringed planet: which sky would you stand under, I, II or III?",
     "desktop": "quiet-orbits-desktop"
+  },
+  {
+    "id": "runway-light-2026-12-25",
+    "title": "Runway Light",
+    "date": "2026-12-25",
+    "slugs": [
+      "runway-light-i",
+      "runway-light-ii",
+      "runway-light-iii"
+    ],
+    "intro": "Three quiet runway moments after the rain: a stormy red night, a burning orange takeoff and a misty blue dawn.",
+    "question": "Storm, sunset or fog: which runway would you take off from, I, II or III?"
   }
 ]
