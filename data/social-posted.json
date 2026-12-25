@@ -1931,5 +1931,11 @@
   "series": "quiet-orbits-2026-12-24",
   "threads_4k": "series",
   "facebook": "off"
+ },
+ "quiet-orbits-desktop": {
+  "facebook": "off",
+  "instagram": "17986824894129900",
+  "threads": "18438606130150797",
+  "threads_4k": "18122801348168809"
  }
 }
