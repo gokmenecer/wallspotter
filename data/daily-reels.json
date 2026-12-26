@@ -475,5 +475,20 @@
   "tries": 1,
   "instagram": "18224755174349299",
   "threads": "18106595339531920"
+ },
+ "2026-12-26": {
+  "slugs": [
+   "wayfinder-iii",
+   "wayfinder-ii",
+   "wayfinder-i",
+   "curiosity-cabinet-iv",
+   "curiosity-cabinet-iii",
+   "curiosity-cabinet-ii",
+   "curiosity-cabinet-i",
+   "curiosity-cabinet-desktop"
+  ],
+  "status": "pending",
+  "track": "stay-in-the-glow.m4a",
+  "tries": 1
  }
 }
