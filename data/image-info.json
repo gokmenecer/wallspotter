@@ -10347,6 +10347,78 @@
 ],
 "sat": 0.211
 },
+"wayfinder-i": {
+"bytes": 683650,
+"families": {
+"neutral": 0.195,
+"teal": 0.32
+},
+"lum": 49.5,
+"palette": [
+[
+"#054041",
+"Forest",
+0.243
+],
+[
+"#012427",
+"Midnight",
+0.195
+],
+[
+"#25706D",
+"Teal",
+0.076
+]
+],
+"sat": 0.432
+},
+"wayfinder-ii": {
+"bytes": 718819,
+"families": {
+"blue": 0.295
+},
+"lum": 35.7,
+"palette": [
+[
+"#07192A",
+"Midnight",
+0.222
+],
+[
+"#3C4F61",
+"Slate",
+0.073
+]
+],
+"sat": 0.176
+},
+"wayfinder-iii": {
+"bytes": 841966,
+"families": {
+"neutral": 0.365,
+"orange": 0.173
+},
+"lum": 190.7,
+"palette": [
+[
+"#BFC0C2",
+"Silver",
+0.22
+],
+[
+"#DDD4CD",
+"Blush",
+0.173
+],
+[
+"#AE9F97",
+"Sand",
+0.145
+]
+],
+"sat": 0.056
+},
 "whale-in-the-blue-light": {
 "bytes": 602634,
 "families": {

@@ -463,5 +463,17 @@
     "intro": "Three quiet runway moments after the rain: a stormy red night, a burning orange takeoff and a misty blue dawn.",
     "question": "Storm, sunset or fog: which runway would you take off from, I, II or III?",
     "desktop": "runway-light-desktop"
+  },
+  {
+    "id": "wayfinder-2026-12-26",
+    "title": "Wayfinder",
+    "date": "2026-12-26",
+    "slugs": [
+      "wayfinder-i",
+      "wayfinder-ii",
+      "wayfinder-iii"
+    ],
+    "intro": "Three sculpted compass roses for finding your way: deep teal glow, midnight silver and soft ivory coral.",
+    "question": "Teal, navy or ivory: which compass points your way, I, II or III?"
   }
 ]
