@@ -1335,6 +1335,139 @@
 ],
 "sat": 0.213
 },
+"curiosity-cabinet-i": {
+"bytes": 838778,
+"families": {
+"orange": 0.837
+},
+"lum": 97.1,
+"palette": [
+[
+"#3E1D10",
+"Charcoal",
+0.199
+],
+[
+"#774128",
+"Brown",
+0.185
+],
+[
+"#9C5A33",
+"Rust",
+0.174
+],
+[
+"#C98245",
+"Gold",
+0.152
+],
+[
+"#D9A06A",
+"Sand",
+0.128
+]
+],
+"sat": 0.457
+},
+"curiosity-cabinet-ii": {
+"bytes": 1248652,
+"families": {
+"neutral": 0.217,
+"orange": 0.542,
+"red": 0.141
+},
+"lum": 44.6,
+"palette": [
+[
+"#140904",
+"Black",
+0.217
+],
+[
+"#824D2D",
+"Brown",
+0.186
+],
+[
+"#31170B",
+"Black",
+0.181
+],
+[
+"#633620",
+"Brown",
+0.175
+],
+[
+"#532012",
+"Charcoal",
+0.141
+]
+],
+"sat": 0.53
+},
+"curiosity-cabinet-iii": {
+"bytes": 1197690,
+"families": {
+"neutral": 0.263,
+"orange": 0.275
+},
+"lum": 62.3,
+"palette": [
+[
+"#302A25",
+"Charcoal",
+0.263
+],
+[
+"#504237",
+"Brown",
+0.179
+],
+[
+"#82644A",
+"Olive",
+0.096
+]
+],
+"sat": 0.094
+},
+"curiosity-cabinet-iv": {
+"bytes": 967133,
+"families": {
+"orange": 0.886
+},
+"lum": 71.1,
+"palette": [
+[
+"#231207",
+"Black",
+0.259
+],
+[
+"#4C2713",
+"Charcoal",
+0.219
+],
+[
+"#6A4228",
+"Brown",
+0.15
+],
+[
+"#A7754A",
+"Olive",
+0.142
+],
+[
+"#D19D67",
+"Sand",
+0.116
+]
+],
+"sat": 0.489
+},
 "dandelion-in-blue-hour": {
 "bytes": 488464,
 "families": {
