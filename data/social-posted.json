@@ -2013,5 +2013,11 @@
   "series": "curiosity-cabinet-2026-12-26",
   "threads_4k": "series",
   "facebook": "off"
+ },
+ "curiosity-cabinet-desktop": {
+  "facebook": "off",
+  "instagram": "18120135377617152",
+  "threads": "18124763623980376",
+  "threads_4k": "18061475243587424"
  }
 }
