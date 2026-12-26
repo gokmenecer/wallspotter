@@ -487,6 +487,7 @@
       "curiosity-cabinet-iv"
     ],
     "intro": "Four tactile corners of a maker's cabinet: wooden puzzle pieces, an old bookshelf, a chalk geometry board and brass clockwork.",
-    "question": "Puzzle, books, chalkboard or gears: which corner of the cabinet is yours, I, II, III or IV?"
+    "question": "Puzzle, books, chalkboard or gears: which corner of the cabinet is yours, I, II, III or IV?",
+    "desktop": "curiosity-cabinet-desktop"
   }
 ]

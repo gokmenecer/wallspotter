@@ -1335,6 +1335,31 @@
 ],
 "sat": 0.213
 },
+"curiosity-cabinet-desktop": {
+"bytes": 969229,
+"families": {
+"orange": 0.498
+},
+"lum": 57.0,
+"palette": [
+[
+"#251911",
+"Black",
+0.239
+],
+[
+"#5E331D",
+"Brown",
+0.149
+],
+[
+"#AE6E3E",
+"Rust",
+0.11
+]
+],
+"sat": 0.22
+},
 "curiosity-cabinet-i": {
 "bytes": 838778,
 "families": {
