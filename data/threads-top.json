@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "window_days": 30,
  "posts": [
   {
@@ -71,7 +71,7 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
-   "views": 215,
+   "views": 216,
    "title": "Storm Glow – Desktop ✨"
   },
   {
@@ -135,18 +135,6 @@
    "title": "Summit Hours – Desktop ✨"
   },
   {
-   "slug": "frosted-teal-glass-waves",
-   "permalink": "https://www.threads.com/@wallspotterr/post/DgNTReOjskq",
-   "date": "2026-11-26",
-   "score": 2,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0,
-   "views": 180,
-   "title": "Frosted Teal Glass Waves ✨"
-  },
-  {
    "slug": "crescent-moon-over-a-misty-lake",
    "permalink": "https://www.threads.com/@wallspotterr/post/DgSe1t2lMDr",
    "date": "2026-11-28",
@@ -155,7 +143,7 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
-   "views": 177,
+   "views": 178,
    "title": "Crescent Moon Over a Misty Lake ✨"
   },
   {
@@ -167,8 +155,20 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
-   "views": 174,
+   "views": 175,
    "title": "Ink Currents – Desktop ✨"
+  },
+  {
+   "slug": "winter-express-desktop",
+   "permalink": "https://www.threads.com/@wallspotterr/post/DhS0A-EFvGJ",
+   "date": "2026-12-23",
+   "score": 2,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "views": 169,
+   "title": "Winter Express – Desktop ✨"
   },
   {
    "slug": "drifting-seeds-at-sunset",
@@ -181,18 +181,6 @@
    "quotes": 0,
    "views": 169,
    "title": "Drifting Seeds at Sunset ✨"
-  },
-  {
-   "slug": "winter-express-desktop",
-   "permalink": "https://www.threads.com/@wallspotterr/post/DhS0A-EFvGJ",
-   "date": "2026-12-23",
-   "score": 2,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0,
-   "views": 168,
-   "title": "Winter Express – Desktop ✨"
   },
   {
    "slug": "bold-shadows-desktop",
@@ -241,6 +229,18 @@
    "quotes": 0,
    "views": 159,
    "title": "Quilled Skies – Desktop ✨"
+  },
+  {
+   "slug": "impasto-tides-desktop",
+   "permalink": "https://www.threads.com/@wallspotterr/post/DgcwemOIGPK",
+   "date": "2026-12-02",
+   "score": 2,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "views": 150,
+   "title": "Impasto Tides – Desktop ✨"
   }
  ]
 }
