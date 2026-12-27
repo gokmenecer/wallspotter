@@ -489,5 +489,17 @@
     "intro": "Four tactile corners of a maker's cabinet: wooden puzzle pieces, an old bookshelf, a chalk geometry board and brass clockwork.",
     "question": "Puzzle, books, chalkboard or gears: which corner of the cabinet is yours, I, II, III or IV?",
     "desktop": "curiosity-cabinet-desktop"
+  },
+  {
+    "id": "night-isles-2026-12-27",
+    "title": "Night Isles",
+    "date": "2026-12-27",
+    "slugs": [
+      "night-isles-i",
+      "night-isles-ii",
+      "night-isles-iii"
+    ],
+    "intro": "Three silent islets on a black lake, each lit by a single veil of mist: ember red, jade and gold.",
+    "question": "Pagoda, bridge or tea pavilion: which isle would you row to, I, II or III?"
   }
 ]

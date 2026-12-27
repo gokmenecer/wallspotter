@@ -5454,6 +5454,101 @@
 ],
 "sat": 0.292
 },
+"night-isles-i": {
+"bytes": 364718,
+"families": {
+"neutral": 0.259,
+"red": 0.381
+},
+"lum": 29.2,
+"palette": [
+[
+"#02070F",
+"Black",
+0.259
+],
+[
+"#1A1215",
+"Black",
+0.141
+],
+[
+"#591E1A",
+"Brown",
+0.132
+],
+[
+"#B5361F",
+"Rust",
+0.109
+]
+],
+"sat": 0.373
+},
+"night-isles-ii": {
+"bytes": 398419,
+"families": {
+"neutral": 0.267,
+"teal": 0.368
+},
+"lum": 43.3,
+"palette": [
+[
+"#010712",
+"Black",
+0.267
+],
+[
+"#084B4A",
+"Forest",
+0.14
+],
+[
+"#02282F",
+"Midnight",
+0.121
+],
+[
+"#29977D",
+"Teal",
+0.106
+]
+],
+"sat": 0.525
+},
+"night-isles-iii": {
+"bytes": 494105,
+"families": {
+"neutral": 0.221,
+"orange": 0.117,
+"pink": 0.204,
+"red": 0.146
+},
+"lum": 49.2,
+"palette": [
+[
+"#030713",
+"Black",
+0.221
+],
+[
+"#2E1F29",
+"Charcoal",
+0.204
+],
+[
+"#623B32",
+"Brown",
+0.146
+],
+[
+"#BE7A41",
+"Gold",
+0.117
+]
+],
+"sat": 0.305
+},
 "ocean-blue-gradient": {
 "bytes": 192810,
 "families": {
