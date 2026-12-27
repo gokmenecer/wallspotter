@@ -8244,6 +8244,31 @@
 ],
 "sat": 0.419
 },
+"spectrum-grooves": {
+"bytes": 1306769,
+"families": {
+"neutral": 0.565
+},
+"lum": 43.4,
+"palette": [
+[
+"#25292D",
+"Charcoal",
+0.246
+],
+[
+"#161A1D",
+"Midnight",
+0.215
+],
+[
+"#525B4A",
+"Slate",
+0.103
+]
+],
+"sat": 0.064
+},
 "stairway-to-the-amber-door": {
 "bytes": 799848,
 "families": {
