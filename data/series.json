@@ -512,6 +512,7 @@
       "torn-night-iii"
     ],
     "intro": "Three night skies hiding behind torn paper: an amber full moon, a rose crescent and a golden eclipse.",
-    "question": "Full moon, crescent or eclipse: which night would you tear open, I, II or III?"
+    "question": "Full moon, crescent or eclipse: which night would you tear open, I, II or III?",
+    "desktop": "torn-night-desktop"
   }
 ]

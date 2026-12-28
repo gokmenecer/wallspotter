@@ -10424,6 +10424,27 @@
 ],
 "sat": 0.531
 },
+"torn-night-desktop": {
+"bytes": 1211792,
+"families": {
+"blue": 0.294,
+"neutral": 0.104
+},
+"lum": 50.6,
+"palette": [
+[
+"#172436",
+"Midnight",
+0.294
+],
+[
+"#795A55",
+"Slate",
+0.104
+]
+],
+"sat": 0.136
+},
 "torn-night-i": {
 "bytes": 1058840,
 "families": {
