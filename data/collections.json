@@ -33,7 +33,7 @@
     "slug": "neon-wallpapers",
     "title": "Neon & Glow Wallpapers",
     "short": "Glowing rings, portals and light frames on dark backgrounds.",
-    "rule": {"text": "neon|glow|portal|halo|ring of light|energy ring|beacon"},
+    "rule": {"text": "neon|glow|portal|halo|ring of light|energy ring|beacon|lightning"},
     "intro": [
       "Neon wallpapers are about one strong source of light against darkness: a ring that seems to hum, an arch of coloured light, a portal opening over the sea. The contrast makes them striking on a lock screen, where the clock sits on top of a calm, dark area and the glow frames it.",
       "These designs are original WallSpotter artworks, drawn in soft gradients rather than hard lines, so the light fades gently into the background instead of looking like a flat sticker."
@@ -48,7 +48,7 @@
     "slug": "minimal-landscapes",
     "title": "Minimal Landscape Wallpapers",
     "short": "Simple mountains, dunes, hills and horizons in a few calm colours.",
-    "rule": {"text": "mountain|dune|hills?\\b|valley|horizon|lone tree|lone pine|salt flat|misty|lotus|sail\\b|cliffs"},
+    "rule": {"text": "mountain|dune|hills?\\b|valley|horizon|lone tree|lone pine|salt flat|misty|lotus|sail\\b|cliffs|summit|peak|grove|\\bfog\\b"},
     "intro": [
       "Minimal landscapes reduce a scene to its essentials: a ridge line, a horizon, a single tree, a moon over still water. With only a few layers and colours, they leave plenty of empty space for app icons and widgets, which is why this style has long been a favourite for phone backgrounds.",
       "In this collection you will find layered mountains at dawn, golden hour and night, paper-like hills, desert dunes and lone trees. Several of them come as matching sets in different times of day."
@@ -63,7 +63,7 @@
     "slug": "abstract-wallpapers",
     "title": "Abstract & Gradient Wallpapers",
     "short": "Silk folds, ink blooms, ripples, glass and colour gradients.",
-    "rule": {"text": "gradient|silk|veil|ripple|\\bink\\b|ribbon|curves|swirl|currents|contour|bokeh|arches|tiles|cubes|orbs|threads|\\bwaves\\b|layers|folds|\\bfan\\b|groove|channels|relief|petals|frames|swells"},
+    "rule": {"text": "gradient|silk|veil|ripple|\\bink\\b|ribbon|curves|swirl|currents|contour|bokeh|arches|tiles|cubes|orbs|threads|\\bwaves\\b|layers|folds|\\bfan\\b|groove|channels|relief|petals|frames|swells|strata|molten"},
     "intro": [
       "Abstract wallpapers have no subject to recognise, only colour, light and texture. That makes them the most flexible kind of background: they never compete with your apps, and they work on every screen size because there is nothing important to crop.",
       "This collection gathers WallSpotter's abstract work: soft silk gradients, frosted glass petals, ink bloom, paper waves, ripples and dotted currents. Many designs were made as five-colour series, so the same shape is available in warm, cool, light and dark versions."
@@ -78,7 +78,7 @@
     "slug": "space-wallpapers",
     "title": "Moon, Eclipse & Space Wallpapers",
     "short": "Moons, eclipses, starry skies, auroras and cosmic scenes.",
-    "rule": {"text": "eclipse|moon|black hole|galaxy|saturn|orbit|\\bstar|singularity|aurora|cosmic|planet|crescent"},
+    "rule": {"text": "eclipse|moon|black hole|galaxy|saturn|orbit|\\bstar|singularity|aurora|cosmic|planet|crescent|rocket|launch"},
     "intro": [
       "Night skies have always been a favourite subject for screens, and for good reason: a bright moon or a ring of light in a mostly dark sky gives the eye a single place to rest. This collection brings together WallSpotter's moonrises, eclipses over the sea, auroras over frozen lakes and more imaginative cosmic scenes.",
       "All of them are original artworks. They are not photographs of real sky events, so you will find colours and compositions that a camera could never capture."
@@ -93,7 +93,7 @@
     "slug": "water-wallpapers",
     "title": "Ocean, Water & Rain Wallpapers",
     "short": "Seas, shorelines, lakes, waves and rain on glass.",
-    "rule": {"text": "ocean|\\bsea\\b|water|lake|\\bwaves?\\b|tide|shoreline|whale|jellyfish|koi|pond|lighthouse|\\brain(?!bow)|raindrops"},
+    "rule": {"text": "ocean|\\bsea\\b|water|lake|\\bwaves?\\b|tide|shoreline|whale|jellyfish|koi|pond|lighthouse|\\brain(?!bow)|raindrops|mirror|reef|coral"},
     "intro": [
       "Water is one of the most calming things to look at, and it translates well to a small screen: smooth gradients of blue and teal, the curve of a shoreline, raindrops sliding down a window. This collection gathers every WallSpotter design built around water, from aerial beach scenes to quiet lakes at dusk and moody rainy windows.",
       "If you like the feeling of a rainy afternoon, look at the Rain Glass series; for something brighter, the shoreline and ocean gradient designs bring a bit of summer to any season."
@@ -108,7 +108,7 @@
     "slug": "still-life-wallpapers",
     "title": "Moody Still Life Wallpapers",
     "short": "Single objects in warm, dramatic light: brass, glass, candles and old instruments.",
-    "rule": {"text": "brass|lantern|sconce|gramophone|compass|hourglass|telescope|orrery|violin|bell jar|globe|skull|rose behind|frozen rose|clock|library|last king|game|\\bhat\\b|muse|geode|lamp|candle|knot|empty stage|moth|puzzle"},
+    "rule": {"text": "brass|lantern|sconce|gramophone|compass|hourglass|telescope|orrery|violin|bell jar|globe|skull|rose behind|frozen rose|clock|library|last king|game|\\bhat\\b|muse|geode|lamp|candle|knot|empty stage|moth|puzzle|cabinet|curiosity|gears"},
     "intro": [
       "Still-life wallpapers borrow from classic painting: one object, carefully lit, surrounded by shadow. A brass telescope at blue hour, a gramophone at midnight, a globe glowing on a dark desk. They feel warm and personal, a little like a scene from a quiet study or an old library.",
       "These are original WallSpotter artworks. Because the subject usually sits in the centre with darkness around it, they suit phones especially well: the object stays visible between the clock and the dock."
@@ -131,6 +131,36 @@
       "Darker navy and midnight designs are OLED-friendly; lighter sky-blue ones work well in light mode.",
       "Blue backgrounds keep white icon labels highly readable.",
       "For a desktop, a blue wallpaper is also easy on the eyes during long work sessions."
+    ]
+  },
+  {
+    "slug": "paper-art-wallpapers",
+    "title": "Paper Art Wallpapers",
+    "short": "Layered paper cut-outs, quilling and soft paper shadows with a handmade, tactile feel.",
+    "rule": {"text": "paper|origami|quilled|quilling|shadows"},
+    "intro": [
+      "Paper art wallpapers look as if they were cut, folded and stacked by hand. Each layer casts a small, soft shadow on the one below, which gives a flat screen a gentle sense of depth without any harsh contrast.",
+      "In this collection you will find paper hills and cliffs at dawn, quilled skies and cosmos, paper reefs, flowing ribbons and bold cut-out shadows. Most of them come as series in several colour moods, with a matching 4K desktop version."
+    ],
+    "tips": [
+      "The soft shadows of paper layers read well behind app icons, because there are no sharp details to compete with them.",
+      "Light paper designs suit light mode; the deeper navy and plum ones are a calm choice for dark mode and OLED screens.",
+      "On a desktop, the 4K versions show the fine paper grain and the edges of each layer."
+    ]
+  },
+  {
+    "slug": "city-travel-wallpapers",
+    "title": "City & Travel Wallpapers",
+    "short": "Cities, bridges, trains, runways and launch towers: places and journeys in cinematic light.",
+    "rule": {"text": "city|skyline|towers?\\b|canyons|crossings?\\b|runway|express|\\btrains?\\b|bridge|viaduct|street|rooftop|metro"},
+    "intro": [
+      "City and travel wallpapers capture the feeling of being on the way somewhere: a steam train crossing a snowy viaduct, a jet waiting on a rain-soaked runway, fog drifting over a bridge, or the deep canyons between tall buildings.",
+      "The designs in this collection are original scenes with no real logos or brands. Many come as series that follow the same place through night, sunset and dawn, each with a matching 4K desktop version."
+    ],
+    "tips": [
+      "Scenes with a strong line, such as a runway or a railway, lead the eye upward; place the lock-screen clock in the empty sky above it.",
+      "Pick the night version for dark mode and the sunrise or sunset version for a warmer, lighter home screen.",
+      "On a wide monitor, the desktop versions give these scenes a cinematic, panoramic look."
     ]
   }
 ]

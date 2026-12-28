@@ -1,7 +1,9 @@
 """Real-visitor numbers from Cloudflare Web Analytics (RUM) for the weekly check.
 Needs the CF_API_TOKEN secret (a token with only "Account Analytics: Read").
 Leaves out visits referred by Facebook and the Meta link-preview bot (reported as Chrome 139).
-Usage: python3 scripts/cf_stats.py [--days 7]  -> prints this period and the one before it."""
+Usage: python3 scripts/cf_stats.py [--days 7]  -> prints this period and the one before it.
+       python3 scripts/cf_stats.py --trending data/trending.json [--days 14]  -> most-visited wallpaper pages
+       for the home page "Trending" strip (build.py reads the file; it is not committed)."""
 import json
 import os
 import sys
@@ -65,7 +67,34 @@ def summarise(rows, has_version):
             "pages": page.most_common(10), "days": sorted(day.items())}
 
 
+def trending(out_path, days):
+    """Visits per page over the last `days` days, real visitors only. Besides the filters above it also leaves out
+    the crawler seen in Dec 2026 (no referrer, unknown browser or Chrome 99, one page per visit, mostly China)."""
+    end = date.today()
+    rows, has_version = fetch(end - timedelta(days=days), end)
+    hits = Counter()
+    for r in rows:
+        d = r["dimensions"]
+        ref = (d.get("refererHost") or "").lower()
+        br, ver = d.get("userAgentBrowser") or "Unknown", str(d.get("browserVersion") or "").split(".")[0]
+        if "facebook" in ref or d.get("bot") or (br.lower().startswith("chrome") and ver == "139"):
+            continue
+        if not ref and (br == "Unknown" or ver == "99"):
+            continue
+        path = d.get("requestPath") or ""
+        if path.count("/") == 2 and len(path) > 2:  # "/<slug>/"
+            hits[path.strip("/")] += r["sum"]["visits"]
+    data = {"updated": end.isoformat(), "days": days, "pages": hits.most_common(60)}
+    with open(out_path, "w") as f:
+        json.dump(data, f, indent=0)
+    print(f"trending: {len(hits)} pages -> {out_path}")
+
+
 def main():
+    if "--trending" in sys.argv:
+        days = int(sys.argv[sys.argv.index("--days") + 1]) if "--days" in sys.argv else 14
+        trending(sys.argv[sys.argv.index("--trending") + 1], days)
+        return
     if "--schema" in sys.argv:  # list the dimension names Cloudflare offers for this dataset
         res = gql('{ __type(name: "AccountRumPageloadEventsAdaptiveGroupsDimensions") { fields { name } } }', {})
         print(json.dumps(res)[:3000])

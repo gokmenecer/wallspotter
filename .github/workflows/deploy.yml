@@ -29,6 +29,10 @@ jobs:
       - run: pip install pillow numpy scipy
       - name: ffmpeg for Instagram Reels videos
         run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core)
+      - name: Trending wallpapers from Cloudflare (skipped if the token is missing)
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: '[ -z "$CF_API_TOKEN" ] || python3 scripts/cf_stats.py --trending data/trending.json || true'
       - run: python build.py
       - uses: actions/upload-pages-artifact@v3
         with:

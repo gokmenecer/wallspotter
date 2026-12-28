@@ -367,6 +367,26 @@ def make_media(walls):
 
 
 # ---------- build ----------
+def trending_walls(originals):
+    """Most-visited wallpapers for the home page strip. data/trending.json is written before each deploy by
+    scripts/cf_stats.py --trending (Cloudflare, real visitors); without it, the Threads top list is used."""
+    by_slug = {w["slug"]: w for w in originals}
+    order = []
+    try:
+        order = [slug for slug, _ in json.loads((ROOT / "data" / "trending.json").read_text())["pages"]]
+    except Exception:
+        try:
+            order = [p["slug"] for p in json.loads((ROOT / "data" / "threads-top.json").read_text())["posts"]]
+        except Exception:
+            return []
+    seen, out = set(), []
+    for slug in order:
+        if slug in by_slug and slug not in seen:
+            seen.add(slug)
+            out.append(by_slug[slug])
+    return out
+
+
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -391,6 +411,16 @@ def build():
             rows += f'<div class="grid-rows">{"".join(card(w) for w in bottom_row)}</div>'
         originals_block = (f'<h2 class="section-title">Latest Wallpapers</h2>'
                            f'<p class="count">Original wallpapers designed by WallSpotter — free to download.</p>{rows}')
+    trending = trending_walls(originals)
+    if trending:
+        t_tall = [w for w in trending if not w.get("wide")][:4]
+        t_wide = [w for w in trending if w.get("wide")][:3]
+        t_html = f'<div class="grid-rows">{"".join(card(w, True) for w in t_tall)}</div>' if t_tall else ""
+        if t_wide:
+            t_html += grid(t_wide, wide_title="")
+        originals_block = (f'<h2 class="section-title">Trending Now</h2>'
+                           f'<p class="count">The most viewed WallSpotter wallpapers of the last two weeks.</p>{t_html}'
+                           + originals_block)
     wide_own = [w for w in originals if w.get("wide")][:3]
     if wide_own:
         originals_block += (f'<div class="section-head"><h2 class="section-title">Desktop Wallpapers</h2>'
