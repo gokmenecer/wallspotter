@@ -10424,6 +10424,96 @@
 ],
 "sat": 0.531
 },
+"torn-night-i": {
+"bytes": 1058840,
+"families": {
+"blue": 0.24,
+"neutral": 0.058,
+"orange": 0.275
+},
+"lum": 64.4,
+"palette": [
+[
+"#101C29",
+"Midnight",
+0.24
+],
+[
+"#97490C",
+"Rust",
+0.19
+],
+[
+"#CF8030",
+"Orange",
+0.084
+],
+[
+"#302C2F",
+"Charcoal",
+0.058
+]
+],
+"sat": 0.323
+},
+"torn-night-ii": {
+"bytes": 1074136,
+"families": {
+"neutral": 0.137,
+"red": 0.13,
+"teal": 0.446
+},
+"lum": 91.8,
+"palette": [
+[
+"#25454B",
+"Forest",
+0.248
+],
+[
+"#3B565B",
+"Slate",
+0.197
+],
+[
+"#806A6D",
+"Gray",
+0.137
+],
+[
+"#AE8986",
+"Sand",
+0.13
+]
+],
+"sat": 0.165
+},
+"torn-night-iii": {
+"bytes": 1058760,
+"families": {
+"neutral": 0.168,
+"red": 0.369
+},
+"lum": 46.4,
+"palette": [
+[
+"#36222A",
+"Charcoal",
+0.273
+],
+[
+"#1F181E",
+"Midnight",
+0.168
+],
+[
+"#8D5F53",
+"Olive",
+0.095
+]
+],
+"sat": 0.108
+},
 "tree-of-two-worlds-blue-gold": {
 "bytes": 1382180,
 "families": {
