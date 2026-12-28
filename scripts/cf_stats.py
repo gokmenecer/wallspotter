@@ -1,6 +1,7 @@
 """Real-visitor numbers from Cloudflare Web Analytics (RUM) for the weekly check.
 Needs the CF_API_TOKEN secret (a token with only "Account Analytics: Read").
-Leaves out visits referred by Facebook and the Meta link-preview bot (reported as Chrome 139).
+Leaves out visits referred by Facebook, the Meta link-preview bot (reported as Chrome 139) and a page crawler
+(is_crawler); each is reported as its own excluded_* number.
 Usage: python3 scripts/cf_stats.py [--days 7]  -> prints this period and the one before it.
        python3 scripts/cf_stats.py --trending data/trending.json [--days 14]  -> most-visited wallpaper pages
        for the home page "Trending" strip (build.py reads the file; it is not committed)."""
@@ -39,8 +40,14 @@ def fetch(start, end):
     sys.exit("Cloudflare API error: " + json.dumps(err)[:500])
 
 
+def is_crawler(d):
+    """The crawler seen since Dec 2026: no referrer, unknown browser or Chrome 99, one page per visit, mostly China."""
+    ver = str(d.get("browserVersion") or "").split(".")[0]
+    return not d.get("refererHost") and ((d.get("userAgentBrowser") or "Unknown") == "Unknown" or ver == "99")
+
+
 def summarise(rows, has_version):
-    real, bots, fb = [], 0, 0
+    real, bots, fb, crawler, crawler_countries = [], 0, 0, 0, Counter()
     for r in rows:
         d = r["dimensions"]
         v = r["sum"]["visits"]
@@ -51,6 +58,10 @@ def summarise(rows, has_version):
         if has_version and (d.get("bot") or (d.get("userAgentBrowser", "").lower().startswith("chrome")
                                              and ver.split(".")[0] == "139")):
             bots += v
+            continue
+        if has_version and is_crawler(d):
+            crawler += v
+            crawler_countries[d.get("countryName") or "?"] += v
             continue
         real.append(r)
     visits = sum(r["sum"]["visits"] for r in real)
@@ -63,23 +74,24 @@ def summarise(rows, has_version):
         page[d.get("requestPath") or "?"] += r["count"]
         day[d["date"]] += v
     return {"visits": visits, "pageviews": views, "excluded_facebook": fb, "excluded_meta_bot": bots,
+            "excluded_crawler": crawler, "excluded_crawler_countries": crawler_countries.most_common(5),
             "bot_filter": has_version, "sources": src.most_common(8), "countries": country.most_common(8),
             "pages": page.most_common(10), "days": sorted(day.items())}
 
 
 def trending(out_path, days):
     """Visits per page over the last `days` days, real visitors only. Besides the filters above it also leaves out
-    the crawler seen in Dec 2026 (no referrer, unknown browser or Chrome 99, one page per visit, mostly China)."""
+    the crawler described in is_crawler."""
     end = date.today()
     rows, has_version = fetch(end - timedelta(days=days), end)
     hits = Counter()
     for r in rows:
         d = r["dimensions"]
         ref = (d.get("refererHost") or "").lower()
-        br, ver = d.get("userAgentBrowser") or "Unknown", str(d.get("browserVersion") or "").split(".")[0]
+        br, ver = d.get("userAgentBrowser") or "", str(d.get("browserVersion") or "").split(".")[0]
         if "facebook" in ref or d.get("bot") or (br.lower().startswith("chrome") and ver == "139"):
             continue
-        if not ref and (br == "Unknown" or ver == "99"):
+        if has_version and is_crawler(d):
             continue
         path = d.get("requestPath") or ""
         if path.count("/") == 2 and len(path) > 2:  # "/<slug>/"
