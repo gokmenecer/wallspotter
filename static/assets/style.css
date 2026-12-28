@@ -150,6 +150,24 @@ h1.section-title { font-size: clamp(26px, 4vw, 36px); margin-top: 32px; margin-b
 .btn-glow:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255, 106, 43, .5); }
 .btn-glow:hover span { transform: translateX(4px); }
 .btn-glow:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+/* Home page section headings */
+.grid-rows + .grid-wide { margin-top: 12px; }
+.home-head { display: flex; align-items: center; gap: 16px; margin: 56px 0 20px; }
+.home-head h2 { font-size: clamp(25px, 3.4vw, 36px); line-height: 1.1; letter-spacing: -.025em; margin: 0; }
+.home-head p { color: var(--muted); margin: 5px 0 0; line-height: 1.35; }
+.home-icon { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; color: #fff; }
+.home-icon svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.home-icon-trending { background: linear-gradient(135deg, #ff9a3d, #ff4f6d); }
+.home-icon-latest { background: linear-gradient(135deg, #ff6f91, #a24bd8); }
+.home-icon-desktop { background: linear-gradient(135deg, #38a3e8, #4c5fe0); }
+.home-icon-trending svg path, .home-icon-latest svg path:first-child { fill: currentColor; }
+.home-more { margin-left: auto; color: var(--accent); text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
+@media (max-width: 600px) {
+  .home-head { gap: 12px; margin: 40px 0 16px; }
+  .home-icon { width: 48px; height: 48px; border-radius: 14px; }
+  .home-icon svg { width: 26px; height: 26px; }
+  .home-head p { font-size: 14px; }
+}
 .sub-title { font-size: 17px; margin: 0 0 12px; color: var(--text); letter-spacing: -.01em; }
 
 /* side rails (wide screens only) */

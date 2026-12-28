@@ -367,6 +367,20 @@ def make_media(walls):
 
 
 # ---------- build ----------
+HOME_ICONS = {
+    "trending": '<path d="M12 2.5c.6 3.4 5.8 5.6 5.8 11.1A5.8 5.8 0 0 1 12 21.5a5.8 5.8 0 0 1-5.8-5.9c0-2.5 1.3-4.3 2.6-5.5.2 1.5.9 2.4 1.7 2.800C10.2 9.3 10.3 5.5 12 2.500z"/>',
+    "latest": '<path d="M10.5 4l1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.100L3.5 11l5.1-1.900z"/><path d="M18.5 14.500v5M16 17h5M18.5 3v4M16.5 5h4"/>',
+    "desktop": '<rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M12 16.500V20.500M8 20.500h8"/>',
+}
+
+
+def home_head(icon, title, sub, link=""):
+    """Large home page section heading: icon tile, title, one line of text and an optional "See all" link."""
+    more = f'<a class="home-more" href="{link}">See all &rarr;</a>' if link else ""
+    return (f'<div class="home-head"><span class="home-icon home-icon-{icon}"><svg viewBox="0 0 24 24" aria-hidden="true">{HOME_ICONS[icon]}</svg></span>'
+            f'<div><h2>{esc(title)}</h2><p>{esc(sub)}</p></div>{more}</div>')
+
+
 def trending_walls(originals):
     """Most-visited wallpapers for the home page strip. data/trending.json is written before each deploy by
     scripts/cf_stats.py --trending (Cloudflare, real visitors); without it, the Threads top list is used."""
@@ -409,22 +423,24 @@ def build():
                  'See all wallpapers <span aria-hidden="true">&rarr;</span></a></div>')
         if bottom_row:
             rows += f'<div class="grid-rows">{"".join(card(w) for w in bottom_row)}</div>'
-        originals_block = (f'<h2 class="section-title">Latest Wallpapers</h2>'
-                           f'<p class="count">Original wallpapers designed by WallSpotter — free to download.</p>{rows}')
+        originals_block = home_head("latest", "Latest Wallpapers", "Original designs by WallSpotter, free to download.") + rows
     trending = trending_walls(originals)
     if trending:
+        # only full rows: 4 phone wallpapers and 3 desktop ones, or none of that kind
         t_tall = [w for w in trending if not w.get("wide")][:4]
         t_wide = [w for w in trending if w.get("wide")][:3]
+        t_tall = t_tall if len(t_tall) == 4 else []
+        t_wide = t_wide if len(t_wide) == 3 else []
+    if trending and (t_tall or t_wide):
         t_html = f'<div class="grid-rows">{"".join(card(w, True) for w in t_tall)}</div>' if t_tall else ""
         if t_wide:
             t_html += grid(t_wide, wide_title="")
-        originals_block = (f'<h2 class="section-title">Trending Now</h2>'
-                           f'<p class="count">The most viewed WallSpotter wallpapers of the last two weeks.</p>{t_html}'
-                           + originals_block)
+        originals_block = (home_head("trending", "Trending Now", "The most viewed wallpapers of the last two weeks.")
+                           + t_html + originals_block)
     wide_own = [w for w in originals if w.get("wide")][:3]
     if wide_own:
-        originals_block += (f'<div class="section-head"><h2 class="section-title">Desktop Wallpapers</h2>'
-                            f'<a href="/desktop-wallpaper/">See all &rarr;</a></div>{grid(wide_own, wide_title="")}')
+        originals_block += (home_head("desktop", "Desktop Wallpapers", "4K backgrounds for your computer.", "/desktop-wallpaper/")
+                            + grid(wide_own, wide_title=""))
     show = [w for w in originals if not w.get("wide")][:8] or walls[:6]
     slides = "".join(f'<img src="{esc(w["thumb2x"])}" alt="" {"class=\"on\" " if i == 0 else ""}loading="{"eager" if i < 2 else "lazy"}">'
                      for i, w in enumerate(show))
