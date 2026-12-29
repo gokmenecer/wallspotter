@@ -11,7 +11,7 @@ on:
       mode:
         description: "post = share new wallpapers, check = test tokens, refresh = renew Threads token, stats = Threads top posts"
         type: choice
-        options: [check, post, refresh, stats, engagement, reach, metatoken, unpublish]
+        options: [check, post, refresh, stats, engagement, recent, reach, metatoken, unpublish]
         default: check
 
 permissions:
@@ -50,5 +50,7 @@ jobs:
           git add data/social-posted.json data/social-secrets.enc data/threads-top.json 2>/dev/null || git add data/social-posted.json data/social-secrets.enc
           if ! git diff --cached --quiet; then
             git -c user.name="wallspotter-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Update social sharing state"
-            git push
+            # main may have moved while we were posting: rebase and retry, or the record is lost and the post repeats
+            for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i * 5)); done
+            echo "::error::could not save data/social-posted.json"; exit 1
           fi

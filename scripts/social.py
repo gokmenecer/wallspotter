@@ -183,6 +183,43 @@ def series_captions(series, items):
     return {"instagram": ig, "threads": th}
 
 
+# ---------- what is already live ----------
+_LIVE = {}
+
+
+def live_posts(sec, platform):
+    """The newest posts on the account as (id, first line of the caption, caption). Read only."""
+    if platform not in _LIVE:
+        if platform == "instagram":
+            r = call("GET", f"{GRAPH}/{IG_USER_ID}/media", fields="caption,timestamp,permalink", limit=30, access_token=sec["page_token"])
+            _LIVE[platform] = [(m["id"], m.get("caption") or "", m) for m in r.get("data", [])]
+        else:
+            r = call("GET", f"{THREADS}/me/threads", fields="id,text,timestamp,permalink", limit=30, access_token=sec["threads_token"])
+            _LIVE[platform] = [(m["id"], m.get("text") or "", m) for m in r.get("data", [])]
+    return _LIVE[platform]
+
+
+def already_live(sec, platform, text):
+    """Id of a recent post with the same first line, so nothing is posted twice even if
+    data/social-posted.json lost an entry (2026-12-29: a rejected push did exactly that)."""
+    head = text.split("\n")[0].strip()
+    try:
+        for pid, cap, _ in live_posts(sec, platform):
+            if cap.split("\n")[0].strip() == head:
+                return pid
+    except Exception as e:
+        print(f"::warning::could not check {platform} for an earlier post: {e}")
+    return None
+
+
+def cmd_recent():
+    """Print the newest Instagram and Threads posts (read only)."""
+    sec = load_secrets()
+    for p in ("instagram", "threads"):
+        for pid, cap, m in live_posts(sec, p)[:12]:
+            print(f"{p:9} {m.get('timestamp', '')[:16]} {pid} {cap.splitlines()[0][:60] if cap else '-'} {m.get('permalink', '')}")
+
+
 # ---------- platforms ----------
 def post_facebook(sec, url, text):
     r = call("POST", f"{GRAPH}/{FB_PAGE_ID}/photos", url=url, message=text, access_token=sec["page_token"])
@@ -333,6 +370,13 @@ def share_single(sec, w, done):
     texts = captions(w, wide)
     ok = True
     for p in [p for p in PLATFORMS if p not in done]:
+        old = already_live(sec, p, texts[p]) if p != "facebook" else None
+        if old:
+            done[p] = old
+            if p == "threads":
+                done.setdefault("threads_4k", "live")
+            print(f"{w['slug']}: already live on {p} ({old}), not shared again")
+            continue
         try:
             if p == "instagram":
                 done[p] = post_instagram_reel(sec, reel, texts[p]) if reel else post_instagram(sec, mock, texts[p])
@@ -365,6 +409,12 @@ def share_series(sec, series, items, state):
     ok = True
     for p, fn in (("instagram", post_instagram_carousel), ("threads", post_threads_carousel)):
         if p in first:
+            continue
+        old = already_live(sec, p, texts[p])
+        if old:
+            for w in items:
+                state.setdefault(w["slug"], {})[p] = old
+            print(f"series {series['id']}: already live on {p} ({old}), not shared again")
             continue
         try:
             pid = fn(sec, urls, texts[p])
@@ -756,4 +806,4 @@ def cmd_daily():
 
 
 if __name__ == "__main__":
-    {"post": cmd_post, "check": cmd_check, "refresh": cmd_refresh, "stats": cmd_stats, "daily": cmd_daily, "engagement": cmd_engagement, "reach": cmd_reach, "metatoken": cmd_metatoken, "unpublish": cmd_unpublish, "dailyreel-prepare": cmd_dailyreel_prepare, "dailyreel-due": cmd_dailyreel_due, "dailyreel-post": cmd_dailyreel_post}[sys.argv[1] if len(sys.argv) > 1 else "post"]()
+    {"post": cmd_post, "check": cmd_check, "refresh": cmd_refresh, "stats": cmd_stats, "daily": cmd_daily, "engagement": cmd_engagement, "reach": cmd_reach, "recent": cmd_recent, "metatoken": cmd_metatoken, "unpublish": cmd_unpublish, "dailyreel-prepare": cmd_dailyreel_prepare, "dailyreel-due": cmd_dailyreel_due, "dailyreel-post": cmd_dailyreel_post}[sys.argv[1] if len(sys.argv) > 1 else "post"]()

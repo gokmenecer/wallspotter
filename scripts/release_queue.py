@@ -14,6 +14,7 @@ import io
 import json
 import os
 import shutil
+import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -21,6 +22,14 @@ ROOT = Path(__file__).resolve().parent.parent
 QUEUE = ROOT / "data" / "queue.json"
 CSV = ROOT / "data" / "wallpapers.csv"
 IST = timezone(timedelta(hours=3))
+
+
+def seconds_to_next():
+    """Seconds until the next entry is due (0 = due now, nothing printed = empty queue)."""
+    queue = json.loads(QUEUE.read_text()) if QUEUE.exists() else []
+    if queue:
+        at = min(datetime.fromisoformat(q["publish_at"].replace("Z", "+00:00")) for q in queue)
+        print(max(0, int((at - datetime.now(timezone.utc)).total_seconds())))
 
 
 def main():
@@ -50,4 +59,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    seconds_to_next() if "--seconds" in sys.argv else main()

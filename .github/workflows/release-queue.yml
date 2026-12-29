@@ -5,6 +5,11 @@ name: Release scheduled wallpaper
 on:
   schedule:
     - cron: "7,22,37,52 * * * *"
+  # GitHub ran the schedule only a few times a day (2026-12-28: 20:00 went out at 00:04), so a run that
+  # starts within 5 hours of the next entry waits for it. The daily site builds (16:00/17:00) start one too.
+  workflow_run:
+    workflows: ["Build and publish site"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -20,6 +25,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Wait for the next entry if it is close
+        run: |
+          s=$(python3 scripts/release_queue.py --seconds)
+          echo "next entry in ${s:-?} s"
+          if [ -n "$s" ] && [ "$s" -gt 0 ] && [ "$s" -le 18000 ]; then sleep $((s + 5)); git pull -q --rebase origin main; fi
 
       - name: Release the next due wallpaper
         id: rel
