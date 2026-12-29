@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "window_days": 30,
  "posts": [
   {
@@ -27,6 +27,18 @@
    "title": "Ink Spirits II – Desktop ✨"
   },
   {
+   "slug": "storm-glow-desktop",
+   "permalink": "https://www.threads.com/@wallspotterr/post/DgfUs4slmQ_",
+   "date": "2026-12-03",
+   "score": 2,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "views": 220,
+   "title": "Storm Glow – Desktop ✨"
+  },
+  {
    "slug": "ink-spirits-desktop",
    "permalink": "https://www.threads.com/@wallspotterr/post/Dgp3L1GCbKX",
    "date": "2026-12-07",
@@ -37,18 +49,6 @@
    "quotes": 0,
    "views": 217,
    "title": "Ink Spirits – Desktop ✨"
-  },
-  {
-   "slug": "storm-glow-desktop",
-   "permalink": "https://www.threads.com/@wallspotterr/post/DgfUs4slmQ_",
-   "date": "2026-12-03",
-   "score": 2,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0,
-   "views": 216,
-   "title": "Storm Glow – Desktop ✨"
   },
   {
    "slug": "ink-spirits-iii-desktop",
@@ -71,7 +71,7 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
-   "views": 202,
+   "views": 203,
    "title": "Molten Gaze – Desktop ✨"
   },
   {
@@ -95,7 +95,7 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
-   "views": 197,
+   "views": 198,
    "title": "Storm Beacons – Desktop ✨"
   },
   {
@@ -107,7 +107,7 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
-   "views": 193,
+   "views": 195,
    "title": "Summit Hours – Desktop ✨"
   },
   {
@@ -119,7 +119,7 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
-   "views": 176,
+   "views": 177,
    "title": "Ink Currents – Desktop ✨"
   },
   {
@@ -133,18 +133,6 @@
    "quotes": 0,
    "views": 170,
    "title": "Winter Express – Desktop ✨"
-  },
-  {
-   "slug": "drifting-seeds-at-sunset",
-   "permalink": "https://www.threads.com/@wallspotterr/post/DgU7nUVnPu-",
-   "date": "2026-11-29",
-   "score": 2,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0,
-   "views": 169,
-   "title": "Drifting Seeds at Sunset ✨"
   },
   {
    "slug": "bold-shadows-desktop",
@@ -203,7 +191,7 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
-   "views": 150,
+   "views": 152,
    "title": "Impasto Tides – Desktop ✨"
   },
   {
@@ -215,8 +203,20 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
-   "views": 147,
+   "views": 149,
    "title": "Frozen Lightning – Desktop ✨"
+  },
+  {
+   "slug": "torn-night-desktop",
+   "permalink": "https://www.threads.com/@wallspotterr/post/DhfscdclZNi",
+   "date": "2026-12-28",
+   "score": 2,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "views": 147,
+   "title": "Torn Night – Desktop ✨"
   },
   {
    "slug": "mirror-groves-desktop",
@@ -239,7 +239,7 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
-   "views": 144,
+   "views": 146,
    "title": "Teal Paper Contours ✨"
   }
  ]
