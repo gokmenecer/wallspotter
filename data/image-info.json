@@ -2946,6 +2946,44 @@
 ],
 "sat": 0.369
 },
+"glow-corridor-desktop": {
+"bytes": 960467,
+"families": {
+"neutral": 0.424,
+"orange": 0.179,
+"red": 0.198,
+"yellow": 0.112
+},
+"lum": 89.5,
+"palette": [
+[
+"#3F3943",
+"Charcoal",
+0.254
+],
+[
+"#654244",
+"Brown",
+0.198
+],
+[
+"#905B43",
+"Olive",
+0.179
+],
+[
+"#5B5959",
+"Slate",
+0.17
+],
+[
+"#B4AB82",
+"Sand",
+0.112
+]
+],
+"sat": 0.157
+},
 "glow-corridor-i": {
 "bytes": 558807,
 "families": {

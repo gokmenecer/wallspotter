@@ -525,6 +525,7 @@
       "glow-corridor-iii"
     ],
     "intro": "Three endless soft-lit corridors: warm amber frames, icy teal arches and plum neon portals.",
-    "question": "Amber, teal or plum: which corridor would you walk down tonight?"
+    "question": "Amber, teal or plum: which corridor would you walk down tonight?",
+    "desktop": "glow-corridor-desktop"
   }
 ]
