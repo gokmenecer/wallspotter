@@ -2100,5 +2100,11 @@
   "series": "glow-corridor-2026-12-29",
   "threads_4k": "series",
   "facebook": "off"
+ },
+ "glow-corridor-desktop": {
+  "facebook": "off",
+  "instagram": "17961802479317785",
+  "threads": "18363888475220919",
+  "threads_4k": "18141379108674967"
  }
 }
