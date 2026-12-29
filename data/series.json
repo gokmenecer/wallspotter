@@ -514,5 +514,17 @@
     "intro": "Three night skies hiding behind torn paper: an amber full moon, a rose crescent and a golden eclipse.",
     "question": "Full moon, crescent or eclipse: which night would you tear open, I, II or III?",
     "desktop": "torn-night-desktop"
+  },
+  {
+    "id": "glow-corridor-2026-12-29",
+    "title": "Glow Corridor",
+    "date": "2026-12-29",
+    "slugs": [
+      "glow-corridor-i",
+      "glow-corridor-ii",
+      "glow-corridor-iii"
+    ],
+    "intro": "Three endless soft-lit corridors: warm amber frames, icy teal arches and plum neon portals.",
+    "question": "Amber, teal or plum: which corridor would you walk down tonight?"
   }
 ]
