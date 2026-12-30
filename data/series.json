@@ -527,5 +527,17 @@
     "intro": "Three endless soft-lit corridors: warm amber frames, icy teal arches and plum neon portals.",
     "question": "Amber, teal or plum: which corridor would you walk down tonight?",
     "desktop": "glow-corridor-desktop"
+  },
+  {
+    "id": "lumen-roots-2026-12-30",
+    "title": "Lumen Roots",
+    "date": "2026-12-30",
+    "slugs": [
+      "lumen-roots-i",
+      "lumen-roots-ii",
+      "lumen-roots-iii"
+    ],
+    "intro": "Three carved tree-of-life reliefs, from amber-lit violet to gilded teal and copper rose.",
+    "question": "Violet, teal or rose: which tree would you plant on your lock screen?"
   }
 ]
