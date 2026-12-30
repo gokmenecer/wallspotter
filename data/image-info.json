@@ -4499,6 +4499,38 @@
 ],
 "sat": 0.468
 },
+"lumen-roots-desktop": {
+"bytes": 1819636,
+"families": {
+"pink": 0.142,
+"purple": 0.408,
+"red": 0.114
+},
+"lum": 38.3,
+"palette": [
+[
+"#19082F",
+"Midnight",
+0.23
+],
+[
+"#330F45",
+"Navy",
+0.178
+],
+[
+"#651F42",
+"Brown",
+0.142
+],
+[
+"#A14951",
+"Rust",
+0.114
+]
+],
+"sat": 0.396
+},
 "lumen-roots-i": {
 "bytes": 1253283,
 "families": {
