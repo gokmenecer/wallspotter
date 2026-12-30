@@ -2133,5 +2133,11 @@
   "series": "lumen-roots-2026-12-30",
   "threads_4k": "series",
   "facebook": "off"
+ },
+ "lumen-roots-desktop": {
+  "facebook": "off",
+  "instagram": "18115643834216507",
+  "threads": "18137119363913673",
+  "threads_4k": "18122973088815861"
  }
 }
