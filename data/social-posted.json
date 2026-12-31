@@ -2166,5 +2166,17 @@
   "series": "light-threads-2026-12-31",
   "threads_4k": "series",
   "facebook": "off"
+ },
+ "light-threads-desktop-ii": {
+  "facebook": "off",
+  "instagram": "18105726851079306",
+  "threads": "18353366719249174",
+  "threads_4k": "18121624445464050"
+ },
+ "light-threads-desktop": {
+  "facebook": "off",
+  "instagram": "18293383627293352",
+  "threads": "18142763230737019",
+  "threads_4k": "18124915145103996"
  }
 }
