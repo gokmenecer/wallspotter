@@ -2145,5 +2145,26 @@
   "instagram": "18112970198198657",
   "threads": "18139153201780609",
   "threads_4k": "18061167530608704"
+ },
+ "light-threads-i": {
+  "instagram": "18151330603592475",
+  "threads": "18664641208054888",
+  "series": "light-threads-2026-12-31",
+  "threads_4k": "series",
+  "facebook": "off"
+ },
+ "light-threads-ii": {
+  "instagram": "18151330603592475",
+  "threads": "18664641208054888",
+  "series": "light-threads-2026-12-31",
+  "threads_4k": "series",
+  "facebook": "off"
+ },
+ "light-threads-iii": {
+  "instagram": "18151330603592475",
+  "threads": "18664641208054888",
+  "series": "light-threads-2026-12-31",
+  "threads_4k": "series",
+  "facebook": "off"
  }
 }
