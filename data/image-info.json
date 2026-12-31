@@ -4210,6 +4210,71 @@
 ],
 "sat": 0.336
 },
+"light-threads-desktop": {
+"bytes": 753409,
+"families": {
+"neutral": 0.249,
+"orange": 0.111,
+"pink": 0.15,
+"red": 0.163
+},
+"lum": 38.8,
+"palette": [
+[
+"#050913",
+"Black",
+0.249
+],
+[
+"#4D282D",
+"Charcoal",
+0.163
+],
+[
+"#2B1826",
+"Charcoal",
+0.15
+],
+[
+"#9B5E44",
+"Rust",
+0.111
+]
+],
+"sat": 0.283
+},
+"light-threads-desktop-ii": {
+"bytes": 748448,
+"families": {
+"neutral": 0.361,
+"pink": 0.157,
+"purple": 0.181
+},
+"lum": 32.8,
+"palette": [
+[
+"#020611",
+"Black",
+0.263
+],
+[
+"#231427",
+"Midnight",
+0.181
+],
+[
+"#3D253D",
+"Charcoal",
+0.157
+],
+[
+"#7A6166",
+"Slate",
+0.098
+]
+],
+"sat": 0.315
+},
 "light-threads-i": {
 "bytes": 449460,
 "families": {
