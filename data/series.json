@@ -540,5 +540,17 @@
     "intro": "Three carved tree-of-life reliefs, from amber-lit violet to gilded teal and copper rose.",
     "question": "Violet, teal or rose: which tree would you plant on your lock screen?",
     "desktop": "lumen-roots-desktop"
+  },
+  {
+    "id": "light-threads-2026-12-31",
+    "title": "Light Threads",
+    "date": "2026-12-31",
+    "slugs": [
+      "light-threads-i",
+      "light-threads-ii",
+      "light-threads-iii"
+    ],
+    "intro": "Three studies of a single falling thread of light, from warm amber to icy teal to a crimson sunset pool.",
+    "question": "Warm, cool or sunset: which light ends your year, I, II or III?"
   }
 ]
