@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "window_days": 30,
  "posts": [
   {
@@ -11,7 +11,7 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
-   "views": 69,
+   "views": 70,
    "title": "Spectrum Grooves ✨"
   },
   {
@@ -23,7 +23,7 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
-   "views": 264,
+   "views": 269,
    "title": "Ocean Blue Gradient – Desktop ✨"
   },
   {
@@ -99,18 +99,6 @@
    "title": "Molten Gaze – Desktop ✨"
   },
   {
-   "slug": "paper-cosmos-desktop",
-   "permalink": "https://www.threads.com/@wallspotterr/post/DgaNIy3lC7N",
-   "date": "2026-12-01",
-   "score": 2,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0,
-   "views": 202,
-   "title": "Paper Cosmos – Desktop ✨"
-  },
-  {
    "slug": "storm-beacons-desktop",
    "permalink": "https://www.threads.com/@wallspotterr/post/Dg70_khm2Eu",
    "date": "2026-12-14",
@@ -133,6 +121,18 @@
    "quotes": 0,
    "views": 195,
    "title": "Summit Hours – Desktop ✨"
+  },
+  {
+   "slug": "the-lone-tree-desktop",
+   "permalink": "https://www.threads.com/@wallspotterr/post/DhlJV0cmt78",
+   "date": "2026-12-30",
+   "score": 2,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "views": 185,
+   "title": "The Lone Tree – Desktop ✨"
   },
   {
    "slug": "ink-currents-desktop",
@@ -171,28 +171,16 @@
    "title": "Bold Shadows – Desktop ✨"
   },
   {
-   "slug": "the-lone-tree-desktop",
-   "permalink": "https://www.threads.com/@wallspotterr/post/DhlJV0cmt78",
-   "date": "2026-12-30",
+   "slug": "light-threads-desktop",
+   "permalink": "https://www.threads.com/@wallspotterr/post/DhndJpdIKmt",
+   "date": "2026-12-31",
    "score": 2,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
-   "views": 165,
-   "title": "The Lone Tree – Desktop ✨"
-  },
-  {
-   "slug": "stay-in-the-glow",
-   "permalink": "https://www.threads.com/@wallspotterr/post/DgcVg7ylevx",
-   "date": "2026-12-02",
-   "score": 2,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0,
-   "views": 165,
-   "title": "Stay in the Glow ✨"
+   "views": 167,
+   "title": "Light Threads – Desktop ✨"
   },
   {
    "slug": "compass-rose-desktop",
@@ -227,7 +215,7 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
-   "views": 154,
+   "views": 156,
    "title": "Torn Night – Desktop ✨"
   },
   {
@@ -241,6 +229,18 @@
    "quotes": 0,
    "views": 153,
    "title": "Impasto Tides – Desktop ✨"
+  },
+  {
+   "slug": "lumen-roots-desktop",
+   "permalink": "https://www.threads.com/@wallspotterr/post/Dhk2gvwEYUE",
+   "date": "2026-12-30",
+   "score": 2,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "views": 149,
+   "title": "Lumen Roots – Desktop ✨"
   }
  ]
 }
