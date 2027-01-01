@@ -159,7 +159,7 @@ def nav_coffee():
 
 def nav(active=""):
     items = [("/", "Home", "home"), ("/all-wallpapers/", "All Wallpapers", "originals"), ("/mobile-wallpaper/", "Mobile", "mobile"),
-             ("/desktop-wallpaper/", "Desktop", "desktop"), ("/collections/", "Collections", "collections"),
+             ("/desktop-wallpaper/", "Desktop", "desktop"), ("/live-wallpapers/", "Live", "live"), ("/collections/", "Collections", "collections"),
              ("/guides/", "Guides", "guides"), ("/about-us/", "About", "about")]
     links = "".join(f'<a href="{u}"{" aria-current=\"page\"" if k == active else ""}>{t}</a>' for u, t, k in items)
     return f"""<header class="top">
@@ -370,6 +370,7 @@ def make_media(walls):
 HOME_ICONS = {
     "trending": '<path d="M12 2.5c.6 3.4 5.8 5.6 5.8 11.1A5.8 5.8 0 0 1 12 21.5a5.8 5.8 0 0 1-5.8-5.9c0-2.5 1.3-4.3 2.6-5.5.2 1.5.9 2.4 1.7 2.800C10.2 9.3 10.3 5.5 12 2.500z"/>',
     "latest": '<path d="M10.5 4l1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.100L3.5 11l5.1-1.900z"/><path d="M18.5 14.500v5M16 17h5M18.5 3v4M16.5 5h4"/>',
+    "live": '<circle cx="12" cy="12" r="9"/><path d="M10 8.500v7l5.500-3.500z"/>',
     "desktop": '<rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M12 16.500V20.500M8 20.500h8"/>',
 }
 
@@ -401,6 +402,39 @@ def trending_walls(originals):
     return out
 
 
+def load_lives(walls):
+    """Live (moving) wallpapers: data/live.json, newest first. Files: static/assets/live/<source>.mp4 and <source>-preview.mp4."""
+    f = ROOT / "data" / "live.json"
+    by_slug = {w["slug"]: w for w in walls}
+    out = []
+    for lv in (json.loads(f.read_text(encoding="utf-8")) if f.exists() else []):
+        src = by_slug.get(lv["source"])
+        if not src:
+            continue
+        base = f'/assets/live/{src["slug"]}'
+        out.append({**lv, "slug": src["slug"], "title": src["title"], "source": src, "file": base + ".mp4", "preview": base + "-preview.mp4",
+                    "url": f'/live-wallpapers/{src["slug"]}/', "mb": (ROOT / "static" / "assets" / "live" / f'{src["slug"]}.mp4').stat().st_size / 1e6})
+    return out
+
+
+def live_card(lv):
+    return (f'<a class="live-card" href="{lv["url"]}"><video data-live-card muted loop playsinline preload="none" poster="{esc(lv["source"]["thumb2x"])}" '
+            f'data-src="{lv["preview"]}" width="360" height="800" aria-hidden="true" tabindex="-1"></video>'
+            f'<span class="live-tag">Live</span><span class="live-cap">{esc(lv["title"])}</span></a>')
+
+
+LIVE_HOWTO = """<h2>How to use a live wallpaper</h2>
+<div class="live-how"><div><h3>Samsung Galaxy</h3>
+<p>Galaxy phones accept a video as wallpaper if it is shorter than 15 seconds and under 100 MB. Every live wallpaper here fits.</p>
+<ol><li>Tap <b>Download live version</b>.</li><li>Open the video in <b>Gallery</b> and tap the <b>More options</b> icon.</li><li>Tap <b>Set as wallpaper</b> and choose the lock screen.</li></ol></div>
+<div><h3>iPhone</h3>
+<p>On iOS 17 or later, a Live Photo can play on the lock screen each time the screen wakes. A video has to be turned into a Live Photo first.</p>
+<ol><li>Download the video and save it to <b>Photos</b>.</li><li>Convert it with a video-to-Live-Photo app from the App Store.</li><li>Go to <b>Settings &rsaquo; Wallpaper &rsaquo; Add New Wallpaper &rsaquo; Photos &rsaquo; Live Photo</b>, pick it and tap <b>Add</b>.</li></ol>
+<p>It plays for a moment when the phone wakes, then rests as a still image.</p></div>
+<div><h3>Other Android phones</h3>
+<p>Some brands let you pick a video in the wallpaper settings. If yours does not, a video wallpaper app from Google Play can do it. A moving background uses a little more battery than a still one.</p></div></div>"""
+
+
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -410,6 +444,8 @@ def build():
     make_social([w for w in walls if w["category"] == "originals"])
     make_media([w for w in walls if w["category"] == "originals"])
     sitemap_urls = ["/"]
+    lives = load_lives(walls)
+    live_by_source = {lv["source"]["slug"]: lv for lv in lives}
 
     # Home
     intro = (ROOT / "pages" / "_home-intro.html").read_text(encoding="utf-8")
@@ -437,6 +473,9 @@ def build():
             t_html += grid(t_wide, wide_title="")
         originals_block = (home_head("trending", "Trending Now", "The most viewed wallpapers of the last two weeks.")
                            + t_html + originals_block)
+    if lives:
+        originals_block += (home_head("live", "Live Wallpapers", "Wallpapers that move, in a seamless loop.", "/live-wallpapers/")
+                            + f'<div class="live-grid">{"".join(live_card(lv) for lv in lives[:4])}</div>')
     wide_own = [w for w in originals if w.get("wide")][:3]
     if wide_own:
         originals_block += (home_head("desktop", "Desktop Wallpapers", "4K backgrounds for your computer.", "/desktop-wallpaper/")
@@ -674,6 +713,11 @@ def build():
             if sim:
                 similar_html = f'<h2 class="section-title">Similar colors</h2>{grid(sim)}'
             related = [x for x in related if x not in sim][:6]
+        live_btn = live_hint = ""
+        lv = live_by_source.get(w["slug"])
+        if lv:
+            live_btn = f'<a class="btn btn-live" href="{lv["file"]}" download="wallspotter-{lv["slug"]}-live.mp4">Download live version</a>'
+            live_hint = f'<p class="hint">This wallpaper also moves: <a href="{lv["url"]}">watch the live version</a>.</p>'
         jsonld = ""
         if is_orig and w.get("w"):
             ld = {"@context": "https://schema.org", "@type": "ImageObject", "name": w["title"],
@@ -694,11 +738,13 @@ def build():
     {specs}
     <div class="actions">
       {button}
+      {live_btn}
       {like_btn}
       {preview_btn}
       {pin}
     </div>
     <p class="hint">{hint}</p>
+    {live_hint}
     {coffee_box()}
     <nav class="pager">{pager}</nav>
   </div>
@@ -716,6 +762,43 @@ def build():
         if is_orig:
             sitemap_urls.append(w["url"])  # shared (Pinterest) pages are kept out of search engines
         redirect(f"{w['url']}amp/", w["url"])
+
+    # Live wallpapers: their own section with one page each
+    if lives:
+        body = ('<h1 class="section-title">Live Wallpapers</h1><p class="count">Original WallSpotter wallpapers in motion. Each one is a silent, '
+                'seamless loop made from our own design, free to download for personal use.</p>'
+                f'<div class="live-grid">{"".join(live_card(lv) for lv in lives)}</div><article class="prose live-prose">{LIVE_HOWTO}</article>')
+        write("/live-wallpapers/", page("Live Wallpapers", "Free live phone wallpapers by WallSpotter: calm, seamless video loops for Samsung Galaxy, Android and iPhone.",
+                                        "/live-wallpapers/", body, "live", image=lives[0]["source"]["large"]))
+        sitemap_urls.append("/live-wallpapers/")
+        for lv in lives:
+            src = lv["source"]
+            others = [x for x in lives if x is not lv][:4]
+            root = CFG["base_url"].rstrip("/")
+            ld = {"@context": "https://schema.org", "@type": "VideoObject", "name": f'{lv["title"]} live wallpaper', "description": lv["description"],
+                  "thumbnailUrl": root + src["thumb2x"], "contentUrl": root + lv["file"], "uploadDate": lv["date"], "duration": f'PT{lv["seconds"]}S'}
+            body = f"""<article class="single">
+  <div class="single-img"><div class="live"><video data-live src="{lv["preview"]}" poster="{esc(src["large"])}" muted loop playsinline preload="metadata" width="540" height="1200" aria-label="{esc(lv["title"])}, live wallpaper"></video>
+  <span class="live-tag">Live</span><button class="live-toggle" type="button" data-live-toggle aria-label="Play or pause">&#10074;&#10074;</button></div></div>
+  <div class="single-info">
+    <p class="crumb"><a href="/live-wallpapers/">Live Wallpapers</a></p>
+    <h1>{esc(lv["title"])}</h1>
+    <time datetime="{lv["date"]}">{date.fromisoformat(lv["date"]).strftime("%d %B %Y")}</time>
+    <p class="desc">{esc(lv["description"])}</p>
+    <h2 class="live-h">Details</h2>
+    <dl class="live-dl"><dt>What moves</dt><dd>{esc(lv["motion"])}</dd><dt>Length</dt><dd>{lv["seconds"]} seconds, seamless loop</dd>
+    <dt>Resolution</dt><dd>1080 &times; 2400 px, 30 fps</dd><dt>File</dt><dd>MP4, {lv["mb"]:.0f} MB, no sound</dd></dl>
+    <div class="actions"><a class="btn" href="{lv["file"]}" download="wallspotter-{lv["slug"]}-live.mp4">Download live version</a>
+    <a class="btn ghost" href="{src["url"]}">Still version</a></div>
+    <p class="hint">Free for personal use as a phone wallpaper. &copy; WallSpotter.</p>
+    {coffee_box()}
+  </div>
+</article>
+<article class="prose live-prose">{LIVE_HOWTO}</article>
+{'<h2 class="section-title">More live wallpapers</h2><div class="live-grid">' + "".join(live_card(x) for x in others) + "</div>" if others else ""}"""
+            write(lv["url"], page(f'{lv["title"]} Live Wallpaper', lv["description"], lv["url"], body, "live", image=src["large"],
+                                  extra_head='<script type="application/ld+json">' + json.dumps(ld).replace("</", "<\\/") + "</script>"))
+            sitemap_urls.append(lv["url"])
 
     # Static pages (pages/*.html, first line is "<!-- Title | description -->")
     for f in sorted((ROOT / "pages").glob("*.html")):
@@ -735,7 +818,7 @@ def build():
     links = "".join(f'<li><a href="{w["url"]}">{esc(w["title"])}</a> <span>{w["date"]}</span></li>' for w in walls)
     body = f"""<article class="prose"><h1>Sitemap</h1>
 <h2>Pages</h2><ul><li><a href="/">Home</a></li><li><a href="/mobile-wallpaper/">Mobile Wallpapers</a></li>
-<li><a href="/desktop-wallpaper/">Desktop Wallpapers</a></li><li><a href="/collections/">Collections</a></li><li><a href="/guides/">Guides</a></li><li><a href="/about-us/">About Us</a></li>
+<li><a href="/desktop-wallpaper/">Desktop Wallpapers</a></li><li><a href="/live-wallpapers/">Live Wallpapers</a></li><li><a href="/collections/">Collections</a></li><li><a href="/guides/">Guides</a></li><li><a href="/about-us/">About Us</a></li>
 <li><a href="/about-wallpapers/">About Wallpapers</a></li><li><a href="/363-2/contact-us/">Contact Us</a></li>
 <li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms-conditions/">Terms &amp; Conditions</a></li></ul>
 <h2>Wallpapers</h2><ul class="sitemap-list">{links}</ul></article>"""

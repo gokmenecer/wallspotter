@@ -136,3 +136,31 @@
   if (mq && mq.addEventListener) mq.addEventListener('change', paintTheme);
   paintTheme();
 })();
+
+// Live wallpaper: plays by itself unless the visitor prefers less motion
+(function () {
+  var v = document.querySelector('[data-live]'), b = document.querySelector('[data-live-toggle]');
+  if (!v || !b) return;
+  function paint() { b.innerHTML = v.paused ? '&#9654;' : '&#10074;&#10074;'; }
+  v.addEventListener('play', paint); v.addEventListener('pause', paint);
+  b.addEventListener('click', function () { if (v.paused) v.play(); else v.pause(); });
+  if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { var p = v.play(); if (p && p.catch) p.catch(paint); }
+  paint();
+})();
+
+// Live cards: load and play only while they are on screen
+(function () {
+  var vs = [].slice.call(document.querySelectorAll('[data-live-card]'));
+  if (!vs.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) {
+        if (!v.src) v.src = v.dataset.src;
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      } else if (v.src) v.pause();
+    });
+  }, { threshold: 0.25 });
+  vs.forEach(function (v) { io.observe(v); });
+})();

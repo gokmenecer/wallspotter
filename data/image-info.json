@@ -1231,6 +1231,43 @@
 ],
 "sat": 0.085
 },
+"copper-silk-horizon-desktop": {
+"bytes": 762966,
+"families": {
+"neutral": 0.529,
+"orange": 0.137,
+"teal": 0.226
+},
+"lum": 110.3,
+"palette": [
+[
+"#1E4242",
+"Forest",
+0.226
+],
+[
+"#445F5E",
+"Slate",
+0.205
+],
+[
+"#757D76",
+"Gray",
+0.169
+],
+[
+"#849592",
+"Gray",
+0.156
+],
+[
+"#CEA68C",
+"Sand",
+0.137
+]
+],
+"sat": 0.191
+},
 "cosmic-neural-bloom": {
 "bytes": 2217642,
 "families": {
