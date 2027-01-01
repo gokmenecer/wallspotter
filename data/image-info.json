@@ -3370,6 +3370,109 @@
 ],
 "sat": 0.059
 },
+"hatchway-i": {
+"bytes": 934105,
+"families": {
+"neutral": 0.292,
+"orange": 0.258,
+"red": 0.296
+},
+"lum": 32.3,
+"palette": [
+[
+"#100904",
+"Black",
+0.292
+],
+[
+"#79150A",
+"Crimson",
+0.191
+],
+[
+"#32150B",
+"Black",
+0.165
+],
+[
+"#5E2312",
+"Brown",
+0.105
+],
+[
+"#804324",
+"Brown",
+0.093
+]
+],
+"sat": 0.566
+},
+"hatchway-ii": {
+"bytes": 1044464,
+"families": {
+"neutral": 0.211,
+"teal": 0.471
+},
+"lum": 58.6,
+"palette": [
+[
+"#113E3E",
+"Forest",
+0.222
+],
+[
+"#0D1819",
+"Black",
+0.211
+],
+[
+"#2B5154",
+"Forest",
+0.148
+],
+[
+"#60888E",
+"Gray",
+0.101
+]
+],
+"sat": 0.26
+},
+"hatchway-iii": {
+"bytes": 1177888,
+"families": {
+"orange": 0.845
+},
+"lum": 78.9,
+"palette": [
+[
+"#26190C",
+"Black",
+0.267
+],
+[
+"#6A3C10",
+"Brown",
+0.198
+],
+[
+"#C6750B",
+"Orange",
+0.178
+],
+[
+"#9A5D16",
+"Rust",
+0.129
+],
+[
+"#CF8E29",
+"Gold",
+0.073
+]
+],
+"sat": 0.59
+},
 "impasto-tides-desktop": {
 "bytes": 2223676,
 "families": {
@@ -10546,6 +10649,36 @@
 ]
 ],
 "sat": 0.402
+},
+"the-neon-halo-desktop": {
+"bytes": 881572,
+"families": {
+"blue": 0.722
+},
+"lum": 43.5,
+"palette": [
+[
+"#0B122D",
+"Midnight",
+0.275
+],
+[
+"#222355",
+"Navy",
+0.203
+],
+[
+"#353473",
+"Indigo",
+0.134
+],
+[
+"#5561A5",
+"Slate",
+0.11
+]
+],
+"sat": 0.34
 },
 "the-obsidian-skull": {
 "bytes": 1100775,

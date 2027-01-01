@@ -553,5 +553,17 @@
     "intro": "Three studies of a single falling thread of light, from warm amber to icy teal to a crimson sunset pool.",
     "question": "Warm, cool or sunset: which light ends your year, I, II or III?",
     "desktop": "light-threads-desktop"
+  },
+  {
+    "id": "hatchway-2027-01-01",
+    "title": "Hatchway",
+    "date": "2027-01-01",
+    "slugs": [
+      "hatchway-i",
+      "hatchway-ii",
+      "hatchway-iii"
+    ],
+    "intro": "Three sealed hatch doors from an imaginary retro spacecraft: brick red with amber light, deep teal with icy blue and mustard ochre with mint green.",
+    "question": "Red, teal or ochre: which hatch would you open first?"
   }
 ]
