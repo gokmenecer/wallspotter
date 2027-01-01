@@ -417,6 +417,17 @@ def load_lives(walls):
     return out
 
 
+def pager_card(x, kind):
+    new = kind == "new"
+    word = "Newer" if new else "Older"
+    thumb = f'<span class="pg-pic"><img src="{esc(x["thumb"])}" alt="" loading="lazy" decoding="async"></span>'
+    arrow = f'<span class="pg-arrow" aria-hidden="true">{"&larr;" if new else "&rarr;"}</span>'
+    sparks = '<i class="pg-spark" aria-hidden="true">✦</i><i class="pg-spark" aria-hidden="true">✦</i><i class="pg-spark" aria-hidden="true">✦</i>' if new else ""
+    text = f'<span class="pg-txt"><span class="pg-word">{word}</span><span class="pg-title">{esc(x["title"])}</span></span>'
+    inner = (arrow + thumb + text) if new else (text + thumb + arrow)
+    return f'<a class="pg pg-{kind}" href="{x["url"]}" aria-label="{word} wallpaper: {esc(x["title"])}">{inner}{sparks}</a>'
+
+
 def live_card(lv):
     return (f'<a class="live-card" href="{lv["url"]}"><video data-live-card muted loop playsinline preload="none" poster="{esc(lv["source"]["thumb2x"])}" '
             f'data-src="{lv["preview"]}" width="360" height="800" aria-hidden="true" tabindex="-1"></video>'
@@ -664,15 +675,6 @@ def build():
   <span class="lock-bar"></span></div>
   <button class="preview-close" type="button" data-close aria-label="Close preview">&times;</button>
 </dialog>"""
-        def pager_card(x, kind):
-            new = kind == "new"
-            word = "Newer" if new else "Older"
-            thumb = f'<span class="pg-pic"><img src="{esc(x["thumb"])}" alt="" loading="lazy" decoding="async"></span>'
-            arrow = f'<span class="pg-arrow" aria-hidden="true">{"&larr;" if new else "&rarr;"}</span>'
-            sparks = '<i class="pg-spark" aria-hidden="true">✦</i><i class="pg-spark" aria-hidden="true">✦</i><i class="pg-spark" aria-hidden="true">✦</i>' if new else ""
-            text = f'<span class="pg-txt"><span class="pg-word">{word}</span><span class="pg-title">{esc(x["title"])}</span></span>'
-            inner = (arrow + thumb + text) if new else (text + thumb + arrow)
-            return f'<a class="pg pg-{kind}" href="{x["url"]}" aria-label="{word} wallpaper: {esc(x["title"])}">{inner}{sparks}</a>'
         pager = ""
         if newer:
             pager += pager_card(newer, "new")
@@ -774,6 +776,9 @@ def build():
         for lv in lives:
             src = lv["source"]
             others = [x for x in lives if x is not lv][:4]
+            at = lives.index(lv)  # newest first
+            pager = "".join(pager_card({"thumb": x["source"]["thumb"], "title": x["title"], "url": x["url"]}, kind)
+                            for x, kind in ((lives[at - 1] if at else None, "new"), (lives[at + 1] if at + 1 < len(lives) else None, "old")) if x)
             root = CFG["base_url"].rstrip("/")
             ld = {"@context": "https://schema.org", "@type": "VideoObject", "name": f'{lv["title"]} live wallpaper', "description": lv["description"],
                   "thumbnailUrl": root + src["thumb2x"], "contentUrl": root + lv["file"], "uploadDate": lv["date"], "duration": f'PT{lv["seconds"]}S'}
@@ -792,6 +797,7 @@ def build():
     <a class="btn ghost" href="{src["url"]}">Still version</a></div>
     <p class="hint">Free for personal use as a phone wallpaper. &copy; WallSpotter.</p>
     {coffee_box()}
+    <nav class="pager">{pager}</nav>
   </div>
 </article>
 <article class="prose live-prose">{LIVE_HOWTO}</article>
