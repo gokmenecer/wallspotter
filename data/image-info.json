@@ -5850,6 +5850,37 @@
 ],
 "sat": 0.373
 },
+"neon-inlay": {
+"bytes": 1073595,
+"families": {
+"blue": 0.414,
+"neutral": 0.267
+},
+"lum": 54.5,
+"palette": [
+[
+"#151E38",
+"Midnight",
+0.242
+],
+[
+"#33324B",
+"Charcoal",
+0.172
+],
+[
+"#4A4053",
+"Charcoal",
+0.156
+],
+[
+"#5F5D61",
+"Slate",
+0.11
+]
+],
+"sat": 0.167
+},
 "neon-orbits": {
 "bytes": 544434,
 "families": {
