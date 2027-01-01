@@ -164,3 +164,20 @@
   }, { threshold: 0.25 });
   vs.forEach(function (v) { io.observe(v); });
 })();
+
+// Trending row: arrow buttons
+(function () {
+  var s = document.querySelector('.strip'), bs = [].slice.call(document.querySelectorAll('[data-strip]'));
+  if (!s || !bs.length) return;
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function sync() {
+    bs[0].disabled = s.scrollLeft < 8;
+    bs[1].disabled = s.scrollLeft + s.clientWidth > s.scrollWidth - 8;
+  }
+  bs.forEach(function (b) {
+    b.addEventListener('click', function () { s.scrollBy({ left: b.dataset.strip * s.clientWidth * 0.8, behavior: calm ? 'auto' : 'smooth' }); });
+  });
+  s.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+})();

@@ -472,18 +472,14 @@ def build():
             rows += f'<div class="grid-rows">{"".join(card(w) for w in bottom_row)}</div>'
         originals_block = home_head("latest", "Latest Wallpapers", "Original designs by WallSpotter, free to download.") + rows
     trending = trending_walls(originals)
-    if trending:
-        # only full rows: 4 phone wallpapers and 3 desktop ones, or none of that kind
-        t_tall = [w for w in trending if not w.get("wide")][:4]
-        t_wide = [w for w in trending if w.get("wide")][:3]
-        t_tall = t_tall if len(t_tall) == 4 else []
-        t_wide = t_wide if len(t_wide) == 3 else []
-    if trending and (t_tall or t_wide):
-        t_html = f'<div class="grid-rows">{"".join(card(w, True) for w in t_tall)}</div>' if t_tall else ""
-        if t_wide:
-            t_html += grid(t_wide, wide_title="")
-        originals_block = (home_head("trending", "Trending Now", "The most viewed wallpapers of the last two weeks.")
-                           + t_html + originals_block)
+    if len(trending) >= 5:
+        # one sideways-scrolling row, in order of visits, phone and desktop wallpapers together
+        strip = "".join(card(w, i < 6) for i, w in enumerate(trending[:12]))
+        arrows = ('<div class="strip-nav"><button type="button" data-strip="-1" aria-label="Scroll back" disabled>&larr;</button>'
+                  '<button type="button" data-strip="1" aria-label="Scroll forward">&rarr;</button></div>')
+        originals_block = ('<section class="trend">'
+                           + home_head("trending", "Trending Now", "The most viewed wallpapers of the last two weeks.").removesuffix("</div>") + arrows + "</div>"
+                           + f'<div class="strip" tabindex="0" role="group" aria-label="Trending wallpapers">{strip}</div></section>' + originals_block)
     if lives:
         originals_block += (home_head("live", "Live Wallpapers", "Wallpapers that move, in a seamless loop.", "/live-wallpapers/")
                             + f'<div class="live-grid">{"".join(live_card(lv) for lv in lives[:4])}</div>')
