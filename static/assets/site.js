@@ -30,15 +30,18 @@
   }
 
   // Home showcase: cross-fade through Originals
-  var shows = document.querySelectorAll('.showcase .screen img');
-  if (shows.length > 1 && !reduce) {
+  document.querySelectorAll('.showcase .screen').forEach(function (screen, n) {
+    var shows = screen.querySelectorAll('img');
+    if (shows.length < 2 || reduce) return;
     var k = 0;
-    setInterval(function () {
-      shows[k].classList.remove('on');
-      k = (k + 1) % shows.length;
-      shows[k].classList.add('on');
-    }, 3500);
-  }
+    setTimeout(function () {
+      setInterval(function () {
+        shows[k].classList.remove('on');
+        k = (k + 1) % shows.length;
+        shows[k].classList.add('on');
+      }, 3500);
+    }, n * 1750); // the two screens take turns
+  });
 
   // Likes (counts live in a small Cloudflare Worker; this browser remembers what it liked)
   var api = document.body.getAttribute('data-likes-api');

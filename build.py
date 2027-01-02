@@ -209,7 +209,7 @@ def page(title, desc, path, body, active="", image=None, extra_head="", shared=F
 {head_tags(title, desc, path, image, shared)}
 {extra_head}
 </head>
-<body{f' data-likes-api="{esc(CFG["likes_api"])}"' if CFG.get("likes_api") else ""}>
+<body{f' class="at-{active}"' if active else ""}{f' data-likes-api="{esc(CFG["likes_api"])}"' if CFG.get("likes_api") else ""}>
 <a class="rail rail-l" href="/mobile-wallpaper/" tabindex="-1">Mobile Wallpapers &middot; Phone &middot; 9:20</a>
 <a class="rail rail-r" href="/desktop-wallpaper/" tabindex="-1">Desktop Wallpapers &middot; PC &middot; 16:9</a>
 {nav(active)}
@@ -488,15 +488,22 @@ def build():
         originals_block += (home_head("desktop", "Desktop Wallpapers", "4K backgrounds for your computer.", "/desktop-wallpaper/")
                             + grid(wide_own, wide_title=""))
     show = [w for w in originals if not w.get("wide")][:8] or walls[:6]
-    slides = "".join(f'<img src="{esc(w["thumb2x"])}" alt="" {"class=\"on\" " if i == 0 else ""}loading="{"eager" if i < 2 else "lazy"}">'
-                     for i, w in enumerate(show))
-    showcase = f"""<a class="showcase" href="/all-wallpapers/" aria-label="All WallSpotter wallpapers">
-  <div class="phone"><div class="screen">{slides}</div><span class="island"></span>
+    show_wide = [w for w in originals if w.get("wide")][:8]
+
+    def slides(items):
+        return "".join(f'<img src="{esc(w["thumb2x"])}" alt="" {"class=\"on\" " if i == 0 else ""}loading="{"eager" if i < 2 else "lazy"}" decoding="async">'
+                       for i, w in enumerate(items))
+    phone = f"""<a class="showcase show-phone" href="/mobile-wallpaper/" aria-label="Mobile wallpapers">
+  <div class="phone"><div class="screen">{slides(show)}</div><span class="island"></span>
   <span class="lock"><span class="lock-date" data-date></span><span class="lock-time" data-time>9:41</span></span></div>
 </a>"""
-    body = f"""<section class="hero hero-split"><div class="hero-text"><h1>{esc(CFG['site_name'])}</h1><p>{esc(CFG['tagline'])} — free mobile and desktop wallpapers.</p>
+    monitor = f"""<a class="showcase show-pc" href="/desktop-wallpaper/" aria-label="Desktop wallpapers">
+  <div class="pc"><div class="screen">{slides(show_wide)}<span class="pc-bar"><i></i><i></i><i></i><i></i><b data-time>9:41</b></span></div></div>
+  <span class="pc-neck"></span><span class="pc-foot"></span>
+</a>""" if show_wide else ""
+    body = f"""<section class="hero hero-split{"" if monitor else " no-pc"}">{monitor}<div class="hero-text"><h1>{esc(CFG['site_name'])}</h1><p>{esc(CFG['tagline'])} — free mobile and desktop wallpapers.</p>
 <p class="hero-links"><a class="btn" href="/all-wallpapers/">Explore all wallpapers</a><a class="btn ghost" href="/mobile-wallpaper/">Mobile</a><a class="btn ghost" href="/desktop-wallpaper/">Desktop</a></p></div>
-{showcase}</section>
+{phone}</section>
 {originals_block}
 {coffee_strip()}
 <details class="about-box"><summary>About wallpapers</summary>{intro}</details>"""

@@ -497,3 +497,36 @@ time { color: var(--muted); font-size: 14px; }
   .strip .card.wide { width: 290px; }
   .strip-nav { display: none; }
 }
+/* home hero: desktop screen on the left, phone on the right */
+.pc { padding: 2.2%; border-radius: 12px; background: #050506; box-shadow: 0 0 0 1.5px #2a2c33, 0 30px 70px rgba(0, 0, 0, .5); }
+.pc .screen { position: relative; aspect-ratio: 16 / 9; border-radius: 5px; overflow: hidden; background: #111; }
+.pc .screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.1s ease; }
+.pc .screen img.on { opacity: 1; }
+.pc-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 8%; display: flex; align-items: center; justify-content: center; gap: 1.4%; background: rgba(12, 14, 20, .6); }
+.pc-bar i { width: 2.6%; aspect-ratio: 1; border-radius: 25%; background: #5aa9ff; }
+.pc-bar i:nth-child(2) { background: #ffb84d; } .pc-bar i:nth-child(3) { background: #ff5d73; } .pc-bar i:nth-child(4) { background: #3ecf9a; }
+.pc-bar b { position: absolute; right: 2%; color: #fff; font-size: 10px; font-weight: 600; line-height: 1; }
+.pc-neck { display: block; width: 15%; height: 30px; margin: 0 auto; background: linear-gradient(#17181d, #2c2f37); }
+.pc-foot { display: block; width: 36%; height: 7px; margin: 0 auto; border-radius: 6px 6px 2px 2px; background: #3a3d47; }
+.show-pc, .show-pc:hover { transform: none; }
+.show-pc:hover { transform: scale(1.02); }
+@media (min-width: 761px) {
+  .hero-split { grid-template-columns: clamp(250px, 28vw, 380px) 1fr clamp(110px, 12vw, 160px); gap: 32px; padding: 20px 8px 0; text-align: center; }
+  .hero-split.no-pc { grid-template-columns: 1fr clamp(110px, 12vw, 160px); }
+  .hero-split .hero-links { justify-content: center; }
+  .hero-split .showcase { width: 100%; }
+  .show-phone { font-size: 6.5px; }
+  .hero-split + * .home-head, .hero-split + .home-head { margin-top: 36px; }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .hero-split .hero-links .ghost { display: none; }
+}
+/* big desktop screens: both devices move out to the empty sides and the wallpapers move up */
+@media (min-width: 1800px) {
+  .hero-split, .hero-split.no-pc { --side: calc((100vw - var(--max)) / 2); position: relative; display: block; padding: 34px 0 0; }
+  .hero-split .showcase { position: absolute; top: 40px; }
+  .hero-split .show-pc { width: min(calc(var(--side) - 28px), 640px); left: calc(var(--side) / -2 - 12px); translate: -50% 0; }
+  .hero-split .show-phone { width: clamp(150px, calc(var(--side) * .34), 215px); right: calc(var(--side) / -2 - 8px); translate: 50% 0; font-size: 8px; }
+  .hero-split .show-pc { top: 56px; }
+  .at-home .rail { display: none; }
+}
